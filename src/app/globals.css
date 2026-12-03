@@ -303,3 +303,11 @@ html:has(.dark-cover) header .lg,
 .dark-cover .lg {
   background: linear-gradient(140deg, rgba(255, 255, 255, 0.97), rgba(255, 255, 255, 0.9));
 }
+
+/* ---------- Lender band (home) ---------- */
+.hv-marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.hv-marquee-track { display: flex; width: max-content; gap: 12px; padding: 6px 0; animation: hv-marq 70s linear infinite; }
+.hv-marquee-track.is-reverse { animation-direction: reverse; animation-duration: 55s; }
+.hv-marquee:hover .hv-marquee-track { animation-play-state: paused; }
+@keyframes hv-marq { to { transform: translateX(calc(-50% - 6px)); } }
+@media (prefers-reduced-motion: reduce) { .hv-marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; } .hv-marquee-track { animation: none; } }

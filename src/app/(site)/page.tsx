@@ -6,6 +6,7 @@ import { team } from "@/lib/team";
 import { Testimonials } from "@/components/Testimonials";
 import { QuoteForm } from "@/components/QuoteForm";
 import { CoverageMap } from "@/components/CoverageMap";
+import { LenderMarquee } from "@/components/Lenders";
 import {
   AicBadge,
   CtaBand,
@@ -70,6 +71,14 @@ export default function HomePage() {
           <div className="mt-14 text-center" data-reveal>
             <Link href="/services" className="btn-primary">All services</Link>
           </div>
+        </div>
+      </section>
+
+      {/* LENDERS AND AMCs */}
+      <section className="py-20 sm:py-24">
+        <div className="container-x">
+          <SectionHead eyebrow="Our clients" title="Lenders and AMCs we work with" sub="Our lender and appraisal management company coverage." />
+          <div className="mt-10" data-reveal><LenderMarquee /></div>
         </div>
       </section>
 
