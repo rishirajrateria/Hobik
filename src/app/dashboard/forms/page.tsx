@@ -37,7 +37,7 @@ export default async function FormsPage() {
             <h2 className="mt-4 text-lg font-extrabold text-ink-950">{f.name}</h2>
             <p className="text-sm text-slate-500">{f.fields.length} questions · {subs.find((s) => s.formId === f.id)?.n ?? 0} submissions · edited {timeAgo(f.updatedAt)}</p>
             <p className="mt-3 truncate rounded-lg bg-slate-50 px-3 py-2 font-mono text-xs text-slate-600">
-              {f.slug === "book-appraisal" ? "/book-appraisal" : `/forms/${f.slug}`}{f.isPrimary ? " + all quote boxes" : ""}
+              {`/forms/${f.slug}`}{f.isPrimary ? " + all quote boxes" : ""}
             </p>
             <div className="mt-5 flex flex-wrap gap-2 pt-1">
               <Link href={`/dashboard/forms/${f.id}`} className={btnPrimary}><Icon name="pencil" className="h-4 w-4" /> Edit questions</Link>
@@ -46,7 +46,7 @@ export default async function FormsPage() {
                   <button className="rounded-xl px-3 py-2.5 text-sm font-bold text-slate-600 hover:bg-slate-50">Make primary</button>
                 </form>
               )}
-              {f.published && <a href={f.slug === "book-appraisal" ? "/book-appraisal" : `/forms/${f.slug}`} target="_blank" className="rounded-xl px-3 py-2.5 text-sm font-bold text-blue-700 hover:bg-blue-50">View ↗</a>}
+              {f.published && <a href={`/forms/${f.slug}`} target="_blank" className="rounded-xl px-3 py-2.5 text-sm font-bold text-blue-700 hover:bg-blue-50">View ↗</a>}
             </div>
           </div>
         ))}

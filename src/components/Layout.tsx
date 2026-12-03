@@ -25,11 +25,10 @@ export function Logo({ light = false }: { light?: boolean }) {
 const nav = [
   { href: "/services", label: "Services" },
   { href: "/areas", label: "Coverage" },
-  { href: "/team", label: "Team" },
-  { href: "/blog", label: "Articles" },
+  { href: "/about", label: "About Us" },
+  { href: "/clients", label: "Clients" },
   { href: "/faq", label: "FAQ" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
+  { href: "/contact", label: "Contact Us" },
 ];
 
 export function Header() {
@@ -111,7 +110,7 @@ export function Footer() {
         <div className="lg:col-span-2">
           <h2 className={col}>Company</h2>
           <ul className="mt-5 space-y-2.5">
-            {[["/about", "About"], ["/team", "Team"], ["/faq", "FAQ"], ["/blog", "Articles"], ["/pricing", "Fees"], ["/book-appraisal", "Book online"], ["/contact", "Contact"], ["/get-a-quote", "Request a quote"]].map(([h, l]) => (
+            {[["/about", "About Us"], ["/clients", "Clients"], ["/faq", "FAQ & Articles"], ["/contact", "Contact Us"], ["/get-a-quote", "Request a quote"]].map(([h, l]) => (
               <li key={h}><Link className="hover:text-paper" href={h}>{l}</Link></li>
             ))}
           </ul>

@@ -40,7 +40,7 @@ export default async function PostPage({ params }: Props) {
   return (
     <>
       <JsonLd data={[articleSchema({ title: p.title, description: p.excerpt, path: `/blog/${p.slug}`, updated: p.updatedAt.toISOString(), published: p.publishedAt?.toISOString(), image: p.coverImage ?? undefined }), ...(faqs.length ? [faqSchema(faqs)] : [])]} />
-      <PageHero crumbs={[{ name: "Blog", path: "/blog" }, { name: p.title, path: `/blog/${p.slug}` }]} eyebrow={`${readingMinutes(p.content)} min read · ${date}`} title={p.title} answer={p.excerpt} />
+      <PageHero crumbs={[{ name: "FAQ", path: "/faq" }, { name: "Articles", path: "/blog" }, { name: p.title, path: `/blog/${p.slug}` }]} eyebrow={`${readingMinutes(p.content)} min read · ${date}`} title={p.title} answer={p.excerpt} />
       <section className="container-x grid gap-12 py-16 lg:grid-cols-12">
         <article className="prose-hv lg:col-span-8">
           {p.coverImage && (

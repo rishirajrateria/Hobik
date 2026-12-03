@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { pageMeta } from "@/lib/seo";
 import { getService, services, type Service } from "@/lib/services";
 import { serviceOptions } from "@/lib/defaultForms";
-import { faqs as generalFaqs } from "@/lib/faqs";
+import { faqs as generalFaqs, cleanupFaq, retrospectiveFaq } from "@/lib/faqs";
 import { faqSchema, serviceSchema } from "@/lib/schema";
 import { QuoteForm } from "@/components/QuoteForm";
 import { Vignette } from "@/components/Vignettes";
@@ -31,10 +31,40 @@ function formDefaults(s: Service): Record<string, string> {
   return opt && s.slug !== "non-financing-appraisal" ? { service: opt } : {};
 }
 
+/** Extra FAQs by service page (the client chose which pages get which). */
+const EXTRA_FAQS: Record<string, { q: string; a: string }[]> = {
+  "mortgage-financing-appraisal": [cleanupFaq],
+  "marital-separation-appraisal": [cleanupFaq, retrospectiveFaq],
+  "estate-appraisal": [retrospectiveFaq],
+};
+
+/** "Need a(n) ___ appraisal? Request a quote." wording per page. */
+const CTA_NOUN: Record<string, string> = {
+  "mortgage-financing-appraisal": "mortgage financing appraisal",
+  "non-financing-appraisal": "non-financing appraisal",
+  "advisory-consulting": "property valuation",
+  "marital-separation-appraisal": "marital separation appraisal",
+  "estate-appraisal": "estate appraisal",
+  "tax-appraisal": "tax appraisal",
+  "litigation-appraisal": "litigation appraisal",
+  "power-of-sale-appraisal": "power of sale appraisal",
+  "assessment-appeal-appraisal": "assessment appeal appraisal",
+  "expropriation-appraisal": "expropriation appraisal",
+  "residential-appraisal": "residential appraisal",
+  "multi-residential-appraisal": "multi-residential appraisal",
+  "commercial-appraisal": "commercial appraisal",
+  "institutional-appraisal": "institutional appraisal",
+  "industrial-appraisal": "industrial appraisal",
+  "agricultural-appraisal": "agricultural appraisal",
+};
+const withArticle = (n: string) => `${/^[aeiou]/i.test(n) ? "an" : "a"} ${n}`;
+
 export default async function ServicePage({ params }: Props) {
   const s = getService((await params).slug);
   if (!s) notFound();
-  const faq = [...s.faqs, ...generalFaqs.slice(0, 2)];
+  // Appraisal vs. home evaluation stays on every page; the "main purposes" FAQ is dropped from service pages.
+  const evaluationFaq = generalFaqs.find((f) => f.q.startsWith("What is the difference between a home appraisal"));
+  const faq = [...s.faqs, ...(EXTRA_FAQS[s.slug] ?? []), ...(evaluationFaq ? [evaluationFaq] : [])].filter((f, i, all) => all.findIndex((x) => x.q === f.q) === i);
   const related = services.filter((x) => x.slug !== s.slug && x.group === s.group).slice(0, 4);
 
   return (
@@ -127,7 +157,7 @@ export default async function ServicePage({ params }: Props) {
         </div>
       </section>
 
-      <CtaBand title={`Need a ${s.name.toLowerCase()} appraisal? Request a quote.`} location={`service_${s.slug}_bottom`} />
+      <CtaBand title={`Need ${withArticle(CTA_NOUN[s.slug] ?? `${s.name.toLowerCase()} appraisal`)}? Request a quote.`} location={`service_${s.slug}_bottom`} />
     </>
   );
 }

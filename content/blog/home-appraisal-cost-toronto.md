@@ -61,7 +61,7 @@ Have these ready and you can usually get a firm fee in one call:
 - The date of value you need (today, or a past date)
 - Your deadline
 
-See [our pricing page](/pricing) for what's included in every report, or [request a quote](/get-a-quote).
+[Request a quote](/get-a-quote) and we will confirm the scope and fee before booking.
 
 ## Frequently asked questions
 

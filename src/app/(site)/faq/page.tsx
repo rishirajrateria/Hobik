@@ -2,10 +2,10 @@ import { pageMeta } from "@/lib/seo";
 import { faqs } from "@/lib/faqs";
 import { services } from "@/lib/services";
 import { faqSchema } from "@/lib/schema";
-import { CtaBand, FaqList, HeroCtas, JsonLd, PageHero } from "@/components/Sections";
+import { ContentTabs, CtaBand, FaqList, HeroCtas, JsonLd, PageHero } from "@/components/Sections";
 
 export const metadata = pageMeta({
-  title: "Appraisal FAQ | Value Trust Appraisals Inc.",
+  title: "FAQ & Articles | Value Trust Appraisals Inc.",
   description: "Appraisal vs. home evaluation, the main purposes of an appraisal, preparing for the inspection, AACI vs. CRA designations, coverage area and payment methods.",
   path: "/faq",
 });
@@ -16,7 +16,8 @@ export default function FaqPage() {
   return (
     <>
       <JsonLd data={faqSchema(all)} />
-      <PageHero crumbs={[{ name: "FAQ", path: "/faq" }]} eyebrow="FAQ" title={<>Frequently asked questions</>}>
+      <PageHero crumbs={[{ name: "FAQ", path: "/faq" }]} eyebrow="FAQ & articles" title={<>Frequently asked questions</>}>
+        <ContentTabs active="faq" />
         <HeroCtas location="faq_hero" />
       </PageHero>
       <section className="container-x py-20">

@@ -1,22 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/lib/site";
-import { faqs } from "@/lib/faqs";
-import { faqSchema } from "@/lib/schema";
-import { getPublishedPosts } from "@/lib/content";
-import { BlogCard } from "@/components/BlogCard";
+import { whatWeDo } from "@/lib/services";
+import { team } from "@/lib/team";
 import { Testimonials } from "@/components/Testimonials";
 import { QuoteForm } from "@/components/QuoteForm";
-import { team } from "@/lib/team";
-import { whatWeDo } from "@/lib/services";
 import { CoverageMap } from "@/components/CoverageMap";
 import {
   AicBadge,
   CtaBand,
-  FaqList,
   HeroCtas,
   HeroVisual,
-  JsonLd,
   Process,
   SectionHead,
   TrustStrip,
@@ -28,44 +22,39 @@ import {
 export const metadata: Metadata = {
   title: { absolute: "Value Trust Appraisals Inc. | Real Estate Appraisers, Toronto & Southern Ontario" },
   description:
-    "Residential, commercial, institutional, industrial and agricultural appraisals across the GTHA and Southern Ontario. AACI-designated appraiser, CUSPAP-compliant reports. Call (647) 783-8979.",
+    "Appraisal reports for residential, multi-residential, commercial, industrial, farm and institutional properties across the GTHA and Southern Ontario. CUSPAP-compliant, led by an AACI-designated appraiser. Call (647) 783-8979.",
   alternates: { canonical: "/" },
 };
 
 export const revalidate = 3600;
 
-export default async function HomePage() {
-  const posts = (await getPublishedPosts()).slice(0, 3);
+export default function HomePage() {
   return (
     <>
-      <JsonLd data={faqSchema(faqs)} />
-
-      {/* HERO */}
-      <section>
-        <div className="container-x grid items-center gap-14 pt-14 pb-16 sm:pt-20 lg:grid-cols-12 lg:pb-24">
-          <div className="lg:col-span-6">
-            <h1 className="animate-fade-up text-[40px] leading-[1.06] font-semibold text-ink-950 [animation-delay:60ms] sm:text-[52px] lg:text-[56px] 2xl:text-[70px]">
-              Real estate appraisal &amp; advisory services in Southern Ontario.
-            </h1>
-            <p className="mt-6 max-w-md animate-fade-up text-[19px] leading-relaxed text-ink-700 [animation-delay:120ms] 2xl:max-w-lg 2xl:text-[21px]">
-              Residential, commercial, institutional, industrial and agricultural property.
-            </p>
-            <div className="animate-fade-up [animation-delay:180ms]"><HeroCtas location="hero" /></div>
+      {/* FRONT COVER: a dark, full-bleed cover that runs up under the header, with the facts strip straddling its lower edge */}
+      <div className="dark-cover relative">
+        <section className="dark-glow -mt-[84px] pt-[84px] pb-24 sm:-mt-[96px] sm:pt-[96px] lg:pb-28">
+          <div className="container-x grid items-center gap-12 pt-12 sm:pt-16 lg:grid-cols-12 lg:gap-10">
+            <div className="lg:col-span-7">
+              <h1 className="animate-fade-up text-[38px] leading-[1.08] font-semibold text-paper [animation-delay:60ms] sm:text-[48px] lg:text-[42px] xl:text-[54px] 2xl:text-[68px]">
+                Real estate appraisals<br className="hidden lg:block" /> &amp; advisory services
+              </h1>
+              <p className="mt-6 max-w-xl animate-fade-up text-[18px] leading-relaxed text-white/75 [animation-delay:120ms] sm:text-[20px]">
+                We provide appraisal reports for residential, multi-residential, commercial, industrial, farm, and institutional properties for a variety of use cases.
+              </p>
+              <div className="animate-fade-up [animation-delay:180ms]"><HeroCtas location="hero" dark /></div>
+            </div>
+            <div className="animate-fade-up [animation-delay:200ms] lg:col-span-5">
+              <HeroVisual />
+            </div>
           </div>
-          <div className="animate-fade-up [animation-delay:200ms] lg:col-span-6">
-            <HeroVisual />
-          </div>
-        </div>
-      </section>
+        </section>
+        <div className="relative z-10 -mt-14 sm:-mt-16"><TrustStrip /></div>
+      </div>
 
-      <TrustStrip />
-
-      {/* QUICK TURNAROUND */}
+      {/* TURNAROUND TIMES */}
       <section className="py-20 sm:py-24">
-        <div className="container-x">
-          <SectionHead eyebrow="Quick turnaround" title="Reports on time, every time" />
-          <div className="mt-10"><TurnaroundBand /></div>
-        </div>
+        <div className="container-x"><TurnaroundBand /></div>
       </section>
 
       {/* WHAT WE DO */}
@@ -74,7 +63,7 @@ export default async function HomePage() {
           <div className="mx-auto max-w-3xl text-center" data-reveal>
             <h2 className="text-[34px] leading-[1.1] font-semibold text-ink-950 sm:text-[46px]">What we do</h2>
             <p className="mt-5 text-[18px] leading-relaxed text-ink-700">
-              We provide appraisal reports for residential, multi-residential, commercial, institutional, industrial and agricultural properties for a variety of use cases.
+              We provide appraisal reports for residential, multi-residential, commercial, industrial, farm, and institutional properties for a variety of use cases.
             </p>
           </div>
           <div className="mt-14"><WhatWeDo items={whatWeDo} /></div>
@@ -118,9 +107,10 @@ export default async function HomePage() {
         <div className="container-x">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <SectionHead eyebrow="Value Trust" title="Our team" />
-            <Link href="/team" className="link-arrow" data-reveal>Meet the team →</Link>
+            <Link href="/about#team" className="link-arrow" data-reveal>Meet the team →</Link>
           </div>
-          <ul className="mt-12 grid gap-6 sm:grid-cols-3">
+          <p className="mt-5 max-w-2xl text-[18px] leading-relaxed text-ink-800" data-reveal>Our appraisers are all good-standing members of the Appraisal Institute of Canada (AIC).</p>
+          <ul className="mt-10 grid gap-6 sm:grid-cols-3">
             {team.map((m, i) => (
               <li key={m.slug} data-reveal style={{ "--d": i } as React.CSSProperties}>
                 <Link href={`/team/${m.slug}`} className="group block">
@@ -136,41 +126,12 @@ export default async function HomePage() {
               </li>
             ))}
           </ul>
-          <div className="mt-12 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between" data-reveal>
-            <p className="max-w-md text-[16px] leading-relaxed text-ink-700">Our appraisers are all good-standing members of the Appraisal Institute of Canada (AIC).</p>
-            <AicBadge className="w-[300px] sm:w-[360px]" />
-          </div>
+          <div className="mt-10 flex justify-end" data-reveal><AicBadge className="w-[300px] sm:w-[360px]" /></div>
         </div>
       </section>
 
-      {/* ARTICLES */}
-      {posts.length > 0 && (
-        <section className="py-20 sm:py-24">
-          <div className="container-x">
-            <div className="flex flex-wrap items-end justify-between gap-6">
-              <SectionHead eyebrow="Articles" title="Quick reads" />
-              <Link href="/blog" className="link-arrow" data-reveal>All articles →</Link>
-            </div>
-            <div className="mt-12 grid gap-x-10 gap-y-12 md:grid-cols-3">
-              {posts.map((p, i) => <div key={p.id} data-reveal style={{ "--d": i } as React.CSSProperties} className="flex"><BlogCard p={p} /></div>)}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* FAQ */}
-      <section className="py-20 sm:py-24">
-        <div className="container-x grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <SectionHead eyebrow="FAQ" title="Common questions" />
-            <Link href="/faq" className="link-arrow mt-8" data-reveal>See all FAQs →</Link>
-          </div>
-          <div className="lg:col-span-8"><FaqList items={faqs.slice(0, 4)} /></div>
-        </div>
-      </section>
-
-      {/* GOOGLE REVIEWS: at the bottom, just above the closing call to action */}
-      <Testimonials />
+      {/* GOOGLE REVIEWS */}
+      <Testimonials fallback />
 
       <CtaBand location="home_bottom" />
     </>

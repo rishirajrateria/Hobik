@@ -66,8 +66,8 @@ const drawings: Record<string, React.ReactNode> = {
   receipt: (
     <>
       {ground}
-      <path d="M22 92 52 74l22 8 26-26 22 6 18-26" stroke={ACCENT} strokeWidth="1.8" />
-      <path d="M134 30l6 4-1 7" stroke={ACCENT} strokeWidth="1.8" />
+      <path d="M22 92 50 76l22 8 26-26 20 6 22-34" stroke={ACCENT} strokeWidth="1.8" />
+      <path d="M131 34.6 140 30l-0.5 10" stroke={ACCENT} strokeWidth="1.8" />
       {house({ x: 34, y: 104, w: 44, h: 30 })}
       <path d="M100 104V84h18v20" fill={PAPER} />
       <path d="M96 86 109 74l13 12" />
@@ -207,10 +207,10 @@ const drawings: Record<string, React.ReactNode> = {
     <>
       {ground}
       {house({ x: 24, y: 104, w: 40, h: 28 })}
-      <path d="M86 104 104 20M150 104 122 20" />
-      <path d="M118 96l-2-10M115 76l-2-10M112 56l-1-8M110 40l-1-7" stroke={ACCENT} strokeWidth="2" />
-      <path d="M74 24v80" stroke={ACCENT} strokeDasharray="3 4" />
-      <path d="M70 24h8M70 104h8" stroke={ACCENT} />
+      <path d="M96 104 116 22M144 104 124 22" />
+      <path d="M120 98V88M120 78V68M120 58V48M120 38V28" stroke={ACCENT} strokeWidth="2" />
+      <path d="M78 24v80" stroke={ACCENT} strokeDasharray="3 4" />
+      <path d="M74 24h8M74 104h8" stroke={ACCENT} />
     </>
   ),
 

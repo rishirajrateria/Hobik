@@ -40,7 +40,7 @@ export default async function MemberPage({ params }: Props) {
       />
       <section className="border-b border-ink-100">
         <div className="container-x pt-10 pb-16 sm:pb-20">
-          <Breadcrumbs items={[{ name: "Our Team", path: "/team" }, { name: m.name, path: `/team/${m.slug}` }]} />
+          <Breadcrumbs items={[{ name: "About Us", path: "/about" }, { name: m.name, path: `/team/${m.slug}` }]} />
           <div className="mt-10 grid gap-12 lg:grid-cols-12 lg:items-start">
             <div className="animate-fade-up lg:col-span-5">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -65,7 +65,7 @@ export default async function MemberPage({ params }: Props) {
         </div>
       </section>
       <section className="container-x py-16">
-        <h2 className="text-[12px] font-semibold tracking-[0.16em] text-accent-600 uppercase">More of the team</h2>
+        <h2 className="text-[12px] font-semibold tracking-[0.16em] text-accent-600 uppercase">More of the team · <Link href="/about#team" className="underline underline-offset-4">About Us</Link></h2>
         <ul className="mt-6 grid gap-6 sm:grid-cols-2">
           {others.map((o) => (
             <li key={o.slug}>

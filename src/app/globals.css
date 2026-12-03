@@ -289,3 +289,17 @@
 .cov-case.is-sel { fill: #f2c879; }
 .cov-r.is-sel { stroke: #161616; stroke-width: 1.5; }
 .cov-r:focus-visible { stroke: #161616; stroke-width: 1.6; }
+
+/* ---------- Hero buildings are links ---------- */
+.hv-bld { cursor: pointer; outline: none; }
+.hv-bld .bld-art { transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.hv-bld:hover .bld-art, .hv-bld:focus-visible .bld-art { transform: translateY(-7px); }
+.hv-bld .bld-lbl { transition: fill 0.2s ease; }
+.hv-bld:hover .bld-lbl, .hv-bld:focus-visible .bld-lbl { fill: #161616; text-decoration: underline; }
+.hv-bld:focus-visible .hv-hit { stroke: #161616 !important; stroke-width: 1.5; stroke-dasharray: 4 3; }
+
+/* Over the dark home cover, glass panels (header, hero plate, facts strip) read as clean white */
+html:has(.dark-cover) header .lg,
+.dark-cover .lg {
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.97), rgba(255, 255, 255, 0.9));
+}

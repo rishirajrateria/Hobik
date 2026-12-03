@@ -43,9 +43,17 @@ If you're unsure whether we cover your area, feel free to reach out. We're just 
   },
   {
     q: "What payment methods do you take?",
-    a: "We accept cash, e-transfer, debit, and all major credit cards for appraisal services. A 2.9% processing fee applies to debit and credit card payments.",
+    a: "We accept cash, e-transfer, debit, and all major credit cards for appraisal services. A 2.4% processing fee applies to debit and credit card payments.",
   },
 ];
 
 /** Plain-text version of an answer, for schema and llms.txt. */
 export const faqText = (a: string) => a.replace(/\n- /g, "\n• ");
+
+/** Client-written FAQs reused on individual service pages. */
+export const cleanupFaq = faqs.find((f) => f.q.startsWith("Do I need to clean up"))!;
+export const purposesFaq = faqs.find((f) => f.q.startsWith("What are the main purposes"))!;
+export const retrospectiveFaq = {
+  q: "What is a retrospective appraisal?",
+  a: "A retrospective appraisal gives a property's market value as of a past date, such as a date of death, a separation date or a tax valuation date. It relies on sales and market conditions from that time.",
+};

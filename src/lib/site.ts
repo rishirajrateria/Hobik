@@ -34,8 +34,8 @@ export const site = {
   coverage: "GTHA + Southern Ontario",
   coverageNote: "Main coverage is the Greater Toronto and Hamilton Area. Elsewhere in Southern Ontario on a case-by-case basis.",
   propertyTypes: ["Residential", "Multi-residential", "Commercial", "Institutional", "Industrial", "Agricultural"],
-  /** Typical turnaround by property type. VERIFY: placeholder values, confirm with the client. */
-  turnaround: { residential: "2–3 business days", commercial: "5–7 business days" },
+  /** Typical turnaround after inspection (confirmed by the client). */
+  turnaround: { residential: "2–3 business days", commercial: "7–10 business days" },
   /** The AIC member profile the AIC badge links to. */
   aicProfileUrl: "https://www.aicanada.ca/appraisers/910280/?pager=1",
   /** Link for the "Review us on Google" button. VERIFY: add the Google Business Profile review link. */

@@ -1,51 +1,83 @@
-import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
-import { AicBadge, CtaBand, HeroCtas, PageHero, SectionHead, StatsBand } from "@/components/Sections";
+import { pageMeta } from "@/lib/seo";
+import { team } from "@/lib/team";
+import { absUrl } from "@/lib/site";
+import { GoogleReviewsCard } from "@/components/Testimonials";
+import { AicBadge, CtaBand, HeroCtas, JsonLd, PageHero, SectionHead } from "@/components/Sections";
 
 export const metadata = pageMeta({
-  title: "About Value Trust Appraisals Inc.",
-  description: "Value Trust specializes in real estate appraisals and advisory services within Southern Ontario, for residential, multi-residential, commercial, industrial, farm and institutional properties.",
+  title: "About Us | Value Trust Appraisals Inc.",
+  description: "Value Trust specializes in real estate appraisals and advisory services within Southern Ontario. Meet the team, led by Hobikh Baleswaran, P. App., AACI.",
   path: "/about",
 });
 
 export default function AboutPage() {
   return (
     <>
+      <JsonLd
+        data={team.map((m) => ({
+          "@context": "https://schema.org",
+          "@type": "Person",
+          name: m.name,
+          jobTitle: m.title,
+          ...(m.credentials ? { honorificSuffix: m.credentials } : {}),
+          image: absUrl(m.photo),
+          url: absUrl(`/team/${m.slug}`),
+          knowsLanguage: m.languages,
+          worksFor: { "@id": absUrl("/#business") },
+        }))}
+      />
       <PageHero
-        crumbs={[{ name: "About", path: "/about" }]}
+        crumbs={[{ name: "About Us", path: "/about" }]}
         eyebrow="About us"
         title={<>Your trusted expert in real estate valuations</>}
         answer="Value Trust specializes in real estate appraisals and advisory services within Southern Ontario. Our mission is to deliver independent, reliable, and professional appraisal reports that empower informed decision-making for our clients."
       >
         <HeroCtas location="about_hero" />
       </PageHero>
-      <section className="container-x py-20">
-        <div className="grid gap-6 md:grid-cols-3">
-          {[
-            { icon: "shield", t: "Customer experience", d: "We understand that getting an appraisal can be confusing and overwhelming. We take the time to understand your needs, and clear communication with all parties is our top priority." },
-            { icon: "scale", t: "Expertise", d: "A combined total of 11 years of experience in real estate appraisals, across a multitude of property types and intended uses. Our reports conform to CUSPAP, set out by the AIC." },
-            { icon: "pin", t: "Timely reports", d: "We pride ourselves in providing accurate appraisal reports on time, and will always try to work with you to meet your deadlines." },
-          ].map((c) => (
-            <div key={c.t} className="lg p-7" data-reveal>
-              <h2 className="text-[26px] font-medium text-ink-950">{c.t}</h2>
-              <p className="mt-3 text-[16px] leading-relaxed text-ink-700">{c.d}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-      <section className="dark-glow py-20">
-        <div className="container-x"><StatsBand dark /></div>
-      </section>
-      {/* The full team lives on its own page; About only points to it. */}
-      <section className="py-20">
-        <div className="container-x flex flex-col items-start gap-8 lg:flex-row lg:items-center lg:justify-between" data-reveal>
-          <div className="max-w-xl">
-            <SectionHead eyebrow="Our team" title="The people behind Value Trust" sub="Meet our appraisers, their experience and the languages they speak." />
-            <Link href="/team" className="btn-primary mt-8">Meet the team</Link>
+
+      <section className="container-x py-16">
+        <div className="grid items-start gap-6 md:grid-cols-3">
+          <div className="lg flex flex-col p-7" data-reveal>
+            <h2 className="text-[26px] font-semibold text-ink-950">Customer experience</h2>
+            <p className="mt-3 text-[16px] leading-relaxed text-ink-700">We understand that getting an appraisal can be confusing and overwhelming. We take the time to understand your needs, and clear communication with all parties is our top priority.</p>
+            <GoogleReviewsCard className="mt-6 !shadow-none" />
           </div>
-          <AicBadge className="w-[300px] sm:w-[380px]" />
+          <div className="lg p-7" data-reveal style={{ "--d": 1 } as React.CSSProperties}>
+            <h2 className="text-[26px] font-semibold text-ink-950">Expertise</h2>
+            <p className="mt-3 text-[16px] leading-relaxed text-ink-700">Led by Hobikh Baleswaran, P. App., AACI, with over 10 years of valuation experience across a multitude of property types and intended uses. Our reports conform to CUSPAP, set out by the AIC.</p>
+          </div>
+          <div className="lg p-7" data-reveal style={{ "--d": 2 } as React.CSSProperties}>
+            <h2 className="text-[26px] font-semibold text-ink-950">Timely reports</h2>
+            <p className="mt-3 text-[16px] leading-relaxed text-ink-700">We pride ourselves in providing accurate appraisal reports on time, and will always try to work with you to meet your deadlines.</p>
+          </div>
         </div>
       </section>
+
+      {/* TEAM */}
+      <section id="team" className="scroll-mt-28 py-16">
+        <div className="container-x">
+          <SectionHead eyebrow="Value Trust" title="Our team" />
+          <p className="mt-5 max-w-2xl text-[18px] leading-relaxed text-ink-800" data-reveal>Our appraisers are all good-standing members of the Appraisal Institute of Canada (AIC).</p>
+          <ul className="mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+            {team.map((m, i) => (
+              <li key={m.slug} id={m.slug} data-reveal style={{ "--d": i } as React.CSSProperties}>
+                <Link href={`/team/${m.slug}`} className="group block">
+                  <div className="overflow-hidden bg-ink-100 shadow-[0_30px_60px_-30px_rgba(22,22,22,0.45)]">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={m.photo} alt={m.name} width={640} height={800} loading="lazy" className="aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
+                  </div>
+                  <h3 className="mt-5 text-[26px] leading-tight font-semibold text-ink-950">{m.name}{m.credentials && <span className="text-[20px] font-medium text-ink-700">, {m.credentials}</span>}</h3>
+                  <p className="mt-1 text-[15px] text-accent-600">{m.title}</p>
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-[15px] font-semibold text-ink-950 underline decoration-ink-950/25 underline-offset-4 group-hover:decoration-accent-500">View profile →</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-12 flex justify-end" data-reveal><AicBadge className="w-[300px] sm:w-[380px]" /></div>
+        </div>
+      </section>
+
       <CtaBand location="about_bottom" />
     </>
   );

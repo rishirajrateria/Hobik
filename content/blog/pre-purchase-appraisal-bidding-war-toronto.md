@@ -9,11 +9,24 @@ accent: gold
 day: 3
 ---
 
-> **Quick answer:** A pre-purchase appraisal tells you what comparable sales support **before** you commit. It's most valuable when you plan to make a firm offer (no financing condition) in a competitive situation, because if the lender later appraises below your price, you must cover the gap in cash.
+> **Quick answer:** A pre-purchase appraisal tells you what comparable sales support **before** you commit. It's most valuable when you plan to make a firm offer (no financing condition) in a competitive situation, because if the lender later appraises below your price, the lender may reduce the mortgage and the difference has to come from your savings.
 
 ## The risk you're managing
 
-When you waive a financing condition, your obligation to close doesn't depend on what the bank's appraiser thinks. If the lender values the home $80,000 below your price, that $80,000 typically comes from your savings. A pre-purchase appraisal gives you a realistic ceiling before you bid.
+When you waive a financing condition, your obligation to close doesn't depend on what the bank's appraiser thinks. The lender lends against the lower of the price and its appraised value, so a low appraisal usually shrinks the mortgage and the shortfall comes out of your pocket.
+
+Example with 20% down on a $1,000,000 purchase:
+
+| | Expected | After low appraisal |
+|---|---|---|
+| Purchase price | $1,000,000 | $1,000,000 |
+| Lender's value | $1,000,000 | $950,000 |
+| Max 80% loan | $800,000 | $760,000 |
+| Cash needed | $200,000 | **$240,000** |
+
+In this illustration, a $50,000 gap between the price and the lender's value reduces the loan by $40,000 (80% of $50,000). Your actual shortfall depends on your lender, your down payment and whether the mortgage is insured, so confirm it with your mortgage broker before you bid.
+
+A pre-purchase appraisal gives you a realistic ceiling before you bid.
 
 ## When it's worth it
 
@@ -38,7 +51,7 @@ Offer nights move fast. Book as early as possible after deciding to bid. The app
 | Your appraisal says | What it means for your bid |
 |---|---|
 | Value at or above your planned bid | Evidence supports your price |
-| Value somewhat below | Decide how much gap you could cover in cash |
+| Value somewhat below | Ask your broker how much the loan would shrink, and decide how much you could cover in cash |
 | Value well below | Consider a lower ceiling, a conditional offer, or walking away |
 
 The appraisal doesn't tell you what to bid — it tells you what the evidence supports, so you can decide how much risk you're taking.

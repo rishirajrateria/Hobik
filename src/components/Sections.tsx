@@ -20,81 +20,103 @@ export function HeroVisual() {
   const gold = "var(--color-accent-500)";
   const pane = "var(--color-lake)";
   const paper = "var(--color-paper-50)";
-  // One building per property type, agricultural last. Each group is translated into its slot.
-  const labels: [number, string][] = [
-    [56, "RESIDENTIAL"],
-    [156, "MULTI-RES"],
-    [260, "COMMERCIAL"],
-    [372, "INSTITUTIONAL"],
-    [484, "INDUSTRIAL"],
-    [591, "AGRICULTURAL"],
+  // One building per property type, agricultural last. Each building is a link to its page.
+  const buildings: { slug: string; name: string; label: string; dx: number; cx: number; hit: [number, number]; art: React.ReactNode }[] = [
+    {
+      slug: "residential-appraisal", name: "Residential", label: "RESIDENTIAL", dx: -110, cx: 56, hit: [14, 100],
+      art: (
+        <>
+          <path d="M128 330V266l38-34 38 34v64z" fill={paper} />
+          <path d="M120 270 166 226l46 44" strokeWidth="1.8" />
+          <path d="M138 250v-18h10v8" fill={paper} />
+          <rect x="138" y="278" width="16" height="16" fill={pane} />
+          <rect x="178" y="278" width="16" height="16" fill={pane} />
+          <rect x="158" y="302" width="14" height="28" fill={paper} />
+        </>
+      ),
+    },
+    {
+      slug: "multi-residential-appraisal", name: "Multi-residential", label: "MULTI-RES", dx: -114, cx: 156, hit: [112, 200],
+      art: (
+        <>
+          <rect x="230" y="120" width="80" height="210" fill={paper} />
+          <path d="M226 120h88" strokeWidth="1.8" />
+          {[136, 160, 184, 208, 232, 256, 280].map((y) => [242, 262, 282].map((x) => <rect key={`${x}-${y}`} x={x} y={y} width="14" height="14" fill={x === 262 && y === 184 ? gold : pane} stroke={x === 262 && y === 184 ? gold : ink} />))}
+          <rect x="258" y="304" width="24" height="26" fill={paper} />
+        </>
+      ),
+    },
+    {
+      slug: "commercial-appraisal", name: "Commercial", label: "COMMERCIAL", dx: -116, cx: 260, hit: [210, 312],
+      art: (
+        <>
+          <rect x="330" y="206" width="92" height="124" fill={paper} />
+          <path d="M326 206h100" strokeWidth="1.8" />
+          <rect x="342" y="218" width="68" height="18" fill={paper} />
+          <path d="M330 248h92l-6 12h-80z" fill={gold} stroke={gold} />
+          <rect x="338" y="270" width="44" height="40" fill={pane} />
+          <rect x="390" y="270" width="24" height="60" fill={paper} />
+        </>
+      ),
+    },
+    {
+      slug: "institutional-appraisal", name: "Institutional", label: "INSTITUTIONAL", dx: -110, cx: 372, hit: [320, 430],
+      art: (
+        <>
+          <path d="M436 330V246h88v84z" fill={paper} />
+          <path d="M430 246 480 212l50 34z" fill={paper} />
+          {[448, 468, 492, 512].map((x) => <path key={x} d={`M${x} 256v62`} />)}
+          <path d="M432 318h96M428 330v-6h104v6" />
+          <path d="M480 212v-34" />
+          <path d="M480 178h18l-4 5 4 5h-18" fill={gold} stroke={gold} />
+        </>
+      ),
+    },
+    {
+      slug: "industrial-appraisal", name: "Industrial", label: "INDUSTRIAL", dx: -106, cx: 484, hit: [434, 536],
+      art: (
+        <>
+          <path d="M540 330V268l22 14v-14l22 14v-14l22 14v-30h20v78z" fill={paper} />
+          <rect x="606" y="200" width="12" height="52" fill={paper} />
+          <rect x="586" y="298" width="24" height="32" fill={gold} stroke={gold} />
+          <path d="M586 306h24M586 314h24M586 322h24" stroke={paper} />
+          <rect x="550" y="300" width="14" height="12" fill={pane} />
+        </>
+      ),
+    },
+    {
+      slug: "agricultural-appraisal", name: "Agricultural", label: "AGRICULTURAL", dx: 526, cx: 591, hit: [544, 640],
+      art: (
+        <>
+          <path d="M22 330V270l14-16h40l14 16v60z" fill={paper} />
+          <path d="M18 272 36 250h40l18 22" />
+          <rect x="42" y="290" width="28" height="40" fill={paper} />
+          <path d="M42 290l28 40M70 290l-28 40" stroke={gold} />
+          <path d="M96 330V258a8 8 0 0 1 16 0v72" fill={paper} />
+        </>
+      ),
+    },
   ];
   return (
     <figure className="relative mx-auto w-full max-w-[640px] 2xl:max-w-[760px]">
       <div className="orb -top-10 -right-6 h-40 w-40 sm:h-56 sm:w-56" aria-hidden="true" />
       <div className="orb-soft bottom-0 -left-10 h-56 w-56" aria-hidden="true" />
       <div className="lg p-5 sm:p-8">
-      <svg viewBox="0 92 646 290" className="relative w-full" role="img" aria-label="Line drawing of a street with a house, an apartment building, a store, an institution, a factory and a farm" data-draw-svg data-anim="sketch" style={{ "--base": "0.25s" } as React.CSSProperties}>
+      <svg viewBox="0 92 646 290" className="relative w-full" role="group" aria-label="A street with one building for each property type. Select a building to read about it." data-draw-svg data-anim="sketch" style={{ "--base": "0.25s" } as React.CSSProperties}>
         {drawable(
           <>
             <g fill="none" stroke={ink} strokeWidth="1.4" strokeLinejoin="round" strokeLinecap="round">
               <path d="M4 330h638" strokeWidth="1.8" />
-              {/* house */}
-              <g transform="translate(-110 0)">
-                <path d="M128 330V266l38-34 38 34v64z" fill={paper} />
-                <path d="M120 270 166 226l46 44" strokeWidth="1.8" />
-                <path d="M138 250v-18h10v8" fill={paper} />
-                <rect x="138" y="278" width="16" height="16" fill={pane} />
-                <rect x="178" y="278" width="16" height="16" fill={pane} />
-                <rect x="158" y="302" width="14" height="28" fill={paper} />
-              </g>
-              {/* multi-residential tower */}
-              <g transform="translate(-114 0)">
-                <rect x="230" y="120" width="80" height="210" fill={paper} />
-                <path d="M226 120h88" strokeWidth="1.8" />
-                {[136, 160, 184, 208, 232, 256, 280].map((y) => [242, 262, 282].map((x) => <rect key={`${x}-${y}`} x={x} y={y} width="14" height="14" fill={x === 262 && y === 184 ? gold : pane} stroke={x === 262 && y === 184 ? gold : ink} />))}
-                <rect x="258" y="304" width="24" height="26" fill={paper} />
-              </g>
-              {/* commercial storefront */}
-              <g transform="translate(-116 0)">
-                <rect x="330" y="206" width="92" height="124" fill={paper} />
-                <path d="M326 206h100" strokeWidth="1.8" />
-                <rect x="342" y="218" width="68" height="18" fill={paper} />
-                <path d="M330 248h92l-6 12h-80z" fill={gold} stroke={gold} />
-                <rect x="338" y="270" width="44" height="40" fill={pane} />
-                <rect x="390" y="270" width="24" height="60" fill={paper} />
-              </g>
-              {/* institution: pediment + columns + flag */}
-              <g transform="translate(-110 0)">
-                <path d="M436 330V246h88v84z" fill={paper} />
-                <path d="M430 246 480 212l50 34z" fill={paper} />
-                {[448, 468, 492, 512].map((x) => <path key={x} d={`M${x} 256v62`} />)}
-                <path d="M432 318h96M428 330v-6h104v6" />
-                <path d="M480 212v-34" />
-                <path d="M480 178h18l-4 5 4 5h-18" fill={gold} stroke={gold} />
-              </g>
-              {/* industrial: saw-tooth roof + stack */}
-              <g transform="translate(-106 0)">
-                <path d="M540 330V268l22 14v-14l22 14v-14l22 14v-30h20v78z" fill={paper} />
-                <rect x="606" y="200" width="12" height="52" fill={paper} />
-                <rect x="586" y="298" width="24" height="32" fill={gold} stroke={gold} />
-                <path d="M586 306h24M586 314h24M586 322h24" stroke={paper} />
-                <rect x="550" y="300" width="14" height="12" fill={pane} />
-              </g>
-              {/* agricultural: barn + silo */}
-              <g transform="translate(526 0)">
-                <path d="M22 330V270l14-16h40l14 16v60z" fill={paper} />
-                <path d="M18 272 36 250h40l18 22" />
-                <rect x="42" y="290" width="28" height="40" fill={paper} />
-                <path d="M42 290l28 40M70 290l-28 40" stroke={gold} />
-                <path d="M96 330V258a8 8 0 0 1 16 0v72" fill={paper} />
-              </g>
+              {buildings.map((bd) => (
+                <Link key={bd.slug} href={`/services/${bd.slug}`} aria-label={`${bd.name} appraisals`} className="hv-bld">
+                  <rect className="hv-hit" x={bd.hit[0]} y="170" width={bd.hit[1] - bd.hit[0]} height="214" fill="transparent" stroke="none" />
+                  <g transform={`translate(${bd.dx} 0)`}><g className="bld-art">{bd.art}</g></g>
+                  <text x={bd.cx} y="372" textAnchor="middle" fontFamily="var(--font-sans)" fontSize="9" fontWeight="700" letterSpacing="1.4" fill="var(--color-accent-600)" stroke="none" className="bld-lbl">{bd.label}</text>
+                </Link>
+              ))}
             </g>
             <g stroke={gold} strokeWidth="1" fill="none">
               <path d="M10 352h630" strokeDasharray="2 5" />
-            </g>
-            <g fill={gold} fontFamily="var(--font-sans)" fontSize="9" fontWeight="700" letterSpacing="1.4" textAnchor="middle">
-              {labels.map(([x, t]) => <text key={t} x={x} y="372" fill="var(--color-accent-600)">{t}</text>)}
             </g>
           </>,
           0.03,
@@ -110,21 +132,21 @@ export function HeroVisual() {
 /* ------------------------------------------------------------------ */
 /** Four facts, each with its own entrance: stamp, pop, page-flip, drop. */
 export function TrustStrip() {
-  const items: [string, string, string, VignetteMode, boolean][] = [
-    ["seal", "AACI", "Designated appraiser", "stamp", false],
-    ["report", "CUSPAP", "Compliant reports", "pop", false],
-    ["clock", "On time", "Timely reports", "flip", false],
-    ["pin", "GTHA", "+ Southern Ontario, case by case", "drop", false],
+  const items: [string, string, string, VignetteMode][] = [
+    ["seal", "AACI", "Designated appraiser", "stamp"],
+    ["report", "CUSPAP", "Compliant reports", "pop"],
+    ["clock", "On time", "Timely reports", "flip"],
+    ["pin", "GTHA", "+ Southern Ontario, case by case", "drop"],
   ];
   return (
     <div className="container-x">
-      <dl className="lg grid grid-cols-2 px-4 sm:px-6 lg:grid-cols-4" data-anim-group="facts">
-        {items.map(([icon, v, l, mode, count], i) => (
-          <div key={l} className={`flex items-center gap-4 py-6 ${i % 2 ? "border-l border-ink-950/[0.07] pl-4 sm:pl-6" : ""} ${i === 2 ? "lg:border-l lg:border-ink-950/[0.07] lg:pl-6" : ""} ${i > 1 ? "border-t border-ink-950/[0.07] lg:border-t-0" : ""}`}>
-            <Vignette name={icon} mode={mode} delay={0.15 + i * 0.18} className="h-14 w-[74px] shrink-0 sm:h-16 sm:w-[84px]" />
-            <div className="flex flex-col-reverse">
-              <dt className="text-[13px] leading-snug text-ink-700">{l}</dt>
-              <dd className="font-display text-[26px] leading-none font-semibold text-ink-950 sm:text-[30px]" {...(count ? { "data-count": v } : {})}>{v}</dd>
+      <dl className="lg grid grid-cols-2 lg:grid-cols-4" data-anim-group="facts">
+        {items.map(([icon, v, l, mode], i) => (
+          <div key={l} className={`flex flex-col items-start gap-2.5 p-4 sm:flex-row sm:items-center sm:gap-4 sm:px-6 sm:py-6 ${i % 2 ? "border-l border-ink-950/[0.08]" : ""} ${i > 0 ? "lg:border-l lg:border-ink-950/[0.08]" : ""} ${i > 1 ? "border-t border-ink-950/[0.08] lg:border-t-0" : ""}`}>
+            <Vignette name={icon} mode={mode} delay={0.15 + i * 0.18} className="h-11 w-[58px] shrink-0 sm:h-16 sm:w-[84px]" />
+            <div className="flex min-w-0 flex-col-reverse">
+              <dt className="text-[12px] leading-snug text-ink-700 sm:text-[13px]">{l}</dt>
+              <dd className="text-[22px] leading-none font-semibold text-ink-950 sm:text-[30px]">{v}</dd>
             </div>
           </div>
         ))}
@@ -216,32 +238,37 @@ export function WhatWeDo({ items, cols = 3 }: { items: Service[]; cols?: 3 | 4 }
   );
 }
 
-/** Quick turnaround: typical times by property type, plus the "we will meet your deadline" promise. */
+/** Typical turnaround times by property type, plus a rush-requests card. */
 export function TurnaroundBand() {
   const t = site.turnaround;
-  const cards: [string, string, string, string, VignetteMode][] = [
-    ["home", "Residential", t.residential, "Typical turnaround", "pop"],
-    ["shop", "Commercial & industrial", t.commercial, "Typical turnaround", "pop"],
-    ["clock", "Tight deadline?", "Let us know", "We will always try to work with you to meet it.", "pop"],
+  const cards: [string, string, string][] = [
+    ["home", "Residential", t.residential],
+    ["shop", "Commercial", t.commercial],
   ];
   return (
     <div>
-      <div className="grid gap-4 md:grid-cols-3" data-anim-group="facts">
-        {cards.map(([icon, label, value, note, mode], i) => (
+      <h2 className="text-[30px] leading-[1.1] font-semibold text-ink-950 sm:text-[40px]" data-reveal>Appraisal turnaround times</h2>
+      <p className="mt-3 max-w-2xl text-[16px] leading-relaxed text-ink-700" data-reveal>Typical turnaround after inspection. Timing varies with the scope and complexity of the assignment.</p>
+      <div className="mt-8 grid gap-4 md:grid-cols-3" data-anim-group="facts">
+        {cards.map(([icon, label, value], i) => (
           <div key={label} className="lg flex items-center gap-5 p-6 sm:p-7" data-reveal style={{ "--d": i } as React.CSSProperties}>
-            <Vignette name={icon} mode={mode} delay={0.1 + i * 0.2} className="h-[72px] w-[96px] shrink-0" />
+            <Vignette name={icon} mode="pop" delay={0.1 + i * 0.2} className="h-[72px] w-[96px] shrink-0" />
             <div>
               <p className="text-[12px] font-semibold tracking-[0.16em] text-accent-600 uppercase">{label}</p>
               <p className="mt-1.5 text-[26px] leading-tight font-semibold text-ink-950 sm:text-[30px]">{value}</p>
-              <p className="mt-1 text-[14px] text-ink-700">{note}</p>
             </div>
           </div>
         ))}
+        <div className="lg flex items-center gap-5 p-6 sm:p-7" data-reveal style={{ "--d": 2 } as React.CSSProperties}>
+          <Vignette name="clock" mode="pop" delay={0.5} className="h-[72px] w-[96px] shrink-0" />
+          <div>
+            <p className="text-[12px] font-semibold tracking-[0.16em] text-accent-600 uppercase">Rush requests</p>
+            <p className="mt-1.5 text-[26px] leading-tight font-semibold text-ink-950 sm:text-[30px]">Need it sooner?</p>
+            <p className="mt-1.5 text-[14px] leading-snug text-ink-700">We will always try to work with you to meet it. Call to confirm rush availability.</p>
+            <CallLink href={telHref} location="turnaround" className="mt-1.5 inline-block text-[15px] font-semibold text-ink-950 underline decoration-accent-500 underline-offset-4">{site.phone}</CallLink>
+          </div>
+        </div>
       </div>
-      <p className="mt-6 text-[16px] text-ink-700" data-reveal>
-        Accurate appraisal reports, delivered on time.{" "}
-        <CallLink href={telHref} location="turnaround" className="font-semibold text-ink-950 underline decoration-accent-500 underline-offset-4">Call {site.phone}</CallLink>
-      </p>
     </div>
   );
 }
@@ -473,12 +500,23 @@ export function PageHero({
   );
 }
 
-export function HeroCtas({ location }: { location: string }) {
+/** FAQ / Articles switcher: articles live inside the FAQ section instead of the main header. */
+export function ContentTabs({ active }: { active: "faq" | "articles" }) {
+  return (
+    <div className="mt-8 inline-flex border border-ink-950/15 bg-white/60 p-1 backdrop-blur-xl" role="tablist" aria-label="FAQ and articles">
+      {([["faq", "FAQ", "/faq"], ["articles", "Articles", "/blog"]] as const).map(([k, label, href]) => (
+        <Link key={k} href={href} role="tab" aria-selected={active === k} className={`px-6 py-2.5 text-[15px] font-semibold transition-colors ${active === k ? "bg-ink-950 text-paper" : "text-ink-800 hover:bg-white"}`}>{label}</Link>
+      ))}
+    </div>
+  );
+}
+
+export function HeroCtas({ location, dark = false }: { location: string; dark?: boolean }) {
   return (
     <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
       <CtaLink href="/get-a-quote" location={location} className="btn-primary px-6 py-3.5 text-base">Request a quote <Icon name="arrow" className="h-4 w-4" /></CtaLink>
-      <span className="text-[15px] text-ink-700">
-        or call <CallLink href={telHref} location={location} className="font-semibold text-ink-950 underline decoration-ink-950/25 underline-offset-4 hover:decoration-accent-500">{site.phone}</CallLink>
+      <span className={`text-[15px] ${dark ? "text-white/70" : "text-ink-700"}`}>
+        or call <CallLink href={telHref} location={location} className={`font-semibold underline underline-offset-4 ${dark ? "text-white decoration-white/30 hover:decoration-accent-500" : "text-ink-950 decoration-ink-950/25 hover:decoration-accent-500"}`}>{site.phone}</CallLink>
       </span>
     </div>
   );

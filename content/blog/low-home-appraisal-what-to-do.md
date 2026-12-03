@@ -29,7 +29,7 @@ Example with 20% down:
 | Max 80% loan | $800,000 | $760,000 |
 | Cash needed | $200,000 | **$240,000** |
 
-The lender caps the loan using the lower of price or appraised value, so the shortfall comes out of your pocket.
+The lender caps the loan using the lower of price or appraised value, so the shortfall comes out of your pocket. In this illustration, a $50,000 gap reduces the loan by $40,000 (80% of $50,000). Confirm your actual shortfall with your mortgage broker.
 
 ## Seven options
 

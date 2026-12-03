@@ -24,7 +24,7 @@ export function llmsTxt(posts: Post[] = []) {
 - Team: ${team.map((m) => `${m.name}${m.credentials ? `, ${m.credentials}` : ""} (${m.title}; ${m.languages.join(", ")})`).join("; ")}
 - Property types: ${site.propertyTypes.join(", ")}
 - Service area: ${site.coverageNote}
-- Payment: cash, e-transfer, debit and major credit cards (2.9% fee on debit and credit)
+- Payment: cash, e-transfer, debit and major credit cards (2.4% fee on debit and credit)
 - Quotes: ${absUrl("/get-a-quote")}
 
 ## Services
@@ -40,8 +40,9 @@ ${posts.map((p) => `- [${p.title}](${absUrl(`/blog/${p.slug}`)}): ${p.excerpt}`)
 
 ## Optional
 - [Full FAQ and details](${absUrl("/llms-full.txt")})
-- [Team](${absUrl("/team")})
-- [Fees](${absUrl("/pricing")})
+- [About Us and team](${absUrl("/about")})
+- [Clients](${absUrl("/clients")})
+- [FAQ and articles](${absUrl("/faq")})
 - [Contact](${absUrl("/contact")})
 `;
 }

@@ -22,14 +22,60 @@ function Stars({ n }: { n: number }) {
   );
 }
 
+/** Where "Read our reviews" goes: the client's Google review link once set, else a Google search for the business. */
+export const googleReviewsLink = site.googleReviewsUrl || `https://www.google.com/search?q=${encodeURIComponent(`${site.name} Toronto reviews`)}`;
+
+/**
+ * Compact Google reviews card: Google mark, business name, optional rating (only when real reviews
+ * exist), a short line and a "Read our reviews" link.
+ */
+export async function GoogleReviewsCard({ className = "" }: { className?: string }) {
+  const all = await getTestimonials();
+  const avg = all.length ? all.reduce((s, t) => s + t.rating, 0) / all.length : 0;
+  return (
+    <div className={`lg-strong p-6 ${className}`}>
+      <div className="flex items-center gap-4">
+        <GoogleG className="h-12 w-12" />
+        <div>
+          <p className="text-[19px] leading-tight font-semibold text-ink-950">{site.name}</p>
+          <p className="mt-0.5 text-[12px] font-semibold tracking-[0.16em] text-ink-700/70 uppercase">Google reviews</p>
+        </div>
+      </div>
+      {all.length > 0 && (
+        <div className="mt-5 flex items-center gap-3 border-b border-ink-950/[0.08] pb-5">
+          <Stars n={Math.round(avg)} />
+          <span className="text-[14px] font-semibold text-ink-700">{avg.toFixed(1)} · {all.length} review{all.length === 1 ? "" : "s"}</span>
+        </div>
+      )}
+      <p className={`text-[16px] leading-relaxed text-ink-800 ${all.length ? "mt-5" : "mt-5 border-t border-ink-950/[0.08] pt-5"}`}>See what our clients say about working with Value Trust.</p>
+      <a href={googleReviewsLink} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 border-b-2 border-accent-500 pb-1 text-[14px] font-bold tracking-[0.12em] text-accent-600 uppercase">
+        Read our reviews <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  );
+}
+
 /**
  * Google-style review strip: rating summary, a "Review us on Google" button and a swipeable row of
  * review cards. Reads the testimonials added in the dashboard; renders nothing until one exists.
  * (props other than `service` and `dark` are accepted for older call sites and ignored.)
  */
-export async function Testimonials({ service, dark = false }: { service?: string; dark?: boolean; title?: string; single?: boolean }) {
+export async function Testimonials({ service, dark = false, fallback = false }: { service?: string; dark?: boolean; fallback?: boolean; title?: string; single?: boolean }) {
   const all = await getTestimonials();
-  if (!all.length) return null;
+  if (!all.length) {
+    // No reviews in the dashboard yet: optionally show the compact "Read our reviews" card instead.
+    return fallback ? (
+      <section className="py-20 sm:py-24" data-section="testimonials">
+        <div className="container-x grid items-center gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-7" data-reveal>
+            <h2 className="text-[34px] leading-[1.1] font-semibold text-ink-950 sm:text-[44px]">What our clients say</h2>
+            <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-ink-700">Read what clients have shared about their experience with Value Trust on Google.</p>
+          </div>
+          <div className="lg:col-span-5" data-reveal><GoogleReviewsCard /></div>
+        </div>
+      </section>
+    ) : null;
+  }
   const list = service ? [...all.filter((t) => t.service === service), ...all.filter((t) => t.service !== service)] : all;
   const avg = all.reduce((s, t) => s + t.rating, 0) / all.length;
   const muted = dark ? "text-white/65" : "text-ink-700";
@@ -51,11 +97,9 @@ export async function Testimonials({ service, dark = false }: { service?: string
               <div className="mt-1.5"><Stars n={Math.round(avg)} /></div>
               <p className={`mt-1 text-[13px] ${muted}`}>{all.length} Google review{all.length === 1 ? "" : "s"}</p>
             </div>
-            {site.googleReviewsUrl && (
-              <a href={site.googleReviewsUrl} target="_blank" rel="noopener noreferrer" className="btn-outline">
-                <GoogleG className="h-4 w-4" /> Review us on Google
-              </a>
-            )}
+            <a href={googleReviewsLink} target="_blank" rel="noopener noreferrer" className="btn-outline">
+              <GoogleG className="h-4 w-4" /> Read our reviews
+            </a>
           </div>
         </div>
 

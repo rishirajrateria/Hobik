@@ -21,8 +21,11 @@ const nextConfig: NextConfig = {
     return [
       { source: "/faqs-4", destination: "/faq", permanent: true },
       { source: "/coverage-area", destination: "/areas", permanent: true },
-      { source: "/appointments", destination: "/book-appraisal", permanent: true },
-      { source: "/our-team", destination: "/team", permanent: true },
+      { source: "/appointments", destination: "/get-a-quote", permanent: true },
+      { source: "/book-appraisal", destination: "/get-a-quote", permanent: true },
+      { source: "/pricing", destination: "/get-a-quote", permanent: true },
+      { source: "/team", destination: "/about#team", permanent: true },
+      { source: "/our-team", destination: "/about#team", permanent: true },
       ...Object.entries(legacyServiceRedirects).map(([from, to]) => ({ source: `/services/${from}`, destination: `/services/${to}`, permanent: true })),
     ];
   },

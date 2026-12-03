@@ -78,6 +78,9 @@ async function rebrand() {
     ["request a free quote", "request a quote"],
     ["Get a free appraisal quote", "Request an appraisal quote"],
     ["Get a free quote", "Request a quote"],
+    ["See [our pricing page](/pricing) for what's included in every report, or [request a quote](/get-a-quote).", "[Request a quote](/get-a-quote) and we will confirm the scope and fee before booking."],
+    ["(/pricing)", "(/get-a-quote)"],
+    ["(/book-appraisal)", "(/get-a-quote)"],
   ];
   let changed = 0;
   for (const [from, to] of pairs) {
@@ -85,6 +88,18 @@ async function rebrand() {
     changed += r.length;
   }
   if (changed) console.log(`[db] rebrand: updated ${changed} blog post links/phrases`);
+  // Corrected examples (client feedback): refresh these two articles once, while they still hold the old text.
+  const fixes: [string, string][] = [
+    ["pre-purchase-appraisal-bidding-war-toronto", "$80,000 below your price"],
+    ["low-home-appraisal-what-to-do", "so the shortfall comes out of your pocket.\n"],
+  ];
+  for (const [slug, marker] of fixes) {
+    const [row] = await db.select().from(posts).where(eq(posts.slug, slug));
+    if (!row || !row.content.includes(marker)) continue;
+    const b = parseBlogFile(readFileSync(`content/blog/${slug}.md`, "utf8"), slug);
+    await db.update(posts).set({ content: b.content, excerpt: b.excerpt, seoDescription: b.seoDescription ?? null }).where(eq(posts.id, row.id));
+    console.log(`[db] rebrand: refreshed article ${slug}`);
+  }
 }
 
 /**
