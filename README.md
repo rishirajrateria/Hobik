@@ -110,3 +110,10 @@ These facts came from public listings because the old site couldn't be reached d
 3. Build consistent citations: AIC directory, Yelp, BBB, YellowPages, Bing Places, Apple Business Connect.
 4. Submit `sitemap.xml` in Google Search Console and Bing Webmaster Tools; Bing feeds ChatGPT search.
 5. Publish a new blog post every month from the dashboard.
+
+## Live Google reviews
+
+Set `GOOGLE_PLACES_API_KEY` (Google Cloud: enable "Places API (New)", restrict the key to it) to show the
+company's Google rating, review count and latest reviews, refreshed hourly. `GOOGLE_PLACE_ID` is optional;
+without it the business is found by name. Google returns up to 5 reviews. With no key, the site shows
+the reviews added in Dashboard → Testimonials.
