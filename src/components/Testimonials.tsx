@@ -1,5 +1,6 @@
 import { getTestimonials } from "@/lib/content";
 import { getGoogleReviews } from "@/lib/google-reviews";
+import { ReviewsCarousel, StarRow, type ReviewItem } from "./ReviewsCarousel";
 import { site } from "@/lib/site";
 
 /** Google "G" mark. */
@@ -14,59 +15,38 @@ export function GoogleG({ className = "h-6 w-6" }: { className?: string }) {
   );
 }
 
-function Stars({ n }: { n: number }) {
-  return (
-    <span className="text-[16px] tracking-[0.12em] text-[#f5a623]" aria-label={`${n} out of 5 stars`}>
-      {"★".repeat(n)}
-      <span className="text-ink-950/15">{"★".repeat(5 - n)}</span>
-    </span>
-  );
-}
 
-/** One review as shown on a card, whether it comes live from Google or from the dashboard. */
-type Item = { id: string; name: string; photo?: string; profileUrl?: string; rating: number; text: string; meta: string; google: boolean; service?: string | null };
+const searchLink = `https://www.google.com/search?q=${encodeURIComponent(`${site.name} Toronto reviews`)}`;
 
 /**
- * Live Google reviews when GOOGLE_PLACES_API_KEY is set, otherwise the reviews added in the dashboard.
- * `link` is where "Read our reviews" goes: the real review page, or a Google search until we have one.
+ * The reviews to show. Priority: the reviews in Dashboard → Testimonials (the client's Google reviews,
+ * with reviewer type), then live Google reviews when GOOGLE_PLACES_API_KEY is set.
+ * `link` is where "See all reviews on Google" goes.
  */
-async function loadReviews() {
-  const live = await getGoogleReviews();
-  const searchLink = `https://www.google.com/search?q=${encodeURIComponent(`${site.name} Toronto reviews`)}`;
-  if (live && live.reviews.length) {
-    const items: Item[] = live.reviews.map((r) => ({ id: r.id, name: r.name, photo: r.photo, profileUrl: r.profileUrl, rating: r.rating, text: r.text, meta: r.when, google: true }));
-    return { items, rating: live.rating, count: live.count, link: live.reviewsUrl, writeLink: live.writeUrl, live: true };
-  }
+async function loadReviews(service?: string) {
   const all = await getTestimonials();
-  const items: Item[] = all.map((t) => ({
-    id: t.id,
-    name: t.name,
-    rating: t.rating,
-    text: t.body,
-    meta: [t.location, t.createdAt.toLocaleDateString("en-CA", { month: "long", year: "numeric" })].filter(Boolean).join(" · "),
-    google: (t.source ?? "Google").toLowerCase().includes("google"),
-    service: t.service,
-  }));
-  const rating = items.length ? items.reduce((s, t) => s + t.rating, 0) / items.length : 0;
-  return { items, rating, count: items.length, link: site.googleReviewsUrl || searchLink, writeLink: site.googleReviewsUrl || "", live: false };
-}
-
-function Avatar({ it }: { it: Item }) {
-  if (it.photo) {
-    // eslint-disable-next-line @next/next/no-img-element
-    return <img src={it.photo} alt="" width={44} height={44} referrerPolicy="no-referrer" loading="lazy" className="h-11 w-11 shrink-0 object-cover" />;
+  let link = site.googleReviewsUrl || searchLink;
+  if (all.length) {
+    const ordered = service ? [...all.filter((t) => t.service === service), ...all.filter((t) => t.service !== service)] : all;
+    const items: ReviewItem[] = ordered.map((t) => ({ id: t.id, name: t.name, role: t.role ?? undefined, text: t.body, rating: t.rating }));
+    return { items, link };
   }
-  return <span className="grid h-11 w-11 shrink-0 place-items-center bg-accent-500 text-[18px] font-bold text-ink-950">{(it.name || "?").slice(0, 1).toUpperCase()}</span>;
+  const live = await getGoogleReviews();
+  if (live && live.reviews.length) {
+    link = live.reviewsUrl;
+    return { items: live.reviews.map((r) => ({ id: r.id, name: r.name, text: r.text, rating: r.rating, photo: r.photo })), link };
+  }
+  return { items: [] as ReviewItem[], link };
 }
 
 /**
- * Compact Google reviews card: Google mark, business name, rating and count (only when real reviews
- * exist), a short line and a "Read our reviews" link.
+ * Google reviews card: Google mark, business name, five stars, "5 Star · 50+ Reviews" (client-supplied),
+ * a short line and a "Read our reviews" link.
  */
-export async function GoogleReviewsCard({ className = "" }: { className?: string }) {
-  const r = await loadReviews();
+export function GoogleReviewsCard({ className = "" }: { className?: string }) {
+  const g = site.googleRating;
   return (
-    <div className={`lg-strong p-6 ${className}`}>
+    <div className={`lg-strong p-6 sm:p-7 ${className}`}>
       <div className="flex items-center gap-4">
         <GoogleG className="h-12 w-12" />
         <div>
@@ -74,14 +54,10 @@ export async function GoogleReviewsCard({ className = "" }: { className?: string
           <p className="mt-0.5 text-[12px] font-semibold tracking-[0.16em] text-ink-700/70 uppercase">Google reviews</p>
         </div>
       </div>
-      {r.count > 0 && (
-        <div className="mt-5 flex items-center gap-3 border-b border-ink-950/[0.08] pb-5">
-          <Stars n={Math.round(r.rating)} />
-          <span className="text-[14px] font-semibold text-ink-700">{r.rating.toFixed(1)} · {r.count} review{r.count === 1 ? "" : "s"}</span>
-        </div>
-      )}
-      <p className={`text-[16px] leading-relaxed text-ink-800 ${r.count ? "mt-5" : "mt-5 border-t border-ink-950/[0.08] pt-5"}`}>See what our clients say about working with Value Trust.</p>
-      <a href={r.link} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 border-b-2 border-accent-500 pb-1 text-[14px] font-bold tracking-[0.12em] text-accent-600 uppercase">
+      <div className="mt-5"><StarRow n={g.stars} className="h-7 w-7" /></div>
+      <p className="mt-2 text-[15px] font-semibold text-ink-800">{g.label} · {g.count} Reviews</p>
+      <p className="mt-4 border-t border-ink-950/[0.08] pt-4 text-[16px] leading-relaxed text-ink-800">Trusted by homeowners, mortgage brokers and lenders for accurate, timely appraisals.</p>
+      <a href={site.googleReviewsUrl || searchLink} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 border-b-2 border-accent-500 pb-1 text-[14px] font-bold tracking-[0.12em] text-accent-600 uppercase">
         Read our reviews <span aria-hidden="true">→</span>
       </a>
     </div>
@@ -89,14 +65,14 @@ export async function GoogleReviewsCard({ className = "" }: { className?: string
 }
 
 /**
- * Google-style review strip: rating summary, "Read our reviews" / "Write a review" buttons and a
- * swipeable row of review cards. Shows live Google reviews when configured, else the dashboard reviews.
+ * Google reviews section: heading, "5 Star · 50+ Reviews" summary and a carousel showing a few
+ * reviews at a time, with a "See all reviews on Google" button.
  * (`title` and `single` are accepted for older call sites and ignored.)
  */
 export async function Testimonials({ service, dark = false, fallback = false }: { service?: string; dark?: boolean; fallback?: boolean; title?: string; single?: boolean }) {
-  const r = await loadReviews();
-  const all = r.items;
-  if (!all.length) {
+  const { items, link } = await loadReviews(service);
+  const g = site.googleRating;
+  if (!items.length) {
     // No reviews yet: optionally show the compact "Read our reviews" card instead.
     return fallback ? (
       <section className="py-20 sm:py-24" data-section="testimonials">
@@ -110,11 +86,10 @@ export async function Testimonials({ service, dark = false, fallback = false }: 
       </section>
     ) : null;
   }
-  const list = service ? [...all.filter((t) => t.service === service), ...all.filter((t) => t.service !== service)] : all;
   const muted = dark ? "text-white/65" : "text-ink-700";
 
   return (
-    <section className={`py-20 sm:py-24 ${dark ? "dark-glow" : ""}`} data-section="testimonials" data-live-google={r.live || undefined}>
+    <section className={`py-20 sm:py-24 ${dark ? "dark-glow" : ""}`} data-section="testimonials">
       <div className="container-x">
         <div className="flex flex-wrap items-end justify-between gap-8">
           <div data-reveal>
@@ -125,45 +100,21 @@ export async function Testimonials({ service, dark = false, fallback = false }: 
             <h2 className={`mt-4 text-[34px] leading-[1.1] font-semibold sm:text-[44px] ${dark ? "text-paper" : "text-ink-950"}`}>What our clients say</h2>
           </div>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3" data-reveal>
-            <div className={dark ? "text-paper" : "text-ink-950"}>
-              <p className="text-[40px] leading-none font-semibold tabular-nums">{r.rating.toFixed(1)}</p>
-              <div className="mt-1.5"><Stars n={Math.round(r.rating)} /></div>
-              <p className={`mt-1 text-[13px] ${muted}`}>{r.count} Google review{r.count === 1 ? "" : "s"}</p>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <a href={r.link} target="_blank" rel="noopener noreferrer" className="btn-outline">
-                <GoogleG className="h-4 w-4" /> Read our reviews
-              </a>
-              {r.writeLink && (
-                <a href={r.writeLink} target="_blank" rel="noopener noreferrer" className="btn-primary">Write a review</a>
-              )}
+            <div>
+              <StarRow n={g.stars} className="h-6 w-6" />
+              <p className={`mt-1.5 text-[15px] font-semibold ${dark ? "text-paper" : "text-ink-950"}`}>{g.label} · {g.count} Reviews</p>
             </div>
           </div>
         </div>
 
-        <ul className="-mx-5 mt-10 flex snap-x scroll-px-5 gap-4 overflow-x-auto px-5 pb-4 sm:-mx-8 sm:scroll-px-8 sm:px-8 lg:-mx-12 lg:scroll-px-12 lg:px-12 [scrollbar-width:thin]">
-          {list.map((t) => (
-            <li key={t.id} className="snap-start">
-              <figure className={`flex h-full w-[300px] flex-col p-6 sm:w-[360px] ${dark ? "lg-dark" : "lg-strong"}`}>
-                <div className="flex items-center gap-3">
-                  <Avatar it={t} />
-                  <div className="min-w-0 flex-1">
-                    {t.profileUrl ? (
-                      <a href={t.profileUrl} target="_blank" rel="noopener noreferrer" className={`block truncate text-[16px] font-semibold ${dark ? "text-paper" : "text-ink-950"}`}>{t.name}</a>
-                    ) : (
-                      <p className={`truncate text-[16px] font-semibold ${dark ? "text-paper" : "text-ink-950"}`}>{t.name}</p>
-                    )}
-                    <p className={`truncate text-[13px] ${muted}`}>{t.meta}</p>
-                  </div>
-                  {t.google && <GoogleG className="h-5 w-5 shrink-0" />}
-                </div>
-                <div className="mt-4"><Stars n={t.rating} /></div>
-                <blockquote className={`mt-3 line-clamp-6 text-[15px] leading-relaxed ${dark ? "text-white/85" : "text-ink-800"}`}>{t.text}</blockquote>
-                {r.live && <a href={r.link} target="_blank" rel="noopener noreferrer" className={`mt-3 text-[13px] font-semibold underline underline-offset-4 ${dark ? "text-accent-300" : "text-accent-600"}`}>Read on Google</a>}
-              </figure>
-            </li>
-          ))}
-        </ul>
+        <div className="mt-10" data-reveal><ReviewsCarousel items={items} dark={dark} /></div>
+
+        <div className="mt-8 flex justify-center" data-reveal>
+          <a href={link} target="_blank" rel="noopener noreferrer" className={dark ? "btn-ghost" : "btn-ink"}>
+            <GoogleG className="h-4 w-4" /> See all reviews on Google <span aria-hidden="true">→</span>
+          </a>
+        </div>
+        <p className={`sr-only ${muted}`}>Reviews are from clients of Value Trust Appraisals Inc. on Google.</p>
       </div>
     </section>
   );

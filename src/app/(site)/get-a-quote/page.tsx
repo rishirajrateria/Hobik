@@ -12,6 +12,12 @@ export const metadata = pageMeta({
   path: "/get-a-quote",
 });
 
+const assurances: [string, string, string][] = [
+  ["tag", "Clear scope and fees", "We confirm the scope and fee before booking."],
+  ["building", "Experience across property types", "Residential and commercial valuation experience."],
+  ["calendar", "Clear timelines", "We confirm the expected delivery date before booking."],
+];
+
 export default function QuotePage() {
   return (
     <>
@@ -19,29 +25,26 @@ export default function QuotePage() {
         crumbs={[{ name: "Request a Quote", path: "/get-a-quote" }]}
         eyebrow="Request a quote"
         title={<>Tell us about the property</>}
-        answer="Fill out some info and we will be in touch shortly. We'll confirm your fee and the earliest inspection time."
+        answer="Share a few details about the property and what you need the appraisal for. We'll follow up with your fee, expected turnaround, and next steps."
         aside={<QuoteForm location="quote_page" />}
       >
-        <p className="mt-8 text-[16px] text-ink-700">Prefer to talk? Call <CallLink href={telHref} location="quote_page" className="font-semibold text-ink-950 underline decoration-ink-950/25 underline-offset-4 hover:decoration-accent-500">{site.phone}</CallLink></p>
-      </PageHero>
-      <section className="container-x pb-4">
-        <ul className="grid gap-4 md:grid-cols-3">
-          {[
-            ["tag", "Clear scope and fees", "We confirm the scope and fee before booking."],
-            ["building", "Experience across property types", "Residential and commercial valuation experience."],
-            ["calendar", "Clear timelines", "We confirm the expected delivery date before booking."],
-          ].map(([icon, t, d], i) => (
-            <li key={t} className="lg flex items-center gap-4 px-5 py-5" data-reveal style={{ "--d": i } as React.CSSProperties}>
-              <Icon name={icon as "tag"} className="h-7 w-7 shrink-0 text-accent-600" />
-              <span className="self-stretch border-l border-ink-950/10" aria-hidden="true" />
+        <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+          <span className="text-[16px] text-ink-800">Prefer to talk?</span>
+          <CallLink href={telHref} location="quote_page" className="btn-outline"><Icon name="phone" className="h-4 w-4" /> Call {site.phone}</CallLink>
+        </div>
+        <p className="mt-3 text-[14px] text-ink-700">{site.hoursLabel}</p>
+        <ul className="mt-9 max-w-lg divide-y divide-ink-950/[0.08] border-t border-ink-950/[0.08]">
+          {assurances.map(([icon, t, d]) => (
+            <li key={t} className="flex items-start gap-4 py-4">
+              <Icon name={icon as "tag"} className="mt-0.5 h-6 w-6 shrink-0 text-accent-600" />
               <div>
                 <p className="text-[16px] leading-snug font-semibold text-ink-950">{t}</p>
-                <p className="mt-1 text-[14px] leading-snug text-ink-700">{d}</p>
+                <p className="mt-0.5 text-[14px] leading-snug text-ink-700">{d}</p>
               </div>
             </li>
           ))}
         </ul>
-      </section>
+      </PageHero>
       <Testimonials />
       <section className="container-x py-20"><Process /></section>
     </>

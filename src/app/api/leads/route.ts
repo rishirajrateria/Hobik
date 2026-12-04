@@ -41,6 +41,12 @@ export async function POST(req: Request) {
     if (value && f.type === "tel" && value.replace(/\D/g, "").length < 10) return NextResponse.json({ error: "Please enter a valid phone number." }, { status: 422 });
     if (value) answers.push({ key: f.key, label: f.label, value });
   }
+  // Fields sharing a requireOneOf group (e.g. phone OR email): at least one must be answered.
+  for (const g of new Set(form.fields.filter((f) => f.requireOneOf).map((f) => f.requireOneOf))) {
+    if (!form.fields.some((f) => f.requireOneOf === g && answers.some((a) => a.key === f.key))) {
+      return NextResponse.json({ error: "Please provide a phone number or email so we can reply." }, { status: 422 });
+    }
+  }
   if (!answers.length) return NextResponse.json({ error: "Empty submission" }, { status: 422 });
   const get = (k: string) => answers.find((a) => a.key === k)?.value || null;
 

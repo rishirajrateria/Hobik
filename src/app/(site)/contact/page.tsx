@@ -1,44 +1,35 @@
 import { pageMeta } from "@/lib/seo";
 import { site, telHref } from "@/lib/site";
+import { Icon } from "@/components/Icon";
 import { QuoteForm } from "@/components/QuoteForm";
 import { CallLink } from "@/components/Tracked";
 import { PageHero } from "@/components/Sections";
 
 export const metadata = pageMeta({
   title: "Contact Value Trust Appraisals Inc.",
-  description: `Call ${site.phone} or email ${site.email} to request an appraisal quote. Serving the GTHA and Southern Ontario.`,
+  description: `Call ${site.phone} or email ${site.email} to talk through your appraisal, or request a quote online. Serving the GTHA, Niagara and Simcoe.`,
   path: "/contact",
 });
 
 export default function ContactPage() {
-  const cards = [
-    { icon: "phone", t: "Call", v: site.phone, href: telHref, call: true },
-    { icon: "mail", t: "Email", v: site.email, href: `mailto:${site.email}` },
-    { icon: "globe", t: "Coverage", v: `${site.coverage}, case by case` },
-  ];
   return (
     <>
       <PageHero
         crumbs={[{ name: "Contact", path: "/contact" }]}
         eyebrow="Contact"
-        title={<>Call or email us</>}
-        answer="Alternatively, fill out the form and we will get back to you."
+        title={<>How can we help with your appraisal?</>}
+        answer="Tell us a little about the property and why you need an appraisal. We'll confirm the fee, expected turnaround, and next steps before you book."
         aside={<QuoteForm location="contact" />}
       >
-        <dl className="mt-10 grid max-w-2xl lg !rounded-[24px] px-5 sm:px-6 sm:grid-cols-2 sm:gap-x-10">
-          {cards.map((c) => (
-            <div key={c.t} className="border-b border-ink-100 py-4">
-              <dt className="text-[12px] font-semibold tracking-[0.16em] text-accent-600 uppercase">{c.t}</dt>
-              <dd className="mt-1.5 text-[16px] break-words text-ink-950">
-                {!c.href ? c.v : c.call ? (
-                  <CallLink href={c.href} location="contact_card" className="font-display text-[22px] hover:text-accent-600">{c.v}</CallLink>
-                ) : (
-                  <a href={c.href} className="underline decoration-ink-950/25 underline-offset-4 hover:decoration-accent-500" {...(c.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}>{c.v}</a>
-                )}
-              </dd>
-            </div>
-          ))}
-        </dl>
+        <span className="mt-8 block h-[3px] w-14 rounded-full bg-accent-500" aria-hidden="true" />
+        <h2 className="mt-8 text-[26px] font-semibold text-ink-950">Prefer to talk it through?</h2>
+        <p className="mt-2 max-w-md text-[17px] leading-relaxed text-ink-700">Not sure what type of appraisal you need? Give us a call. We&apos;re happy to help.</p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <CallLink href={telHref} location="contact_call" className="btn-outline"><Icon name="phone" className="h-4 w-4" /> Call {site.phone}</CallLink>
+          <a href={`mailto:${site.email}`} className="btn-outline"><Icon name="mail" className="h-4 w-4" /> Email Hobikh</a>
+        </div>
+        <p className="mt-6 text-[15px] text-ink-800"><strong className="font-semibold">Business hours</strong> · {site.hoursLabel}</p>
+        <p className="mt-2 max-w-md text-[15px] leading-relaxed text-ink-700">Based in Toronto, serving the Greater Toronto and Hamilton Area, Niagara Region and Simcoe County. Other Southern Ontario assignments considered case by case.</p>
       </PageHero>
     </>
   );

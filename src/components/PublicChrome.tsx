@@ -1,6 +1,5 @@
 import Script from "next/script";
 import { businessSchema, websiteSchema } from "@/lib/schema";
-import { getTestimonials } from "@/lib/content";
 import { JsonLd } from "./Sections";
 import { Tracker } from "./Tracker";
 import { Motion } from "./Motion";
@@ -8,8 +7,7 @@ import { Motion } from "./Motion";
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
 
 /** Everything the public site loads on every page: GTM, first-party tracker, business schema. */
-export async function PublicChrome() {
-  const testimonials = await getTestimonials();
+export function PublicChrome() {
   return (
     <>
       {GTM_ID && (
@@ -24,7 +22,7 @@ export async function PublicChrome() {
       )}
       <Motion />
       <Tracker />
-      <JsonLd data={[businessSchema(testimonials), websiteSchema()]} />
+      <JsonLd data={[businessSchema(), websiteSchema()]} />
     </>
   );
 }

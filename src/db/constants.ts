@@ -15,6 +15,8 @@ export type FormField = {
   placeholder?: string;
   help?: string;
   required: boolean;
+  /** Fields sharing this group name: at least one of them must be filled (e.g. phone OR email). */
+  requireOneOf?: string;
   options?: string[];
   width: "full" | "half";
 };

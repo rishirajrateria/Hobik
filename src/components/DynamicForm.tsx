@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import type { FormField } from "@/db/constants";
 import type { FormConfig } from "@/lib/defaultForms";
 import { site, telHref } from "@/lib/site";
@@ -43,13 +43,22 @@ export function DynamicForm({
   const steps = useMemo(() => groupSteps(form.fields), [form.fields]);
   const set = (k: string, v: string | string[]) => setValues((p) => ({ ...p, [k]: v }));
 
-  function missing(fields: FormField[]) {
-    return fields.find((f) => f.required && !(Array.isArray(values[f.key]) ? (values[f.key] as string[]).length : String(values[f.key] ?? "").trim()));
+  const filled = (f: FormField) => (Array.isArray(values[f.key]) ? (values[f.key] as string[]).length > 0 : String(values[f.key] ?? "").trim().length > 0);
+
+  /** The first unanswered required field, or a "phone or email" group with nothing filled in. */
+  function missing(fields: FormField[]): { label: string; group?: boolean } | undefined {
+    const one = fields.find((f) => f.required && !filled(f));
+    if (one) return one;
+    const groups = new Set(fields.filter((f) => f.requireOneOf).map((f) => f.requireOneOf!));
+    for (const g of groups) {
+      if (!fields.some((f) => f.requireOneOf === g && filled(f))) return { label: "a phone number or email so we can reply", group: true };
+    }
+    return undefined;
   }
 
   async function submit() {
     const m = missing(form.fields);
-    if (m) return setError(`Please complete: ${m.label}`);
+    if (m) return setError(m.group ? `Please provide ${m.label}.` : `Please complete: ${m.label}`);
     if (preview) return setStatus("done");
     setError("");
     setStatus("sending");
@@ -109,7 +118,7 @@ export function DynamicForm({
     const last = step === steps.length - 1;
     const next = () => {
       const m = missing(cur);
-      if (m) return setError(`Please complete: ${m.label}`);
+      if (m) return setError(m.group ? `Please provide ${m.label}.` : `Please complete: ${m.label}`);
       setError("");
       if (last) submit();
       else setStep(step + 1);
@@ -148,7 +157,14 @@ export function DynamicForm({
     <form onSubmit={(e) => { e.preventDefault(); submit(); }} className="relative lg-strong p-6 text-ink-950 sm:p-8" aria-label={form.title} data-no-track={preview || undefined}>
       {header}
       <div className="mt-6 grid gap-3 sm:grid-cols-2">
-        {form.fields.map((f) => <Field key={f.id} f={f} uid={uid} value={values[f.key]} onChange={(v) => set(f.key, v)} />)}
+        {form.fields.map((f, i) => (
+          <Fragment key={f.id}>
+            <Field f={f} uid={uid} value={values[f.key]} onChange={(v) => set(f.key, v)} />
+            {f.requireOneOf && form.fields[i + 1]?.requireOneOf !== f.requireOneOf && (
+              <p className="-mt-1 text-[13px] text-ink-700 sm:col-span-2">Provide a phone number or email so we can reply.</p>
+            )}
+          </Fragment>
+        ))}
       </div>
       <button type="submit" disabled={status === "sending"} className="btn-primary mt-5 w-full text-lg disabled:opacity-70">
         {status === "sending" ? "Sending…" : form.submitLabel} <Icon name="arrow" className="h-5 w-5" />

@@ -1,5 +1,5 @@
 import map from "./coverage-map.json";
-import { areas } from "./areas";
+import { getServiceAreaRegion } from "./serviceAreas";
 
 /**
  * Clickable coverage map data. Shapes were traced from the client's Southern Ontario county map
@@ -15,10 +15,11 @@ export type CoverageRegion = {
   r: number;
   /** Label lines, for names too long for one line. */
   label: string[];
-  cities: { slug: string; name: string }[];
+  /** Places in the region, linked to our own page when we have one. */
+  cities: { slug?: string; name: string }[];
 };
 
-export const MAIN_IDS = ["toronto", "peel", "york", "halton", "durham", "hamilton"] as const;
+export const MAIN_IDS = ["toronto", "peel", "york", "halton", "durham", "hamilton", "niagara", "simcoe"] as const;
 
 const LABELS: Record<string, string[]> = {
   "stormont-dundas-glengarry": ["Stormont,", "Dundas &", "Glengarry"],
@@ -49,12 +50,12 @@ export const regions: CoverageRegion[] = map.regions.map((r) => ({
   ly: ANCHOR[r.id]?.[1] ?? r.ly,
   r: r.r,
   label: LABELS[r.id] ?? [r.name],
-  cities: areas.filter((a) => REGION_OF_AREA[a.region] === r.id).map((a) => ({ slug: a.slug, name: a.name })),
+  cities: (getServiceAreaRegion(r.id)?.places ?? []).map((p) => ({ slug: p.page, name: p.name })),
 }));
 
 export const lakePath: string = map.lake;
 export const viewBox: [number, number, number, number] = [-12, -8, 750, 497];
-/** Close-up of the GTHA, same aspect ratio as the full map. */
-export const GTHA_BOX: [number, number, number, number] = [212, 190, 218, 144.4];
+/** Close-up of the main coverage area (GTHA, Niagara, Simcoe), same aspect ratio as the full map. */
+export const GTHA_BOX: [number, number, number, number] = [124, 104.5, 397.6, 263.5];
 
 export const regionOfArea = (region: string) => REGION_OF_AREA[region];

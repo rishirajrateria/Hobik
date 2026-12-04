@@ -136,7 +136,7 @@ export function TrustStrip() {
     ["seal", "AACI", "Designated appraiser", "stamp"],
     ["report", "CUSPAP", "Compliant reports", "pop"],
     ["clock", "On time", "Timely reports", "flip"],
-    ["pin", "GTHA", "+ Southern Ontario, case by case", "drop"],
+    ["pin", "GTHA+", "Niagara & Simcoe too. Southern Ontario case by case", "drop"],
   ];
   return (
     <div className="container-x">
@@ -264,7 +264,7 @@ export function TurnaroundBand() {
           <div>
             <p className="text-[12px] font-semibold tracking-[0.16em] text-accent-600 uppercase">Rush requests</p>
             <p className="mt-1.5 text-[26px] leading-tight font-semibold text-ink-950 sm:text-[30px]">Need it sooner?</p>
-            <p className="mt-1.5 text-[14px] leading-snug text-ink-700">We will always try to work with you to meet it. Call to confirm rush availability.</p>
+            <p className="mt-1.5 text-[14px] leading-snug text-ink-700">We’ll do our best to work with you to meet your deadline. Give us a call to check rush availability.</p>
             <CallLink href={telHref} location="turnaround" className="mt-1.5 inline-block text-[15px] font-semibold text-ink-950 underline decoration-accent-500 underline-offset-4">{site.phone}</CallLink>
           </div>
         </div>
@@ -503,9 +503,9 @@ export function PageHero({
 /** FAQ / Articles switcher: articles live inside the FAQ section instead of the main header. */
 export function ContentTabs({ active }: { active: "faq" | "articles" }) {
   return (
-    <div className="mt-8 inline-flex border border-ink-950/15 bg-white/60 p-1 backdrop-blur-xl" role="tablist" aria-label="FAQ and articles">
+    <div className="mt-8 inline-flex rounded-full border border-ink-950/15 bg-white/60 p-1 backdrop-blur-xl" role="tablist" aria-label="FAQ and articles">
       {([["faq", "FAQ", "/faq"], ["articles", "Articles", "/blog"]] as const).map(([k, label, href]) => (
-        <Link key={k} href={href} role="tab" aria-selected={active === k} className={`px-6 py-2.5 text-[15px] font-semibold transition-colors ${active === k ? "bg-ink-950 text-paper" : "text-ink-800 hover:bg-white"}`}>{label}</Link>
+        <Link key={k} href={href} role="tab" aria-selected={active === k} className={`rounded-full px-6 py-2.5 text-[15px] font-semibold transition-colors ${active === k ? "bg-ink-950 text-paper" : "text-ink-800 hover:bg-white"}`}>{label}</Link>
       ))}
     </div>
   );

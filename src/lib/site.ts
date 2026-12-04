@@ -31,8 +31,12 @@ export const site = {
   yearsExperience: "10+",
   credentials: "AACI-designated appraiser, Appraisal Institute of Canada (AIC)",
   /** Where we work: main area plus case-by-case coverage. */
-  coverage: "GTHA + Southern Ontario",
-  coverageNote: "Main coverage is the Greater Toronto and Hamilton Area. Elsewhere in Southern Ontario on a case-by-case basis.",
+  coverage: "GTHA, Niagara & Simcoe",
+  coverageNote: "Main coverage is the Greater Toronto and Hamilton Area, Niagara Region and Simcoe County. Elsewhere in Southern Ontario on a case-by-case basis.",
+  hours: [{ days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: "08:00", closes: "22:00" }],
+  hoursLabel: "Monday to Sunday, 8 a.m.–10 p.m. ET",
+  /** Shown on the Google reviews card (client-supplied). */
+  googleRating: { stars: 5, label: "5 Star", count: "50+" },
   propertyTypes: ["Residential", "Multi-residential", "Commercial", "Institutional", "Industrial", "Agricultural"],
   /** Typical turnaround after inspection (confirmed by the client). */
   turnaround: { residential: "2–3 business days", commercial: "7–10 business days" },

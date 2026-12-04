@@ -15,6 +15,7 @@ import { forms, posts, events, leads, testimonials, users } from "../src/db/sche
 import { defaultBookingForm, defaultQuoteForm } from "../src/lib/defaultForms";
 import { legacyServiceRedirects } from "../src/lib/services";
 import { parseBlogFile } from "../src/lib/blogfile";
+import { clientReviews } from "../src/lib/clientReviews";
 
 // Migrations use a direct (unpooled) connection when the host provides one (Neon does).
 const url = process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL || process.env.POSTGRES_URL || "";
@@ -67,6 +68,13 @@ async function rebrand() {
     await db.update(forms).set(rest).where(eq(forms.id, row.id));
     console.log(`[db] rebrand: updated form "${f.slug}"`);
   }
+  // The quote form moves to "phone OR email" (client feedback). Only forms still on the old fields are replaced.
+  const [quote] = await db.select().from(forms).where(eq(forms.slug, "quote"));
+  if (quote && !JSON.stringify(quote.fields).includes("requireOneOf")) {
+    const { id: _i, slug: _s, name: _n, ...rest } = defaultQuoteForm;
+    await db.update(forms).set(rest).where(eq(forms.id, quote.id));
+    console.log('[db] rebrand: quote form now asks for phone or email');
+  }
   // Sample testimonials are removed; real (Google) reviews are added in the dashboard.
   const removed = await db.delete(testimonials).where(ilike(testimonials.body, "demo testimonial%")).returning({ id: testimonials.id });
   if (removed.length) console.log(`[db] rebrand: removed ${removed.length} sample testimonials`);
@@ -88,6 +96,15 @@ async function rebrand() {
     changed += r.length;
   }
   if (changed) console.log(`[db] rebrand: updated ${changed} blog post links/phrases`);
+  // The client's Google reviews (with reviewer type), added once per reviewer and editable in the dashboard.
+  const existing = new Set((await db.select({ n: testimonials.name }).from(testimonials)).map((t) => t.n));
+  let addedReviews = 0;
+  for (const [i, r] of clientReviews.entries()) {
+    if (existing.has(r.name)) continue;
+    await db.insert(testimonials).values({ name: r.name, role: r.role, rating: 5, body: r.body, source: "Google", status: "published", sortOrder: i });
+    addedReviews++;
+  }
+  if (addedReviews) console.log(`[db] rebrand: added ${addedReviews} Google reviews`);
   // Corrected examples (client feedback): refresh these two articles once, while they still hold the old text.
   const fixes: [string, string][] = [
     ["pre-purchase-appraisal-bidding-war-toronto", "$80,000 below your price"],

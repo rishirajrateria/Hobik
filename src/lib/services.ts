@@ -187,7 +187,7 @@ export const services: Service[] = [
       "A litigation appraisal provides an independent, well-supported opinion of value for a legal dispute, such as a partnership or shareholder dispute, a partition, or a damages claim. Reports can be current or retrospective.",
     keywords: ["litigation appraisal Toronto", "expert appraisal court Ontario"],
     highlights: [{ label: "Value type", value: "Current or retrospective" }, STANDARD, SIGNED],
-    bullets: ["Independent, impartial opinion of value", "Clearly documented method and support", "Current or retrospective dates", "Expert witness testimony in court is available upon request for an additional fee."],
+    bullets: ["Independent, impartial opinion of value", "Clearly documented method and support", "Current or retrospective dates", "Expert witness testimony in court is available upon request for an additional fee"],
     forWho: ["Litigation lawyers", "Parties to a dispute", "Mediators"],
     faqs: [],
   },

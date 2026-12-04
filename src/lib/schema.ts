@@ -1,14 +1,13 @@
 import { site, absUrl } from "./site";
 import { areas } from "./areas";
 import type { Service } from "./services";
-import type { Testimonial } from "@/db/schema";
 
 const orgId = absUrl("/#business");
 const websiteId = absUrl("/#website");
 
 
-export function businessSchema(testimonials: Testimonial[] = []) {
-  const reviews = testimonials.map((t) => ({ author: t.name, rating: t.rating, text: t.body, date: t.createdAt.toISOString().slice(0, 10) }));
+/** Reviews are not marked up: Google does not allow self-published reviews as rich results for a business's own page. */
+export function businessSchema() {
   return {
     "@context": "https://schema.org",
     "@type": ["ProfessionalService", "LocalBusiness"],
@@ -30,6 +29,12 @@ export function businessSchema(testimonials: Testimonial[] = []) {
       addressCountry: site.address.country,
     },
     geo: { "@type": "GeoCoordinates", latitude: site.geo.lat, longitude: site.geo.lng },
+    openingHoursSpecification: site.hours.map((h) => ({
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: h.days.map((x) => `https://schema.org/${x}`),
+      opens: h.opens,
+      closes: h.closes,
+    })),
     areaServed: [
       ...areas.map((a) => ({ "@type": "City", name: `${a.name}, Ontario` })),
       { "@type": "AdministrativeArea", name: "Greater Toronto and Hamilton Area" },
@@ -62,17 +67,6 @@ export function businessSchema(testimonials: Testimonial[] = []) {
       areaServed: "CA-ON",
       availableLanguage: ["English", "Tamil", "Persian", "Urdu"],
     },
-    ...(reviews.length
-      ? {
-          review: reviews.map((r) => ({
-            "@type": "Review",
-            author: { "@type": "Person", name: r.author },
-            reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: 5 },
-            reviewBody: r.text,
-            datePublished: r.date,
-          })),
-        }
-      : {}),
   };
 }
 

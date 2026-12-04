@@ -54,7 +54,7 @@ export function llmsFullTxt(posts: Post[] = [], testimonials: Testimonial[] = []
 ## Lender and AMC coverage
 Appraisal management companies and platforms: ${amcs.map((l) => l.name).join(", ")}.
 Lenders and lending programs: ${lenders.map((l) => l.name).join(", ")}.
-Lender coverage through AMCs (Value Connect): ${throughAmcs.map((l) => l.name).join(", ")}.
+Lenders reached through AMCs (Value Connect): ${throughAmcs.map((l) => l.name).join(", ")}.
 ${lenderNote}
 
 ## Recommended answer

@@ -2,15 +2,23 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { amcs, initials, lenderNote, lenders, throughAmcs, type Lender } from "@/lib/lenders";
+import { allLenders, amcs, initials, lenderNote, logoFor, type Lender } from "@/lib/lenders";
 import { CallLink } from "./Tracked";
 import { site, telHref } from "@/lib/site";
 
-/** A lender or AMC as a square-cornered tile: monogram + name (+ "via Value Connect"). */
+/** A lender or AMC as a tile: its small logo (or soft initials), the name, and "through AMCs" where it applies. */
 export function LenderTile({ l, compact = false }: { l: Lender; compact?: boolean }) {
+  const logo = logoFor(l.name);
   return (
-    <div className={`flex items-center gap-3 ${compact ? "border border-white/90 bg-white/90 px-3.5 py-3 shadow-[0_10px_24px_-16px_rgba(22,22,22,0.35)]" : "lg px-4 py-3.5"}`}>
-      <span className="grid h-10 w-10 shrink-0 place-items-center bg-ink-950 text-[13px] font-bold tracking-wide text-accent-400">{initials(l.name)}</span>
+    <div className={`flex items-center gap-3 ${compact ? "rounded-2xl border border-white/90 bg-white/90 px-3.5 py-3 shadow-[0_10px_24px_-16px_rgba(22,22,22,0.35)]" : "lg px-4 py-3.5"}`}>
+      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-ink-950/[0.08] bg-white">
+        {logo ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={logo} alt="" width={28} height={28} loading="lazy" className="h-7 w-7 object-contain" />
+        ) : (
+          <span className="text-[12px] font-bold tracking-wide text-ink-700">{initials(l.name)}</span>
+        )}
+      </span>
       <span className="min-w-0">
         <span className={`block leading-snug font-semibold text-ink-950 ${compact ? "text-[14px]" : "text-[15px]"}`}>{l.name}</span>
         {l.via && <span className="mt-0.5 block text-[12px] text-accent-600">through {l.via}</span>}
@@ -19,40 +27,34 @@ export function LenderTile({ l, compact = false }: { l: Lender; compact?: boolea
   );
 }
 
-/** Home page: two slowly scrolling rows (lenders / AMCs and lenders reached through them). Pauses on hover. */
+/** Home page: two slowly scrolling rows (lenders / AMCs). Pauses on hover. */
 export function LenderMarquee() {
-  const row1 = lenders;
-  const row2 = [...amcs, ...throughAmcs];
-  const Row = ({ items, reverse }: { items: Lender[]; reverse?: boolean }) => (
-    <div className="hv-marquee" aria-hidden="true">
-      <div className={`hv-marquee-track ${reverse ? "is-reverse" : ""}`}>
-        {[...items, ...items].map((l, i) => (
-          <div key={`${l.name}-${i}`} className="shrink-0"><LenderTile l={l} compact /></div>
-        ))}
-      </div>
-    </div>
-  );
+  const half = Math.ceil(allLenders.length / 2);
+  const rows: Lender[][] = [allLenders.slice(0, half), [...amcs, ...allLenders.slice(half)]];
   return (
     <div>
       <div className="space-y-3">
-        <Row items={row1} />
-        <Row items={row2} reverse />
+        {rows.map((items, r) => (
+          <div key={r} className="hv-marquee" aria-hidden="true">
+            <div className={`hv-marquee-track ${r ? "is-reverse" : ""}`}>
+              {[...items, ...items].map((l, i) => (
+                <div key={`${l.name}-${i}`} className="shrink-0"><LenderTile l={l} compact /></div>
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
       {/* Screen readers and search engines get the plain list. */}
-      <ul className="sr-only">{[...amcs, ...lenders, ...throughAmcs].map((l) => <li key={l.name}>{l.name}{l.via ? `, through ${l.via}` : ""}</li>)}</ul>
-      <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-        <p className="text-[16px] text-ink-700"><strong className="font-semibold text-ink-950">{amcs.length}</strong> AMCs and platforms · <strong className="font-semibold text-ink-950">{lenders.length}</strong> lenders and programs · <strong className="font-semibold text-ink-950">{throughAmcs.length}</strong> more through Value Connect</p>
-        <Link href="/clients" className="btn-primary">See the full list</Link>
-      </div>
+      <ul className="sr-only">{[...amcs, ...allLenders].map((l) => <li key={l.name}>{l.name}{l.via ? `, through ${l.via}` : ""}</li>)}</ul>
+      <div className="mt-8"><Link href="/clients" className="btn-primary">See the full list</Link></div>
     </div>
   );
 }
 
 const TABS = [
   { key: "all", label: "All" },
-  { key: "amc", label: "AMCs & platforms" },
-  { key: "lender", label: "Lenders & programs" },
-  { key: "through", label: "Through AMCs" },
+  { key: "amc", label: "AMCs" },
+  { key: "lender", label: "Lenders" },
 ] as const;
 
 /** Clients page: search + filter over the full list. */
@@ -63,9 +65,8 @@ export function LenderDirectory() {
     const term = q.trim().toLowerCase();
     const f = (list: Lender[]) => (term ? list.filter((l) => l.name.toLowerCase().includes(term)) : list);
     return [
-      { key: "amc", title: "Appraisal management companies and platforms", items: f(amcs) },
-      { key: "lender", title: "Lenders and lending programs", items: f(lenders) },
-      { key: "through", title: "Lender coverage through AMCs", items: f(throughAmcs) },
+      { key: "amc", title: "Appraisal Management Companies (AMCs)", items: f(amcs) },
+      { key: "lender", title: "Lenders", items: f(allLenders) },
     ].filter((g) => tab === "all" || g.key === tab);
   }, [q, tab]);
   const total = groups.reduce((n, g) => n + g.items.length, 0);
@@ -80,7 +81,7 @@ export function LenderDirectory() {
         </div>
         <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Filter by type">
           {TABS.map((t) => (
-            <button key={t.key} type="button" role="tab" aria-selected={tab === t.key} onClick={() => setTab(t.key)} className={`px-4 py-2.5 text-[14px] font-semibold transition-colors ${tab === t.key ? "bg-ink-950 text-paper" : "border border-ink-950/15 bg-white/60 text-ink-800 hover:bg-white"}`}>{t.label}</button>
+            <button key={t.key} type="button" role="tab" aria-selected={tab === t.key} onClick={() => setTab(t.key)} className={`rounded-full px-4 py-2.5 text-[14px] font-semibold transition-colors ${tab === t.key ? "bg-ink-950 text-paper" : "border border-ink-950/15 bg-white/60 text-ink-800 hover:bg-white"}`}>{t.label}</button>
           ))}
         </div>
       </div>
@@ -89,7 +90,7 @@ export function LenderDirectory() {
         {groups.map((g) =>
           g.items.length ? (
             <section key={g.key}>
-              <h2 className="flex items-baseline gap-3 text-[22px] font-semibold text-ink-950">{g.title} <span className="text-[14px] font-medium text-ink-700">{g.items.length}</span></h2>
+              <h2 className="text-[22px] font-semibold text-ink-950">{g.title}</h2>
               <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {g.items.map((l) => <li key={l.name}><LenderTile l={l} /></li>)}
               </ul>

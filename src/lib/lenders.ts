@@ -2,7 +2,7 @@
  * Lender and AMC coverage, exactly as supplied by the client (Value-Trust-Lender-and-AMC-Coverage.pdf).
  * Shown as a scrolling band on the home page and as a searchable directory on /clients.
  */
-export type Lender = { name: string; via?: string };
+export type Lender = { name: string; /** Reached through an AMC (shown as "through AMCs"). */ via?: string; /** Website domain, used to fetch the small logo shown on each tile. */ domain?: string; logo?: string };
 
 export const amcs: Lender[] = [
   { name: "FCT" },
@@ -60,6 +60,14 @@ export const throughAmcs: Lender[] = [
   "Quest Bank / Community Trust",
   "Neighbourhood Holdings",
 ].map((name) => ({ name, via: "Value Connect" }));
+
+/** Lenders and lending programs, with the lenders reached through AMCs merged in (A to Z). */
+export const allLenders: Lender[] = [...lenders, ...throughAmcs.map((l) => ({ ...l, via: "AMCs" }))].sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }));
+
+import logos from "./lender-logos.json";
+
+/** Small logo for a lender or AMC, when we have one. */
+export const logoFor = (name: string): string | undefined => (logos as Record<string, string>)[name];
 
 export const lenderNote = "Please contact us to confirm eligibility, geographic coverage and ordering requirements for your specific lender and assignment.";
 

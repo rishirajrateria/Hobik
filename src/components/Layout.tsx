@@ -80,7 +80,7 @@ export function Footer() {
           <dl className="mt-8 space-y-3">
             <div><dt className="sr-only">Phone</dt><dd><CallLink href={telHref} location="footer" className="font-display text-2xl text-paper hover:text-accent-300">{site.phone}</CallLink></dd></div>
             <div><dt className="sr-only">Email</dt><dd><a href={`mailto:${site.email}`} className="hover:text-paper">{site.email}</a></dd></div>
-            <div><dt className="sr-only">Coverage</dt><dd>{site.coverage}, case by case</dd></div>
+            <div><dt className="sr-only">Coverage</dt><dd>{site.coverage}; Southern Ontario case by case</dd></div>
           </dl>
           <div className="mt-8"><AicBadge className="w-[250px]" /></div>
         </div>
@@ -99,13 +99,13 @@ export function Footer() {
           </ul>
         </div>
         <div className="lg:col-span-3">
-          <h2 className={col}>Coverage · GTHA</h2>
+          <h2 className={col}>Coverage</h2>
           <ul className="mt-5 grid grid-cols-2 gap-x-4 gap-y-2.5">
             {areas.map((a) => (
               <li key={a.slug}><Link className="hover:text-paper" href={`/areas/${a.slug}`}>{a.name}</Link></li>
             ))}
           </ul>
-          <p className="mt-5 text-white/55">+ Southern Ontario, case by case</p>
+          <p className="mt-5 text-white/55">+ Niagara & Simcoe · rest of Southern Ontario case by case</p>
         </div>
         <div className="lg:col-span-2">
           <h2 className={col}>Company</h2>

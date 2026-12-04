@@ -77,7 +77,7 @@ export default function HomePage() {
       {/* LENDERS AND AMCs */}
       <section className="py-20 sm:py-24">
         <div className="container-x">
-          <SectionHead eyebrow="Our clients" title="Lenders and AMCs we work with" sub="Our lender and appraisal management company coverage." />
+          <SectionHead eyebrow="Our Clients" title="Lenders and Appraisal Management Companies (AMCs) we work with" />
           <div className="mt-10" data-reveal><LenderMarquee /></div>
         </div>
       </section>
@@ -106,7 +106,7 @@ export default function HomePage() {
       {/* COVERAGE */}
       <section className="py-20 sm:py-24">
         <div className="container-x">
-          <SectionHead eyebrow="Coverage" title="GTHA + Southern Ontario" sub={site.coverageNote} />
+          <SectionHead eyebrow="Coverage" title="GTHA, Niagara & Simcoe" sub={site.coverageNote} />
           <div className="mt-10" data-reveal><CoverageMap /></div>
         </div>
       </section>
@@ -118,12 +118,15 @@ export default function HomePage() {
             <SectionHead eyebrow="Value Trust" title="Our team" />
             <Link href="/about#team" className="link-arrow" data-reveal>Meet the team →</Link>
           </div>
-          <p className="mt-5 max-w-2xl text-[18px] leading-relaxed text-ink-800" data-reveal>Our appraisers are all good-standing members of the Appraisal Institute of Canada (AIC).</p>
+          <div className="mt-6 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between" data-reveal>
+            <p className="max-w-2xl text-[18px] leading-relaxed text-ink-800">Our appraisers are all good-standing members of the Appraisal Institute of Canada (AIC).</p>
+            <AicBadge className="w-[260px] sm:w-[320px]" />
+          </div>
           <ul className="mt-10 grid gap-6 sm:grid-cols-3">
             {team.map((m, i) => (
               <li key={m.slug} data-reveal style={{ "--d": i } as React.CSSProperties}>
                 <Link href={`/team/${m.slug}`} className="group block">
-                  <div className="relative overflow-hidden bg-ink-100 shadow-[0_30px_60px_-30px_rgba(22,22,22,0.45)]">
+                  <div className="relative overflow-hidden rounded-[28px] bg-ink-100 shadow-[0_30px_60px_-30px_rgba(22,22,22,0.45)]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={m.photo} alt={m.name} width={640} height={800} loading="lazy" className="aspect-[4/5] w-full object-cover transition duration-700 group-hover:scale-[1.04]" />
                     <div className="lg absolute inset-x-3 bottom-3 px-4 py-3">
@@ -135,7 +138,6 @@ export default function HomePage() {
               </li>
             ))}
           </ul>
-          <div className="mt-10 flex justify-end" data-reveal><AicBadge className="w-[300px] sm:w-[360px]" /></div>
         </div>
       </section>
 

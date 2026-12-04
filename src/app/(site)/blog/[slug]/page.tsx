@@ -7,6 +7,8 @@ import { extractFaqs } from "@/lib/blogfile";
 import { articleSchema, faqSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 import { BlogCard } from "@/components/BlogCard";
+import { PhotoCredit } from "@/components/PhotoCredit";
+import { articleImage } from "@/lib/articleImages";
 import { QuoteForm } from "@/components/QuoteForm";
 import { CtaBand, JsonLd, PageHero } from "@/components/Sections";
 
@@ -43,10 +45,10 @@ export default async function PostPage({ params }: Props) {
       <PageHero crumbs={[{ name: "FAQ", path: "/faq" }, { name: "Articles", path: "/blog" }, { name: p.title, path: `/blog/${p.slug}` }]} eyebrow={`${readingMinutes(p.content)} min read · ${date}`} title={p.title} answer={p.excerpt} />
       <section className="container-x grid gap-12 py-16 lg:grid-cols-12">
         <article className="prose-hv lg:col-span-8">
-          {p.coverImage && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={p.coverImage} alt="" className="mb-10 aspect-[16/9] w-full object-cover" />
-          )}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={p.coverImage || articleImage(p.slug, p.tags)} alt="" className="aspect-[16/9] w-full rounded-[28px] object-cover" />
+          {!p.coverImage && <PhotoCredit src={articleImage(p.slug, p.tags)} className="mb-8" />}
+          <div className={p.coverImage ? "mt-10" : ""} />
           <div dangerouslySetInnerHTML={{ __html: renderMarkdown(p.content) }} />
           <p className="mt-12 border-t border-ink-100 pt-6 text-sm text-ink-700">
             Written by the appraisal team at {site.name}, Toronto. General information only, not a valuation of your property. <Link href="/get-a-quote" className="font-semibold text-accent-600 underline">Get a quote</Link>.
