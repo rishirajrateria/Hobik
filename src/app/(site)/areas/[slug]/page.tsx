@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { pageMeta } from "@/lib/seo";
 import { allAreas, getArea } from "@/lib/areas";
@@ -102,7 +103,8 @@ export default async function AreaPage({ params }: Props) {
 
       <section className="container-x py-16">
         <h2 className="text-center text-2xl font-medium text-ink-950">Nearby areas we serve</h2>
-        <div className="mt-8 flex justify-center"><AreaChips exclude={a.slug} /></div>
+        <div className="mt-8 flex justify-center"><AreaChips exclude={a.slug} region={regionOfArea(a.region)} /></div>
+        <p className="mt-6 text-center text-[15px] text-ink-700"><Link href="/areas#service-areas" className="font-semibold text-ink-950 underline decoration-accent-500 underline-offset-4">See all our service areas</Link></p>
       </section>
 
       <CtaBand title={`Need an appraisal in ${a.name}? Request a quote.`} location={`area_${a.slug}_bottom`} />
