@@ -278,9 +278,9 @@ export function TurnaroundBand() {
 export function Process() {
   const steps = [
     { icon: "phone", t: "Request a quote" },
-    { icon: "calendar", t: "Book the inspection" },
-    { icon: "measure", t: "We inspect" },
-    { icon: "report", t: "Report delivered" },
+    { icon: "calendar", t: "Book your inspection" },
+    { icon: "measure", t: "We inspect the property" },
+    { icon: "report", t: "Report is delivered" },
   ];
   return (
     <ol className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4" data-anim-group="steps">
@@ -480,7 +480,7 @@ export function PageHero({
   crumbs: { name: string; path: string }[];
   eyebrow: string;
   title: React.ReactNode;
-  answer?: string;
+  answer?: React.ReactNode;
   children?: React.ReactNode;
   aside?: React.ReactNode;
 }) {

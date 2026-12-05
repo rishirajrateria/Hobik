@@ -218,9 +218,9 @@ const drawings: Record<string, React.ReactNode> = {
   phone: (
     <>
       {ground}
-      <rect x="54" y="16" width="38" height="78" rx="5" fill={PAPER} />
-      <path d="M54 28h38M54 82h38" />
-      <circle cx="73" cy="88" r="2" fill={INK} />
+      <rect x="54" y="16" width="38" height="88" rx="5" fill={PAPER} />
+      <path d="M54 28h38M54 92h38" />
+      <circle cx="73" cy="98" r="2" fill={INK} />
       <path d="M96 30h42v24h-26l-8 8v-8h-8z" fill={PAPER} stroke={ACCENT} />
       {[110, 117, 124].map((x, i) => <g key={x} className="hv-blink" style={{ animationDelay: `${i * 0.25}s` }}><circle cx={x} cy="42" r="2" fill={ACCENT} stroke="none" /></g>)}
     </>
@@ -228,7 +228,7 @@ const drawings: Record<string, React.ReactNode> = {
   calendar: (
     <>
       {ground}
-      <rect x="40" y="22" width="80" height="72" fill={PAPER} />
+      <rect x="40" y="22" width="80" height="82" fill={PAPER} />
       <path d="M40 38h80" />
       <path d="M58 16v12M102 16v12" strokeWidth="2.4" />
       {[48, 60, 72].map((y) => [50, 64, 78, 92, 106].map((x) => <rect key={`${x}-${y}`} x={x} y={y} width="6" height="6" fill={PANE} stroke="none" />))}

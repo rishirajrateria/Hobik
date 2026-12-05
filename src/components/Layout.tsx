@@ -82,7 +82,7 @@ export function Footer() {
             <div><dt className="sr-only">Email</dt><dd><a href={`mailto:${site.email}`} className="hover:text-paper">{site.email}</a></dd></div>
             <div><dt className="sr-only">Coverage</dt><dd>{site.coverage}; Southern Ontario case by case</dd></div>
           </dl>
-          <div className="mt-8"><AicBadge className="w-[250px]" /></div>
+          <div className="mt-8"><AicBadge className="w-[340px] max-w-full" /></div>
         </div>
         <div className="lg:col-span-3">
           <h2 className={col}>Services</h2>

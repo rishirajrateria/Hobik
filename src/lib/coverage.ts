@@ -32,7 +32,7 @@ const LABELS: Record<string, string[]> = {
   essex: ["Windsor-", "Essex"],
 };
 
-const REGION_OF_AREA: Record<string, string> = { Toronto: "toronto", Peel: "peel", York: "york", Halton: "halton", Durham: "durham", Hamilton: "hamilton" };
+const REGION_OF_AREA: Record<string, string> = { Toronto: "toronto", Peel: "peel", York: "york", Halton: "halton", Durham: "durham", Hamilton: "hamilton", Niagara: "niagara", Simcoe: "simcoe" };
 
 /** Hand-placed label anchors where the widest point of the shape is not the best spot. */
 const ANCHOR: Record<string, [number, number]> = {

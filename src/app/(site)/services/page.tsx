@@ -2,6 +2,7 @@ import { pageMeta } from "@/lib/seo";
 import { services, propertyTypes, whatWeDo } from "@/lib/services";
 import { CtaBand, HeroCtas, JsonLd, PageHero, Process, SectionHead, WhatWeDo } from "@/components/Sections";
 import { absUrl } from "@/lib/site";
+import { PhotoCredit } from "@/components/PhotoCredit";
 
 export const metadata = pageMeta({
   title: "Appraisal Services: Mortgage Financing, Non-Financing & Advisory",
@@ -25,6 +26,18 @@ export default function ServicesPage() {
         eyebrow="Our services"
         title={<>What we do</>}
         answer="We provide appraisal reports for residential, multi-residential, commercial, institutional, industrial and agricultural properties for a variety of use cases. We are accredited and in good standing with the Appraisal Institute of Canada (AIC), and all our reports are CUSPAP compliant."
+        aside={
+          <div className="relative">
+            <div className="orb -top-6 -right-4 h-28 w-28 sm:h-40 sm:w-40" aria-hidden="true" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/articles/skyline.jpg" alt="Toronto skyline across the water" width={1200} height={800} className="relative aspect-[4/3] w-full rounded-[32px] object-cover shadow-[0_40px_80px_-40px_rgba(22,22,22,0.5)]" />
+            <div className="lg absolute bottom-5 left-5 max-w-[280px] p-5">
+              <p className="text-[12px] font-semibold tracking-[0.16em] text-accent-600 uppercase">Every property type</p>
+              <p className="mt-1 text-[16px] leading-snug text-ink-800">Residential, multi-residential, commercial, institutional, industrial and agricultural.</p>
+            </div>
+            <PhotoCredit src="/articles/skyline.jpg" />
+          </div>
+        }
       >
         <HeroCtas location="services_hero" />
       </PageHero>

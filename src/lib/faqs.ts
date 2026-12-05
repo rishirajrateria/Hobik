@@ -6,9 +6,9 @@ export const faqs: { q: string; a: string }[] = [
   {
     q: "What is the difference between a home appraisal and a home evaluation?",
     a: `You may be wondering why you have to pay for a home appraisal when many realtors or companies offer free home evaluations, also known as a Comparative Market Analysis (CMA). The key difference lies in who conducts it and how the value is determined:
-- Home Evaluation (CMA): Completed by a real estate agent, usually as part of a marketing effort to gain your business. A CMA provides a broad market estimate, for example $750,000 to $950,000.
-- Home Appraisal: Conducted by a certified, independent appraiser with no vested interest. An appraisal gives you a specific, unbiased value, for example $900,000. The report is highly detailed, clearly stating the purpose, method, and conclusion of value.
-Appraisals are required in scenarios where a formal valuation is necessary, such as securing a mortgage, dealing with the CRA, or resolving legal disputes. Financial institutions, courts, and government bodies do not accept a realtor's CMA as a substitute for a certified appraisal.`,
+Home Evaluation (CMA): Completed by a real estate agent, usually as part of a marketing effort to gain your business. A CMA provides a broad market estimate, for example $750,000 to $950,000.
+Home Appraisal: Conducted by a certified, independent appraiser with no vested interest. An appraisal gives you a specific, unbiased value, for example $900,000. The report is highly detailed, clearly stating the purpose, method, and conclusion of value. At Value Trust Appraisals Inc., we prepare our reports in accordance with the Canadian Uniform Standards of Professional Appraisal Practice (CUSPAP), established by the Appraisal Institute of Canada.
+Appraisals are required in scenarios where a formal valuation is necessary, such as securing a mortgage, dealing with the CRA, or resolving legal disputes. Most financial institutions, courts, and government bodies do not accept a realtor's CMA as a substitute for a certified appraisal.`,
   },
   {
     q: "What are the main purposes of a home appraisal?",
@@ -49,6 +49,15 @@ If you're unsure whether we cover your area, feel free to reach out. We're just 
 
 /** Plain-text version of an answer, for schema and llms.txt. */
 export const faqText = (a: string) => a.replace(/\n- /g, "\n• ");
+
+import { site } from "./site";
+
+/** Shown on every service page (client-written). */
+export const turnaroundFaq = {
+  q: "How long will my appraisal take?",
+  a: `Standard residential appraisal reports are completed within ${site.turnaround.residential} after inspection. Commercial appraisal reports typically take ${site.turnaround.commercial} after inspection, depending on the scope and complexity of the assignment.
+If you have a tight deadline, include it when you request a quote so we can confirm the expected turnaround and check rush availability.`,
+};
 
 /** Client-written FAQs reused on individual service pages. */
 export const cleanupFaq = faqs.find((f) => f.q.startsWith("Do I need to clean up"))!;

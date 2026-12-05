@@ -15,7 +15,7 @@ export default function ClientsPage() {
       <PageHero
         crumbs={[{ name: "Clients", path: "/clients" }]}
         eyebrow="Our clients"
-        title={<>Lender and AMC coverage</>}
+        title={<>Lenders and Appraisal Management Companies (AMCs) we work with</>}
         answer="Our lender and appraisal management company coverage is listed below. AMC-specific arrangements are identified separately."
       >
         <HeroCtas location="clients_hero" />

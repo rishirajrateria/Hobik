@@ -1,9 +1,9 @@
 export type Area = {
   slug: string;
   name: string;
-  region: "Toronto" | "Peel" | "York" | "Halton" | "Durham" | "Hamilton";
-  /** Approximate position on the stylised GTA map (0–100 viewBox units). */
-  map: { x: number; y: number };
+  region: "Toronto" | "Peel" | "York" | "Halton" | "Durham" | "Hamilton" | "Niagara" | "Simcoe";
+  /** Legacy position on the old stylised map (unused by the current coverage map). */
+  map?: { x: number; y: number };
   intro: string;
   neighbourhoods: string[];
   homeTypes: string[];
@@ -212,4 +212,75 @@ export const areas: Area[] = [
   },
 ];
 
-export const getArea = (slug: string) => areas.find((a) => a.slug === slug);
+
+
+export const slugify = (name: string) =>
+  name.toLowerCase().replace(/\./g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+type R = Area["region"];
+const m = (name: string, region: R, intro: string, neighbourhoods: string[], homeTypes: string[], slug = slugify(name)): Area => ({ slug, name, region, intro, neighbourhoods, homeTypes });
+
+/**
+ * The rest of the main coverage area (everything listed on the Coverage page that does not have a
+ * dedicated entry above). Each gets its own page. Community names are general; the client to review.
+ */
+export const moreAreas: Area[] = [
+  /* City of Toronto */
+  m("York", "Toronto", "The former City of York covers Toronto's west-central neighbourhoods, from Weston and Mount Dennis to Oakwood Village. Older detached and semi-detached homes sit alongside rental apartments and industrial and commercial lands.", ["Weston", "Mount Dennis", "Silverthorn", "Oakwood Village", "Humewood-Cedarvale", "Rockcliffe-Smythe", "Keelesdale"], ["Detached and semi-detached homes", "Bungalows", "Low-rise apartments", "Industrial and commercial property"], "york-toronto"),
+  /* Peel */
+  m("Caledon", "Peel", "Caledon pairs the growing communities of Bolton and Mayfield West with rural estates, farms and the Caledon Hills. Values depend heavily on lot size, access and land use.", ["Bolton", "Mayfield West", "Caledon East", "Palgrave", "Inglewood", "Alton", "Caledon Village"], ["Estate homes", "Rural residential", "Farms", "Detached homes"]),
+  /* Halton */
+  m("Halton Hills", "Halton", "Halton Hills combines the town centres of Georgetown and Acton with small villages and rural land along the Niagara Escarpment.", ["Georgetown", "Acton", "Glen Williams", "Norval", "Limehouse", "Stewarttown"], ["Detached homes", "Townhomes", "Rural residential", "Commercial and industrial property"]),
+  /* York Region */
+  m("East Gwillimbury", "York", "East Gwillimbury is a growing northern York Region municipality of small communities, new subdivisions and rural properties near Newmarket and the Holland River.", ["Holland Landing", "Sharon", "Mount Albert", "Queensville", "Sharon"].filter((x, i, a) => a.indexOf(x) === i), ["New subdivisions", "Rural residential", "Estate homes", "Farms"]),
+  m("Georgina", "York", "Georgina stretches along the south shore of Lake Simcoe, with waterfront and cottage-style homes, village centres and rural land.", ["Keswick", "Sutton", "Jackson's Point", "Pefferlaw", "Baldwin", "Willow Beach"], ["Waterfront homes", "Detached homes", "Cottages", "Rural residential"]),
+  m("King", "York", "King Township is known for large estate properties, horse farms and rolling countryside, alongside the village centres of King City and Nobleton.", ["King City", "Nobleton", "Schomberg", "Kettleby", "Pottageville"], ["Estate homes", "Hobby and horse farms", "Rural residential", "Village homes"]),
+  m("Whitchurch-Stouffville", "York", "Whitchurch-Stouffville includes the town of Stouffville, newer subdivisions and a mix of rural estates, lake properties and farmland.", ["Stouffville", "Ballantrae", "Gormley", "Musselman's Lake", "Lemonville"], ["New subdivisions", "Detached homes", "Estate homes", "Farms"]),
+  /* Durham */
+  m("Brock", "Durham", "Brock Township, on the shore of Lake Simcoe, is made up of small communities and rural land, with waterfront and agricultural properties.", ["Beaverton", "Cannington", "Sunderland", "Gamebridge", "Lake Simcoe shoreline"], ["Waterfront homes", "Rural residential", "Farms", "Village homes"]),
+  m("Clarington", "Durham", "Clarington stretches along Lake Ontario in eastern Durham, from fast-growing Bowmanville and Courtice to Newcastle and the countryside beyond.", ["Bowmanville", "Courtice", "Newcastle", "Orono", "Newtonville", "Darlington"], ["Detached homes", "Townhomes", "Rural residential", "Farms"]),
+  m("Scugog", "Durham", "Scugog centres on Port Perry and Lake Scugog, with lakefront homes, village properties and farmland.", ["Port Perry", "Blackstock", "Seagrave", "Caesarea", "Greenbank"], ["Lakefront homes", "Detached homes", "Rural residential", "Farms"]),
+  m("Uxbridge", "Durham", "Uxbridge is a town in northern Durham known for its trails and countryside, with a historic downtown, newer subdivisions and rural estates.", ["Uxbridge", "Goodwood", "Sandford", "Zephyr", "Udora"], ["Detached homes", "Estate homes", "Rural residential", "Farms"]),
+  /* Hamilton */
+  m("Ancaster", "Hamilton", "Ancaster is a well-established western part of Hamilton, with older village homes, larger custom properties and newer subdivisions.", ["Old Ancaster", "Meadowlands", "Ancaster Heights", "Jerseyville"], ["Custom and estate homes", "Detached homes", "Townhomes", "Rural residential"]),
+  m("Dundas", "Hamilton", "Dundas sits in a valley below the Niagara Escarpment, with a historic downtown, century homes and newer infill.", ["Downtown Dundas", "Dundas Valley", "Governor's Road"], ["Century homes", "Detached homes", "Townhomes", "Condominiums"]),
+  m("Flamborough", "Hamilton", "Flamborough covers the northwest of Hamilton, from the growing community of Waterdown to rural villages, farms and escarpment land.", ["Waterdown", "Carlisle", "Freelton", "Millgrove", "Greensville", "Lynden"], ["Detached homes", "Rural residential", "Farms", "Estate homes"]),
+  m("Glanbrook", "Hamilton", "Glanbrook is the southern, largely rural part of Hamilton, including the growing community of Binbrook and the village of Mount Hope.", ["Binbrook", "Mount Hope", "Woodburn", "Hannon"], ["Detached homes", "New subdivisions", "Rural residential", "Farms"]),
+  m("Stoney Creek", "Hamilton", "Stoney Creek runs along the lake and the escarpment on Hamilton's east side, with established neighbourhoods, newer subdivisions and wine-country properties.", ["Winona", "Fruitland", "Stoney Creek Mountain", "Battlefield", "Lakeshore"], ["Detached homes", "Townhomes", "Lakeside homes", "Rural residential"]),
+  /* Niagara */
+  m("Fort Erie", "Niagara", "Fort Erie on the Niagara River and Lake Erie ranges from older Bridgeburg homes to beach communities like Crystal Beach.", ["Ridgeway", "Crystal Beach", "Stevensville", "Bridgeburg"], ["Beach and cottage homes", "Detached homes", "Bungalows", "Rural residential"]),
+  m("Grimsby", "Niagara", "Grimsby sits between Lake Ontario and the Niagara Escarpment, with lakeside homes, an historic downtown and newer subdivisions.", ["Grimsby Beach", "Downtown Grimsby", "Grimsby on the Lake", "Escarpment"], ["Lakeside homes", "Detached homes", "Townhomes", "Condominiums"]),
+  m("Lincoln", "Niagara", "Lincoln is at the heart of Niagara wine country, with the communities of Beamsville, Vineland and Jordan, vineyards and rural properties.", ["Beamsville", "Vineland", "Jordan", "Campden"], ["Vineyard and farm properties", "Detached homes", "Rural residential", "Village homes"]),
+  m("Niagara Falls", "Niagara", "Niagara Falls mixes residential neighbourhoods with a major tourism economy, including commercial and hospitality property.", ["Chippawa", "Stamford", "Drummondville", "Clifton Hill", "Lundy's Lane"], ["Detached homes", "Tourist commercial property", "Multi-residential", "Condominiums"]),
+  m("Niagara-on-the-Lake", "Niagara", "Niagara-on-the-Lake is known for its historic Old Town, wineries and heritage homes, along with newer subdivisions and farmland.", ["Old Town", "Virgil", "St. Davids", "Queenston", "Glendale"], ["Heritage homes", "Estate homes", "Vineyard properties", "Detached homes"]),
+  m("Pelham", "Niagara", "Pelham, in the centre of Niagara, includes the communities of Fonthill and Fenwick with a mix of village homes, newer subdivisions and rural land.", ["Fonthill", "Fenwick", "Ridgeville", "Effingham"], ["Detached homes", "Bungalows", "Rural residential", "Farms"]),
+  m("Port Colborne", "Niagara", "Port Colborne sits on Lake Erie at the Welland Canal, with waterfront and cottage areas, older homes and industrial property.", ["Humberstone", "Sherkston", "Port Colborne lakeshore"], ["Waterfront and cottage homes", "Detached homes", "Bungalows", "Industrial property"]),
+  m("St. Catharines", "Niagara", "St. Catharines is Niagara's largest city, with historic neighbourhoods, a university community, lakeside Port Dalhousie and a broad commercial and industrial base.", ["Port Dalhousie", "Merritton", "Grantham", "Glenridge", "Downtown St. Catharines"], ["Detached homes", "Multi-residential", "Condominiums", "Commercial and industrial property"]),
+  m("Thorold", "Niagara", "Thorold sits on the Niagara Escarpment along the Welland Canal, with older homes, newer subdivisions and industrial land.", ["Thorold", "Port Robinson", "Allanburg", "Thorold South"], ["Detached homes", "Townhomes", "Industrial property", "Rural residential"]),
+  m("Wainfleet", "Niagara", "Wainfleet is a mostly rural township on Lake Erie with farmland, cottages and small communities.", ["Marshville", "Lowbanks", "Morgan's Point", "Wainfleet"], ["Farms", "Cottages", "Rural residential", "Waterfront homes"]),
+  m("Welland", "Niagara", "Welland, on the Welland Canal, has older central neighbourhoods, newer subdivisions and a long industrial history.", ["Downtown Welland", "Dain City", "Seaway"], ["Detached homes", "Multi-residential", "Industrial property", "Bungalows"]),
+  m("West Lincoln", "Niagara", "West Lincoln is a largely rural municipality centred on Smithville, with farms, orchards and country properties.", ["Smithville", "Wellandport", "Caistorville", "Abingdon"], ["Farms", "Rural residential", "Village homes", "New subdivisions"]),
+  /* Simcoe County */
+  m("Adjala-Tosorontio", "Simcoe", "Adjala-Tosorontio is a rural township in southern Simcoe County, made up of farms, country estates and small hamlets.", ["Everett", "Loretto", "Colgan", "Lisle", "Hockley"], ["Farms", "Estate homes", "Rural residential", "Hamlet homes"]),
+  m("Barrie", "Simcoe", "Barrie is the largest city in Simcoe County, on Kempenfelt Bay, with established neighbourhoods, newer subdivisions and a busy commercial and industrial base.", ["Allandale", "Innis-Shore", "Holly", "Ardagh", "Painswick", "Downtown Barrie"], ["Detached homes", "Townhomes", "Condominiums", "Commercial and industrial property"]),
+  m("Bradford West Gwillimbury", "Simcoe", "Bradford West Gwillimbury is a fast-growing community in southern Simcoe County, with new subdivisions and farmland along the Holland Marsh.", ["Bradford", "Bond Head", "Newton Robinson", "Holland Marsh"], ["New subdivisions", "Detached homes", "Farms", "Rural residential"]),
+  m("Clearview", "Simcoe", "Clearview, west of Barrie, is made up of villages like Stayner and Creemore along with farms and country properties near the Blue Mountains.", ["Stayner", "Creemore", "Nottawa", "New Lowell", "Duntroon"], ["Village homes", "Farms", "Rural residential", "Recreational properties"]),
+  m("Collingwood", "Simcoe", "Collingwood sits on Georgian Bay at the foot of the Blue Mountains, with a historic downtown, waterfront and recreation-driven housing demand.", ["Downtown Collingwood", "The waterfront", "Cranberry"], ["Detached homes", "Townhomes", "Condominiums", "Recreational properties"]),
+  m("Essa", "Simcoe", "Essa Township, including the town of Angus near CFB Borden, offers a mix of subdivisions, small communities and farmland.", ["Angus", "Baxter", "Thornton", "Utopia"], ["Detached homes", "Townhomes", "Rural residential", "Farms"]),
+  m("Innisfil", "Simcoe", "Innisfil, on Lake Simcoe, includes lakefront and beach communities, the growth area of Alcona and rural land.", ["Alcona", "Innisfil Beach", "Stroud", "Cookstown", "Lefroy"], ["Waterfront homes", "New subdivisions", "Detached homes", "Cottages"]),
+  m("Midland", "Simcoe", "Midland is a Georgian Bay town with a historic downtown, harbour and waterfront, and housing for both year-round residents and visitors.", ["Downtown Midland", "Little Lake", "The waterfront"], ["Detached homes", "Waterfront homes", "Condominiums", "Commercial property"]),
+  m("New Tecumseth", "Simcoe", "New Tecumseth includes the towns of Alliston, Beeton and Tottenham, with a large industrial base and growing residential areas.", ["Alliston", "Beeton", "Tottenham"], ["Detached homes", "Townhomes", "Industrial property", "Rural residential"]),
+  m("Orillia", "Simcoe", "Orillia is a lakeside city between Lake Couchiching and Lake Simcoe, with a historic downtown, waterfront homes and a mix of residential and commercial property.", ["Downtown Orillia", "Lake Couchiching waterfront", "West Ridge"], ["Detached homes", "Waterfront homes", "Condominiums", "Commercial property"]),
+  m("Oro-Medonte", "Simcoe", "Oro-Medonte is a township of lakefront, ski-country and rural properties north of Barrie, including the Horseshoe Valley area.", ["Horseshoe Valley", "Hawkestone", "Shanty Bay", "Rugby", "Edgar"], ["Waterfront homes", "Estate homes", "Recreational properties", "Rural residential"]),
+  m("Penetanguishene", "Simcoe", "Penetanguishene is a small harbour town on Georgian Bay with older homes, waterfront properties and newer development.", ["Downtown Penetanguishene", "Penetang Bay waterfront"], ["Detached homes", "Waterfront homes", "Townhomes", "Commercial property"]),
+  m("Ramara", "Simcoe", "Ramara Township, on Lake Simcoe and Lake Couchiching, is known for waterfront, cottage and rural properties.", ["Brechin", "Atherley", "Udney", "Lagoon City", "Sebright"], ["Waterfront homes", "Cottages", "Rural residential", "Farms"]),
+  m("Severn", "Simcoe", "Severn Township, around the Trent-Severn Waterway, has waterfront, cottage and rural properties alongside small communities.", ["Coldwater", "Washago", "Port Severn", "Marchmont"], ["Waterfront homes", "Cottages", "Rural residential", "Recreational properties"]),
+  m("Springwater", "Simcoe", "Springwater Township, north-west of Barrie, includes Midhurst, Elmvale and rural estates, farms and recreation land.", ["Midhurst", "Elmvale", "Phelpston", "Hillsdale", "Minesing"], ["Estate homes", "Farms", "Rural residential", "Village homes"]),
+  m("Tay", "Simcoe", "Tay Township on Georgian Bay includes Victoria Harbour, Port McNicoll and Waubaushene, with waterfront and cottage-style homes.", ["Victoria Harbour", "Port McNicoll", "Waubaushene", "Waverley"], ["Waterfront homes", "Cottages", "Detached homes", "Rural residential"]),
+  m("Tiny", "Simcoe", "Tiny Township has long Georgian Bay shoreline, with beach communities, cottages and year-round homes.", ["Wyevale", "Perkinsfield", "Lafontaine", "Toanche", "Tiny Beaches"], ["Beach and cottage homes", "Waterfront homes", "Rural residential", "Detached homes"]),
+  m("Wasaga Beach", "Simcoe", "Wasaga Beach is a Georgian Bay beach town with a mix of year-round homes, cottages, new subdivisions and seasonal property.", ["Beach Area 1", "Allenwood", "River's Edge", "The waterfront"], ["Beach and cottage homes", "New subdivisions", "Detached homes", "Condominiums"]),
+];
+
+/** Every area with its own page. `areas` (above) is the original GTHA set used in the footer and chips. */
+export const allAreas: Area[] = [...areas, ...moreAreas];
+export const getArea = (slug: string) => allAreas.find((a) => a.slug === slug);

@@ -75,6 +75,9 @@ async function rebrand() {
     await db.update(forms).set(rest).where(eq(forms.id, quote.id));
     console.log('[db] rebrand: quote form now asks for phone or email');
   }
+  // Service renamed: "Marital Separation" is now "Matrimonial & Separation" in stored form options.
+  const renamed = await db.execute(sql`update forms set fields = replace(fields::text, 'Marital Separation', 'Matrimonial & Separation')::jsonb where fields::text like '%Marital Separation%'`);
+  if (renamed.rowCount) console.log(`[db] rebrand: renamed a service option in ${renamed.rowCount} form(s)`);
   // Sample testimonials are removed; real (Google) reviews are added in the dashboard.
   const removed = await db.delete(testimonials).where(ilike(testimonials.body, "demo testimonial%")).returning({ id: testimonials.id });
   if (removed.length) console.log(`[db] rebrand: removed ${removed.length} sample testimonials`);

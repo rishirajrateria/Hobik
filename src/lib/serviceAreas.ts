@@ -1,3 +1,5 @@
+import { slugify } from "./areas";
+
 /**
  * "Appraisal service areas": the client's template (Dec 2026). Main coverage is the GTHA, Niagara
  * Region and Simcoe County; the rest of Southern Ontario is case by case.
@@ -66,10 +68,13 @@ export const serviceAreaRegions: ServiceAreaRegion[] = [
   {
     id: "simcoe",
     name: "Simcoe County",
-    places: ["Adjala-Tosorontio", "Bradford West Gwillimbury", "Clearview", "Collingwood", "Essa", "Innisfil", "Midland", "New Tecumseth", "Oro-Medonte", "Penetanguishene", "Ramara", "Severn", "Springwater", "Tay", "Tiny", "Wasaga Beach"].map((name) => ({ name })),
-    note: "Also serving Barrie and Orillia",
+    places: ["Adjala-Tosorontio", "Barrie", "Bradford West Gwillimbury", "Clearview", "Collingwood", "Essa", "Innisfil", "Midland", "New Tecumseth", "Orillia", "Oro-Medonte", "Penetanguishene", "Ramara", "Severn", "Springwater", "Tay", "Tiny", "Wasaga Beach"].map((name) => ({ name })),
   },
 ];
+
+/** Every place has its own page. Names that differ from their slug are listed here. */
+const SLUG_OVERRIDES: Record<string, string> = { "Central Toronto": "toronto", York: "york-toronto" };
+for (const r of serviceAreaRegions) for (const p of r.places) p.page = SLUG_OVERRIDES[p.name] ?? slugify(p.name);
 
 export const serviceAreaSubtitle = "Greater Toronto and Hamilton Area, Niagara Region, and Simcoe County";
 export const getServiceAreaRegion = (id: string) => serviceAreaRegions.find((r) => r.id === id);

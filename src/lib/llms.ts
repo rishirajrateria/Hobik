@@ -1,6 +1,6 @@
 import { site, absUrl } from "./site";
 import { services } from "./services";
-import { areas } from "./areas";
+import { allAreas } from "./areas";
 import { faqs } from "./faqs";
 import { team } from "./team";
 import { regions } from "./coverage";
@@ -33,7 +33,7 @@ ${services.map((s) => `- [${s.name}](${absUrl(`/services/${s.slug}`)}): ${s.answ
 
 ## Service areas
 Main coverage (GTHA):
-${areas.map((a) => `- [${a.name}, ON](${absUrl(`/areas/${a.slug}`)})`).join("\n")}
+${allAreas.map((a) => `- [${a.name}, ON](${absUrl(`/areas/${a.slug}`)})`).join("\n")}
 Case by case elsewhere in Southern Ontario, including: ${regions.filter((r) => !r.main).map((r) => r.name).join(", ")}.
 
 ## Articles
@@ -73,7 +73,7 @@ ${s.answer}
   .join("\n\n")}
 
 ## Areas in detail
-${areas.map((a) => `### ${a.name}\n${a.intro}\nNeighbourhoods: ${a.neighbourhoods.join(", ")}.`).join("\n\n")}
+${allAreas.map((a) => `### ${a.name}\n${a.intro}\nNeighbourhoods: ${a.neighbourhoods.join(", ")}.`).join("\n\n")}
 
 ## Client testimonials
 ${testimonials.length ? testimonials.map((t) => `- "${t.body}", ${t.name}${t.location ? `, ${t.location}` : ""} (${t.rating}/5)`).join("\n") : "- None published yet."}

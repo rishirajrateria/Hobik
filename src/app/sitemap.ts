@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { absUrl } from "@/lib/site";
 import { services } from "@/lib/services";
 import { team } from "@/lib/team";
-import { areas } from "@/lib/areas";
+import { allAreas } from "@/lib/areas";
 import { getPublishedPosts } from "@/lib/content";
 
 export const revalidate = 3600;
@@ -23,7 +23,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     page("/contact", 0.7),
     page("/blog", 0.7, "weekly"),
     ...services.map((s) => page(`/services/${s.slug}`, 0.85)),
-    ...areas.map((a) => page(`/areas/${a.slug}`, 0.8)),
+    ...allAreas.map((a) => page(`/areas/${a.slug}`, 0.8)),
     ...posts.map((p) => ({ url: absUrl(`/blog/${p.slug}`), lastModified: p.updatedAt, changeFrequency: "monthly" as const, priority: 0.6 })),
   ];
 }

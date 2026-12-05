@@ -37,6 +37,10 @@ export type Service = {
   keywords: string[];
   highlights: { label: string; value: string }[];
   bullets: string[];
+  /** Heading above the bullets (default "What you get"). */
+  bulletsHeading?: string;
+  /** Bullets that link to another service page: bullet text -> service slug. */
+  bulletLinks?: Record<string, string>;
   forWho: string[];
   faqs: { q: string; a: string }[];
 };
@@ -53,19 +57,41 @@ export const services: Service[] = [
     short: "Current market value reports for mortgage financing.",
     icon: "bank",
     answer:
-      "A mortgage financing appraisal is an independent report of a property's current market value, prepared for a lender. Value Trust prepares these reports for purchases, refinances and equity take-outs on residential, multi-residential, commercial and other property types.",
+      "Value Trust Appraisals Inc. provides independent opinions of market value for mortgage financing, including purchases, refinances, and equity take-outs. We appraise residential, multi-residential, commercial, and other property types.",
     keywords: ["mortgage appraisal Toronto", "refinance appraisal GTA", "commercial mortgage appraisal Ontario"],
     highlights: [{ label: "Value type", value: "Current market value" }, STANDARD, SIGNED],
+    bulletsHeading: "What your report includes",
     bullets: [
-      "Current market value supported by comparable sales and market data",
-      "Prepared for banks, credit unions, private and alternative lenders",
-      "Residential and non-residential properties",
+      "An independent opinion of market value as of the appraisal's effective date",
+      "A description of the property and the features relevant to its value",
+      "Analysis of comparable sales and other relevant market evidence, with an explanation of how the appraiser reached the value conclusion",
     ],
-    forWho: ["Borrowers and homeowners", "Mortgage brokers and agents", "Lenders"],
+    forWho: [
+      "Borrowers and property owners|arranging a purchase, refinance, or equity take-out",
+      "Mortgage brokers and agents|coordinating an appraisal for a financing file",
+      "Lenders|including banks, credit unions, and private and alternative lenders",
+    ],
     faqs: [
       {
         q: "Will my lender accept a Value Trust appraisal?",
-        a: "Many lenders accept independent reports from appraisers who are AIC members, while some order through their own panel. Ask your lender or broker which format they need and we will confirm before booking.",
+        a: "Many lenders accept independent reports from appraisers who are AIC members, while some order through their own panel. Check with your lender or mortgage broker before booking. They can confirm how the appraisal should be ordered and who the report should be addressed to.",
+      },
+      {
+        q: "Who should order my mortgage appraisal?",
+        a: "Check with your lender or mortgage broker before ordering. Some lenders arrange the appraisal directly or through an appraisal management company. Others may allow you to order it from an appraiser they approve. Your lender or broker can confirm the ordering process and who the report should be addressed to.",
+      },
+      {
+        q: "How can I help keep my mortgage appraisal on schedule?",
+        a: `Send any relevant property documents as early as possible, ideally before the inspection. The most useful documents depend on the property and the purpose of the appraisal.
+- For a purchase: The signed Agreement of Purchase and Sale, including any schedules or amendments.
+- For any property: Available floor plans, a survey if available, and records of recent renovations or improvements.
+- For an income-producing property: A current rent roll, leases, and recent property income and expense statements.
+- For construction or renovations: Architectural drawings, the proposed scope of work, and contractor quotations.
+Please share any other documents you think may help us understand the property. Providing what you have upfront gives us time to review it and flag anything else we need, reducing the chance of delays.`,
+      },
+      {
+        q: "Do I need to be present for the appraisal inspection?",
+        a: "No. You can arrange access through a lockbox or have an authorized person let the appraiser in. Please confirm the access arrangements with us before the appointment and make sure the appraiser can access all areas of the property.",
       },
     ],
   },
@@ -80,13 +106,23 @@ export const services: Service[] = [
     keywords: ["retrospective appraisal Ontario", "appraisal for divorce Toronto", "estate appraisal GTA", "expropriation appraisal"],
     highlights: [{ label: "Value type", value: "Current or retrospective" }, STANDARD, SIGNED],
     bullets: [
-      "Marital separation and family law",
-      "Tax and litigation purposes",
+      "Matrimonial & separation",
+      "Tax purposes",
+      "Litigation",
       "Estate settlements",
       "Power of sale",
       "Property assessment appeals",
       "Expropriation",
     ],
+    bulletLinks: {
+      "Matrimonial & separation": "marital-separation-appraisal",
+      "Tax purposes": "tax-appraisal",
+      "Litigation": "litigation-appraisal",
+      "Estate settlements": "estate-appraisal",
+      "Power of sale": "power-of-sale-appraisal",
+      "Property assessment appeals": "assessment-appeal-appraisal",
+      "Expropriation": "expropriation-appraisal",
+    },
     forWho: ["Lawyers and paralegals", "Executors and estate trustees", "Accountants", "Owners and spouses"],
     faqs: [
       {
@@ -123,19 +159,41 @@ export const services: Service[] = [
   {
     slug: "marital-separation-appraisal",
     group: "use",
-    name: "Marital Separation",
-    short: "Values for separation and divorce, current or as of the valuation date.",
+    name: "Matrimonial & Separation",
+    short: "Independent values for separation and divorce, current or as of a past date.",
     icon: "scale",
     answer:
-      "A marital separation appraisal sets the market value of a matrimonial home or other property for family law. It can be current or retrospective (as of the valuation date) and is prepared independently for one or both spouses and their lawyers.",
+      "We provide independent appraisals of matrimonial homes, rental properties, and other real estate involved in a separation or divorce. We can estimate market value as of a past date for a family law matter or provide a current valuation for a potential buyout or sale. We accept engagements from one or both spouses or common-law partners, or from their lawyers, and confirm at the outset who is authorized to rely on the report.",
     keywords: ["divorce appraisal Toronto", "matrimonial home appraisal Ontario", "separation appraisal GTA"],
     highlights: [{ label: "Value type", value: "Current or retrospective" }, STANDARD, SIGNED],
-    bullets: ["Matrimonial home and other real property", "Valuation-date (retrospective) values", "Independent and impartial for both parties"],
-    forWho: ["Separating spouses", "Family lawyers", "Mediators"],
+    bulletsHeading: "What your report includes",
+    bullets: [
+      "An independent opinion of market value as of the agreed date or dates",
+      "A description of the property and the features relevant to its value",
+      "Analysis of comparable sales and other relevant market evidence, with an explanation of how the appraiser reached the value conclusion",
+    ],
+    forWho: [
+      "Separating spouses|who need an independent and impartial value for settlement discussions or a potential buyout",
+      "Family lawyers|seeking an independent appraisal for a client's matter",
+      "Mediators|helping parties who agree to obtain a joint appraisal",
+    ],
     faqs: [
       {
         q: "Can one appraisal be used by both spouses?",
         a: "Yes. A jointly retained appraisal is common and often saves cost. We remain independent regardless of who retains us.",
+      },
+      {
+        q: "What date should my separation appraisal be based on?",
+        a: "We're often asked to estimate the property's market value as of the date of separation. Your family lawyer can confirm the appropriate valuation date for your matter. If you're considering a buyout or sale, you may also need a current market value. When both are needed, we can provide an opinion of value for each date within the same assignment.",
+      },
+      {
+        q: "Can you appraise the property if it was renovated after we separated?",
+        a: "Yes, if enough historical evidence is available. A retrospective appraisal considers the property's condition and the market as of the requested date. Older photos, listings, floor plans, and renovation records can help us establish what the property was like at that time.",
+      },
+      {
+        q: "Can the appraisal proceed if I can't arrange access to the property?",
+        a: `Possibly. Please let us know about any access restrictions when you request a quote. If you're working with a lawyer, they may be able to help arrange access for the inspection.
+If interior access cannot be arranged, we'll review the available information and determine whether a limited inspection or desktop appraisal can support the intended use of the report. The report will explain the scope of the inspection, what we were unable to verify, and any extraordinary assumptions relied on in reaching the opinion of value.`,
       },
     ],
   },

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { pageMeta } from "@/lib/seo";
 import { getService, services, type Service } from "@/lib/services";
 import { serviceOptions } from "@/lib/defaultForms";
-import { faqs as generalFaqs, cleanupFaq, retrospectiveFaq } from "@/lib/faqs";
+import { faqs as generalFaqs, cleanupFaq, retrospectiveFaq, turnaroundFaq } from "@/lib/faqs";
 import { faqSchema, serviceSchema } from "@/lib/schema";
 import { QuoteForm } from "@/components/QuoteForm";
 import { Vignette } from "@/components/Vignettes";
@@ -35,7 +35,7 @@ function formDefaults(s: Service): Record<string, string> {
 /** Extra FAQs by service page (the client chose which pages get which). */
 const EXTRA_FAQS: Record<string, { q: string; a: string }[]> = {
   "mortgage-financing-appraisal": [cleanupFaq],
-  "marital-separation-appraisal": [cleanupFaq, retrospectiveFaq],
+  "marital-separation-appraisal": [retrospectiveFaq, cleanupFaq],
   "estate-appraisal": [retrospectiveFaq],
 };
 
@@ -44,7 +44,7 @@ const CTA_NOUN: Record<string, string> = {
   "mortgage-financing-appraisal": "mortgage financing appraisal",
   "non-financing-appraisal": "non-financing appraisal",
   "advisory-consulting": "property valuation",
-  "marital-separation-appraisal": "marital separation appraisal",
+  "marital-separation-appraisal": "matrimonial & separation appraisal",
   "estate-appraisal": "estate appraisal",
   "tax-appraisal": "tax appraisal",
   "litigation-appraisal": "litigation appraisal",
@@ -60,12 +60,22 @@ const CTA_NOUN: Record<string, string> = {
 };
 const withArticle = (n: string) => `${/^[aeiou]/i.test(n) ? "an" : "a"} ${n}`;
 
+const PURPOSES = "mortgage financing and non-financing purposes";
+/** Property-type pages link their "mortgage financing and non-financing purposes" to the services overview. */
+function heroAnswer(s: Service): React.ReactNode {
+  if (s.group !== "property") return s.answer;
+  const link = <Link href="/services" className="font-semibold text-ink-950 underline decoration-accent-500 underline-offset-4">{PURPOSES}</Link>;
+  const i = s.answer.indexOf(PURPOSES);
+  if (i < 0) return <>{s.answer} We prepare these reports for {link}.</>;
+  return <>{s.answer.slice(0, i)}{link}{s.answer.slice(i + PURPOSES.length)}</>;
+}
+
 export default async function ServicePage({ params }: Props) {
   const s = getService((await params).slug);
   if (!s) notFound();
   // Appraisal vs. home evaluation stays on every page; the "main purposes" FAQ is dropped from service pages.
   const evaluationFaq = generalFaqs.find((f) => f.q.startsWith("What is the difference between a home appraisal"));
-  const faq = [...s.faqs, ...(EXTRA_FAQS[s.slug] ?? []), ...(evaluationFaq ? [evaluationFaq] : [])].filter((f, i, all) => all.findIndex((x) => x.q === f.q) === i);
+  const faq = [...s.faqs, ...(EXTRA_FAQS[s.slug] ?? []), ...(evaluationFaq ? [evaluationFaq] : []), turnaroundFaq].filter((f, i, all) => all.findIndex((x) => x.q === f.q) === i);
   const related = services.filter((x) => x.slug !== s.slug && x.group === s.group).slice(0, 4);
 
   return (
@@ -74,8 +84,8 @@ export default async function ServicePage({ params }: Props) {
       <PageHero
         crumbs={[{ name: "Services", path: "/services" }, { name: s.name, path: `/services/${s.slug}` }]}
         eyebrow={s.group === "property" ? "Property type" : s.group === "use" ? "Non-financing appraisal" : "Service"}
-        title={<>{s.slug === "advisory-consulting" ? s.name : `${s.name} appraisals`}</>}
-        answer={s.answer}
+        title={<>{s.slug === "advisory-consulting" ? s.name : `${s.name} ${s.group === "property" ? "appraisals" : "Appraisals"}`}</>}
+        answer={heroAnswer(s)}
         aside={<QuoteForm compact defaults={formDefaults(s)} location={`service_${s.slug}`} />}
       >
         <HeroCtas location={`service_${s.slug}_hero`} />
@@ -97,22 +107,32 @@ export default async function ServicePage({ params }: Props) {
       {/* what you get + who it's for */}
       <section className="container-x grid gap-14 pb-20 lg:grid-cols-12">
         <div className="lg:col-span-7" data-reveal>
-          <h2 className="text-[32px] font-medium text-ink-950">What you get</h2>
+          <h2 className="text-[32px] font-semibold text-ink-950">{s.bulletsHeading ?? "What you get"}</h2>
           <ul className="mt-6 lg !rounded-[24px] px-5 sm:px-6">
             {s.bullets.map((b) => (
               <li key={b} className="flex gap-4 border-b border-ink-100 py-4 text-[17px] text-ink-800">
                 <span className="mt-[0.6em] h-[5px] w-[5px] shrink-0 bg-accent-500" aria-hidden="true" />
-                {b}
+                {s.bulletLinks?.[b] ? (
+                  <Link href={`/services/${s.bulletLinks[b]}`} className="group flex flex-1 items-center justify-between gap-3 font-semibold text-ink-950 hover:text-accent-600">
+                    <span className="underline decoration-accent-500/50 underline-offset-4 group-hover:decoration-accent-500">{b}</span>
+                    <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
+                  </Link>
+                ) : b}
               </li>
             ))}
           </ul>
         </div>
         <div className="lg:col-span-5" data-reveal>
-          <h2 className="text-[32px] font-medium text-ink-950">Who it&apos;s for</h2>
+          <h2 className="text-[32px] font-semibold text-ink-950">Who it&apos;s for</h2>
           <ul className="mt-6 lg !rounded-[24px] px-5 sm:px-6">
-            {s.forWho.map((w) => (
-              <li key={w} className="border-b border-ink-100 py-4 font-display text-[20px] text-ink-950">{w}</li>
-            ))}
+            {s.forWho.map((w) => {
+              const [lead, rest] = w.split("|");
+              return (
+                <li key={w} className="border-b border-ink-100 py-4 text-[17px] leading-snug text-ink-800">
+                  {rest ? <><strong className="font-semibold text-ink-950">{lead}</strong> {rest}</> : <span className="text-[19px] font-medium text-ink-950">{lead}</span>}
+                </li>
+              );
+            })}
           </ul>
         </div>
       </section>
@@ -138,7 +158,7 @@ export default async function ServicePage({ params }: Props) {
       {s.slug === "mortgage-financing-appraisal" && (
       <section className="py-20">
         <div className="container-x">
-          <SectionHead eyebrow="Our Clients" title="Lenders and Appraisal Management Companies (AMCs) we work with" />
+          <SectionHead eyebrow="Our Clients" title={<>Lenders and AMCs<br />we work with</>} />
           <div className="mt-10"><LenderMarquee /></div>
         </div>
       </section>
@@ -148,7 +168,8 @@ export default async function ServicePage({ params }: Props) {
         <div className="container-x grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <SectionHead eyebrow="Coverage" title="GTHA, Niagara & Simcoe" />
-            <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-ink-700">Main coverage is the Greater Toronto and Hamilton Area, Niagara Region and Simcoe County. Elsewhere in Southern Ontario on a case-by-case basis. <Link href="/areas" className="font-semibold text-ink-950 underline decoration-accent-500 underline-offset-4">See the coverage map</Link>.</p>
+            <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-ink-700">We serve the Greater Toronto and Hamilton Area, Niagara Region, and Simcoe County.</p>
+            <p className="mt-3 max-w-xl text-[16px] leading-relaxed text-ink-700"><strong className="font-semibold text-ink-950">Is your property elsewhere in Southern Ontario?</strong> We&apos;d still love to hear from you. Tell us where the property is and what you need the appraisal for, and we&apos;ll do our best to accommodate your request. <Link href="/areas" className="font-semibold text-ink-950 underline decoration-accent-500 underline-offset-4">See the coverage map</Link>.</p>
             <div className="mt-10"><AreaChips /></div>
           </div>
           <div className="lg:col-span-5">

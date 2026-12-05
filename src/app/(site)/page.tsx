@@ -77,7 +77,7 @@ export default function HomePage() {
       {/* LENDERS AND AMCs */}
       <section className="py-20 sm:py-24">
         <div className="container-x">
-          <SectionHead eyebrow="Our Clients" title="Lenders and Appraisal Management Companies (AMCs) we work with" />
+          <SectionHead eyebrow="Our Clients" title={<>Lenders and AMCs<br />we work with</>} />
           <div className="mt-10" data-reveal><LenderMarquee /></div>
         </div>
       </section>

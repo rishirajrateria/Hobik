@@ -7,7 +7,7 @@ export type Lender = { name: string; /** Reached through an AMC (shown as "throu
 export const amcs: Lender[] = [
   { name: "FCT" },
   { name: "Nationwide Appraisal Services (NAS)" },
-  { name: "RPS" },
+  { name: "Real Property Solutions (RPS)" },
   { name: "Solidifi" },
   { name: "Value Connect" },
   { name: "Worthit" },
@@ -30,7 +30,8 @@ export const lenders: Lender[] = [
   "Ginkgo MIC",
   "Glasslake Funding",
   "Haventree Bank",
-  "iVest Equity Mortgage Investment Corporation",
+  "Hosper",
+  "iVest Equity MIC",
   "Lendfinity",
   "Magnetic Group Inc.",
   "Manulife Bank",

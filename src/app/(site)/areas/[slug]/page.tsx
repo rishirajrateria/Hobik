@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { pageMeta } from "@/lib/seo";
-import { areas, getArea } from "@/lib/areas";
+import { allAreas, getArea } from "@/lib/areas";
 import { site } from "@/lib/site";
 import { faqSchema } from "@/lib/schema";
 import { absUrl } from "@/lib/site";
@@ -16,7 +16,7 @@ type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
 export const revalidate = 3600;
 export function generateStaticParams() {
-  return areas.map((a) => ({ slug: a.slug }));
+  return allAreas.map((a) => ({ slug: a.slug }));
 }
 
 export async function generateMetadata({ params }: Props) {
@@ -34,7 +34,7 @@ export default async function AreaPage({ params }: Props) {
   if (!a) notFound();
 
   const faq = [
-    { q: `Do you provide appraisals in ${a.name}?`, a: `Yes. ${a.name} is part of our main coverage area, the GTHA. We appraise property throughout ${a.name}, including ${a.neighbourhoods.slice(0, 4).join(", ")}. Call ${site.phone} or request a quote online.` },
+    { q: `Do you provide appraisals in ${a.name}?`, a: `Yes. ${a.name} is part of our main coverage area (the GTHA, Niagara Region and Simcoe County). We appraise property throughout ${a.name}, including ${a.neighbourhoods.slice(0, 4).join(", ")}. Call ${site.phone} or request a quote online.` },
     { q: `What types of ${a.name} properties do you appraise?`, a: `Residential, multi-residential, commercial, industrial, agricultural and institutional property, for mortgage financing, non-financing purposes (separation, tax, litigation, estates, power of sale, assessment appeals, expropriation) and advisory work.` },
   ];
 
@@ -66,7 +66,7 @@ export default async function AreaPage({ params }: Props) {
 
       <section className="container-x grid gap-14 py-20 lg:grid-cols-2 lg:items-start">
         <div className="lg:col-span-2">
-          <SectionHead center={false} eyebrow="Local expertise" title={`Neighbourhoods we cover in ${a.name}`} />
+          <SectionHead center={false} eyebrow="Local expertise" title={`Communities we cover in ${a.name}`} />
           <ul className="mt-8 columns-2 gap-8 lg !rounded-[24px] px-5 sm:px-6">
             {a.neighbourhoods.map((n) => (
               <li key={n} className="break-inside-avoid border-b border-ink-100 py-2.5 text-[16px] text-ink-950">{n}</li>

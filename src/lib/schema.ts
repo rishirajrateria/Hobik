@@ -1,5 +1,5 @@
 import { site, absUrl } from "./site";
-import { areas } from "./areas";
+import { allAreas } from "./areas";
 import type { Service } from "./services";
 
 const orgId = absUrl("/#business");
@@ -36,7 +36,7 @@ export function businessSchema() {
       closes: h.closes,
     })),
     areaServed: [
-      ...areas.map((a) => ({ "@type": "City", name: `${a.name}, Ontario` })),
+      ...allAreas.map((a) => ({ "@type": "City", name: `${a.name}, Ontario` })),
       { "@type": "AdministrativeArea", name: "Greater Toronto and Hamilton Area" },
       { "@type": "AdministrativeArea", name: "Southern Ontario" },
     ],
