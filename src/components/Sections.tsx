@@ -2,6 +2,7 @@ import Link from "next/link";
 import { site, telHref } from "@/lib/site";
 import { propertyTypes, services, type Service } from "@/lib/services";
 import { areas, type Area } from "@/lib/areas";
+import { getServiceAreaRegion } from "@/lib/serviceAreas";
 import { breadcrumbSchema } from "@/lib/schema";
 import { Icon } from "./Icon";
 import { CallLink, CtaLink } from "./Tracked";
@@ -298,10 +299,15 @@ export function Process() {
   );
 }
 
-export function AreaChips({ exclude }: { exclude?: string }) {
+/**
+ * Linked list of areas. With `region` (a service-area region id such as "niagara"), it lists the
+ * places in that region, so an area page's "nearby" list stays local. Without it, the original GTHA set.
+ */
+export function AreaChips({ exclude, region }: { exclude?: string; region?: string }) {
+  const places = region ? (getServiceAreaRegion(region)?.places ?? []).filter((p) => p.page).map((p) => ({ slug: p.page as string, name: p.name })) : areas.map((a: Area) => ({ slug: a.slug, name: a.name }));
   return (
     <ul className="columns-2 gap-8 sm:columns-3">
-      {areas.filter((a) => a.slug !== exclude).map((a: Area) => (
+      {places.filter((a) => a.slug !== exclude).map((a) => (
         <li key={a.slug} className="break-inside-avoid border-b border-ink-100">
           <Link href={`/areas/${a.slug}`} className="group flex items-center justify-between py-2.5 text-[15px] text-ink-950">
             <span className="decoration-accent-500 underline-offset-4 group-hover:underline">{a.name}</span>
