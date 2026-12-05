@@ -9,7 +9,9 @@ import { QuoteForm } from "@/components/QuoteForm";
 import { Vignette } from "@/components/Vignettes";
 import { Testimonials } from "@/components/Testimonials";
 import { LenderMarquee } from "@/components/Lenders";
-import { AreaChips, CtaBand, FaqList, HeroCtas, JsonLd, PageHero, Process, SectionHead } from "@/components/Sections";
+import { CtaBand, FaqList, HeroCtas, JsonLd, PageHero, Process, SectionHead } from "@/components/Sections";
+import { ServiceAreaCards } from "@/components/ServiceAreaCards";
+import { Icon } from "@/components/Icon";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -164,29 +166,35 @@ export default async function ServicePage({ params }: Props) {
       </section>
       )}
 
-      <section className="py-20">
-        <div className="container-x grid gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <SectionHead eyebrow="Coverage" title="GTHA, Niagara & Simcoe" />
-            <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-ink-700">We serve the Greater Toronto and Hamilton Area, Niagara Region, and Simcoe County.</p>
-            <p className="mt-3 max-w-xl text-[16px] leading-relaxed text-ink-700"><strong className="font-semibold text-ink-950">Is your property elsewhere in Southern Ontario?</strong> We&apos;d still love to hear from you. Tell us where the property is and what you need the appraisal for, and we&apos;ll do our best to accommodate your request. <Link href="/areas" className="font-semibold text-ink-950 underline decoration-accent-500 underline-offset-4">See the coverage map</Link>.</p>
-            <div className="mt-10"><AreaChips /></div>
-          </div>
-          <div className="lg:col-span-5">
-            <h2 className="text-[12px] font-semibold tracking-[0.16em] text-accent-600 uppercase">{s.group === "property" ? "Other property types" : "Related services"}</h2>
-            <ul className="mt-5 lg !rounded-[24px] px-5 sm:px-6">
-              {related.map((r) => (
-                <li key={r.slug} className="border-b border-ink-100">
-                  <Link href={`/services/${r.slug}`} className="group block py-4">
-                    <span className="font-display text-[20px] text-ink-950 decoration-accent-500 underline-offset-4 group-hover:underline">{r.name}</span>
-                    <span className="mt-1 block text-[14px] text-ink-700">{r.short}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+      <section className="py-20" id="service-areas">
+        <div className="container-x">
+          <SectionHead eyebrow="Coverage" title="GTHA, Niagara & Simcoe" />
+          <p className="mt-4 max-w-2xl text-[16px] leading-relaxed text-ink-700">We serve the Greater Toronto and Hamilton Area, Niagara Region, and Simcoe County.</p>
+          <p className="mt-3 max-w-2xl text-[16px] leading-relaxed text-ink-700"><strong className="font-semibold text-ink-950">Is your property elsewhere in Southern Ontario?</strong> We&apos;d still love to hear from you. Tell us where the property is and what you need the appraisal for, and we&apos;ll do our best to accommodate your request. <Link href="/areas" className="font-semibold text-ink-950 underline decoration-accent-500 underline-offset-4">See the coverage map</Link>.</p>
+          <div className="mt-10"><ServiceAreaCards /></div>
         </div>
       </section>
+
+      {related.length > 0 && (
+      <section className="pb-20">
+        <div className="container-x">
+          <h2 className="text-[12px] font-semibold tracking-[0.16em] text-accent-600 uppercase">{s.group === "property" ? "Other property types" : "Related services"}</h2>
+          <ul className={`mt-5 grid gap-4 sm:grid-cols-2 ${related.length >= 4 ? "lg:grid-cols-4" : related.length === 3 ? "lg:grid-cols-3" : ""}`}>
+            {related.map((r, i) => (
+              <li key={r.slug} className="flex" data-reveal style={{ "--d": i % 4 } as React.CSSProperties}>
+                <Link href={`/services/${r.slug}`} className="lg lift group flex w-full flex-col !rounded-[24px] p-5 sm:p-6">
+                  <span className="font-display text-[20px] leading-snug text-ink-950 decoration-accent-500 underline-offset-4 group-hover:underline">{r.name}</span>
+                  <span className="mt-2 block text-[14px] leading-relaxed text-ink-700">{r.short}</span>
+                  <span className="mt-auto inline-flex items-center gap-2 pt-5 text-[14px] font-semibold text-accent-600">
+                    Learn more <Icon name="arrow" className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+      )}
 
       <CtaBand title={`Need ${withArticle(CTA_NOUN[s.slug] ?? `${s.name.toLowerCase()} appraisal`)}? Request a quote.`} location={`service_${s.slug}_bottom`} />
     </>
