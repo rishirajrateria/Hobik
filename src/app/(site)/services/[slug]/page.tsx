@@ -1,17 +1,19 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { pageMeta } from "@/lib/seo";
-import { getService, services, type Service } from "@/lib/services";
+import { getService, plain, services, type Service } from "@/lib/services";
 import { serviceOptions } from "@/lib/defaultForms";
-import { faqs as generalFaqs, cleanupFaq, retrospectiveFaq, turnaroundFaq } from "@/lib/faqs";
+import { faqs as generalFaqs, cleanupFaq, presenceFaq, retrospectiveFaq, turnaroundFaq } from "@/lib/faqs";
 import { faqSchema, serviceSchema } from "@/lib/schema";
 import { QuoteForm } from "@/components/QuoteForm";
 import { Vignette } from "@/components/Vignettes";
 import { Testimonials } from "@/components/Testimonials";
 import { LenderMarquee } from "@/components/Lenders";
-import { CtaBand, FaqList, HeroCtas, JsonLd, PageHero, Process, SectionHead } from "@/components/Sections";
+import { CtaBand, FaqList, HeroCtas, JsonLd, PageHero, Process, Rich, SectionHead } from "@/components/Sections";
 import { ServiceAreaCards } from "@/components/ServiceAreaCards";
 import { Icon } from "@/components/Icon";
+import { CallLink } from "@/components/Tracked";
+import { site, telHref } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -24,7 +26,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props) {
   const s = getService((await params).slug);
   if (!s) return {};
-  return pageMeta({ title: `${s.name} Appraisal Toronto & Southern Ontario | AACI Appraiser`, description: `${s.answer.slice(0, 150).replace(/\s\S*$/, "")}…`, path: `/services/${s.slug}` });
+  return pageMeta({ title: `${s.name} Appraisal Toronto & Southern Ontario | AACI Appraiser`, description: `${plain(s.answer).slice(0, 150).replace(/\s\S*$/, "")}…`, path: `/services/${s.slug}` });
 }
 
 /** Pre-select the matching option in the quote form. */
@@ -61,23 +63,27 @@ const CTA_NOUN: Record<string, string> = {
   "agricultural-appraisal": "agricultural appraisal",
 };
 const withArticle = (n: string) => `${/^[aeiou]/i.test(n) ? "an" : "a"} ${n}`;
+/** Client wording that differs from "Need a(n) ___ appraisal?". */
+const CTA_QUESTION: Record<string, string> = { "assessment-appeal-appraisal": "Need an appraisal for an assessment appeal?" };
 
-const PURPOSES = "mortgage financing and non-financing purposes";
-/** Property-type pages link their "mortgage financing and non-financing purposes" to the services overview. */
+/** Hero text: each paragraph of the client's copy, with **bold** supported. */
 function heroAnswer(s: Service): React.ReactNode {
-  if (s.group !== "property") return s.answer;
-  const link = <Link href="/services" className="font-semibold text-ink-950 underline decoration-accent-500 underline-offset-4">{PURPOSES}</Link>;
-  const i = s.answer.indexOf(PURPOSES);
-  if (i < 0) return <>{s.answer} We prepare these reports for {link}.</>;
-  return <>{s.answer.slice(0, i)}{link}{s.answer.slice(i + PURPOSES.length)}</>;
+  return <>{s.answer.split("\n\n").map((p) => <p key={p}><Rich text={p} /></p>)}</>;
+}
+
+/** Renders "(647) 783-8979" inside client copy as a call link. */
+function WithPhone({ text, location }: { text: string; location: string }) {
+  const i = text.indexOf(site.phone);
+  if (i < 0) return <Rich text={text} />;
+  return <>{text.slice(0, i)}<CallLink href={telHref} location={location} className="font-semibold text-ink-950 underline decoration-accent-500 underline-offset-4">{site.phone}</CallLink>{text.slice(i + site.phone.length)}</>;
 }
 
 export default async function ServicePage({ params }: Props) {
   const s = getService((await params).slug);
   if (!s) notFound();
   // Appraisal vs. home evaluation stays on every page; the "main purposes" FAQ is dropped from service pages.
-  const evaluationFaq = generalFaqs.find((f) => f.q.startsWith("What is the difference between a home appraisal"));
-  const faq = [...s.faqs, ...(EXTRA_FAQS[s.slug] ?? []), ...(evaluationFaq ? [evaluationFaq] : []), turnaroundFaq].filter((f, i, all) => all.findIndex((x) => x.q === f.q) === i);
+  const evaluationFaq = s.noEvaluationFaq ? undefined : generalFaqs.find((f) => f.q.startsWith("What is the difference between a home appraisal"));
+  const faq = [...s.faqs, ...(EXTRA_FAQS[s.slug] ?? []), ...(evaluationFaq ? [evaluationFaq] : []), presenceFaq, turnaroundFaq].filter((f, i, all) => all.findIndex((x) => x.q === f.q) === i);
   const related = services.filter((x) => x.slug !== s.slug && x.group === s.group).slice(0, 4);
 
   return (
@@ -86,7 +92,7 @@ export default async function ServicePage({ params }: Props) {
       <PageHero
         crumbs={[{ name: "Services", path: "/services" }, { name: s.name, path: `/services/${s.slug}` }]}
         eyebrow={s.group === "property" ? "Property type" : s.group === "use" ? "Non-financing appraisal" : "Service"}
-        title={<>{s.slug === "advisory-consulting" ? s.name : `${s.name} ${s.group === "property" ? "appraisals" : "Appraisals"}`}</>}
+        title={<>{s.heading ?? (s.slug === "advisory-consulting" ? s.name : `${s.name} ${s.group === "property" ? "appraisals" : "Appraisals"}`)}</>}
         answer={heroAnswer(s)}
         aside={<QuoteForm compact defaults={formDefaults(s)} location={`service_${s.slug}`} />}
       >
@@ -106,10 +112,30 @@ export default async function ServicePage({ params }: Props) {
         </dl>
       </section>
 
+      {s.assignments && (
+        <section className="container-x pb-16">
+          <div className="lg !rounded-[28px] p-6 sm:p-10" data-reveal>
+            <h2 className="max-w-3xl text-[26px] leading-snug font-semibold text-ink-950 sm:text-[30px]">{s.assignments.lead}</h2>
+            <ul className="mt-6 grid gap-x-10 md:grid-cols-2">
+              {s.assignments.items.map((it) => {
+                const [lead, rest] = it.split("|");
+                return (
+                  <li key={it} className="flex gap-4 border-b border-ink-100 py-4 text-[17px] leading-snug text-ink-800">
+                    <span className="mt-[0.6em] h-[5px] w-[5px] shrink-0 bg-accent-500" aria-hidden="true" />
+                    <span><strong className="font-semibold text-ink-950">{lead}</strong> — {rest}</span>
+                  </li>
+                );
+              })}
+            </ul>
+            <p className="mt-6 text-[18px] font-medium text-ink-950">{s.assignments.after}</p>
+          </div>
+        </section>
+      )}
+
       {/* what you get + who it's for */}
       <section className="container-x grid gap-14 pb-20 lg:grid-cols-12">
         <div className="lg:col-span-7" data-reveal>
-          <h2 className="text-[32px] font-semibold text-ink-950">{s.bulletsHeading ?? "What you get"}</h2>
+          <h2 className="text-[32px] font-semibold text-ink-950">{s.bulletsHeading ?? "What your report includes"}</h2>
           <ul className="mt-6 lg !rounded-[24px] px-5 sm:px-6">
             {s.bullets.map((b) => (
               <li key={b} className="flex gap-4 border-b border-ink-100 py-4 text-[17px] text-ink-800">
@@ -119,7 +145,7 @@ export default async function ServicePage({ params }: Props) {
                     <span className="underline decoration-accent-500/50 underline-offset-4 group-hover:decoration-accent-500">{b}</span>
                     <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
                   </Link>
-                ) : b}
+                ) : (() => { const [lead, rest] = b.split("|"); return rest ? <span><strong className="font-semibold text-ink-950">{lead}</strong> {rest}</span> : b; })()}
               </li>
             ))}
           </ul>
@@ -131,7 +157,7 @@ export default async function ServicePage({ params }: Props) {
               const [lead, rest] = w.split("|");
               return (
                 <li key={w} className="border-b border-ink-100 py-4 text-[17px] leading-snug text-ink-800">
-                  {rest ? <><strong className="font-semibold text-ink-950">{lead}</strong> {rest}</> : <span className="text-[19px] font-medium text-ink-950">{lead}</span>}
+                  {rest ? <><strong className="font-semibold text-ink-950">{lead}</strong> <WithPhone text={rest} location={`service_${s.slug}_who`} /></> : <span className="text-[19px] font-medium text-ink-950">{lead}</span>}
                 </li>
               );
             })}
@@ -139,7 +165,7 @@ export default async function ServicePage({ params }: Props) {
         </div>
       </section>
 
-      <Testimonials service={s.name} dark single />
+      <Testimonials service={s.name} first={s.firstReviewer} dark single />
 
       <section className="py-20 sm:py-24">
         <div className="container-x">
@@ -196,7 +222,7 @@ export default async function ServicePage({ params }: Props) {
       </section>
       )}
 
-      <CtaBand title={`Need ${withArticle(CTA_NOUN[s.slug] ?? `${s.name.toLowerCase()} appraisal`)}? Request a quote.`} location={`service_${s.slug}_bottom`} />
+      <CtaBand title={<>{CTA_QUESTION[s.slug] ?? `Need ${withArticle(CTA_NOUN[s.slug] ?? `${s.name.toLowerCase()} appraisal`)}?`}<br />Request a quote.</>} location={`service_${s.slug}_bottom`} />
     </>
   );
 }

@@ -30,7 +30,7 @@ export const lenders: Lender[] = [
   "Ginkgo MIC",
   "Glasslake Funding",
   "Haventree Bank",
-  "Hosper",
+  "Hosper Mortgage",
   "iVest Equity MIC",
   "Lendfinity",
   "Magnetic Group Inc.",

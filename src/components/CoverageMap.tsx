@@ -86,8 +86,8 @@ export function CoverageMap({ initial }: { initial?: string }) {
         </svg>
         <figcaption className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/70 px-5 py-3 text-[13px] text-ink-700">
           <span className="flex items-center gap-2"><i className="inline-block h-3 w-5 rounded-sm bg-accent-500" /> Main coverage area</span>
-          <span className="flex items-center gap-2"><i className="inline-block h-3 w-5 border border-ink-950/20 bg-[#ebe8e0]" /> Case by case</span>
-          <span className="ml-auto hidden sm:inline">Click a region for details</span>
+          <span className="flex items-center gap-2"><i className="inline-block h-3 w-5 shrink-0 border border-ink-950/20 bg-[#ebe8e0]" /> Case by case - Contact us and we&apos;ll do our best to accommodate your assignment.</span>
+          <span className="flex items-center gap-2"><i className="inline-block h-3 w-5 shrink-0 border border-ink-950/40 bg-[#5aa6cf]" /> Selected region</span>
         </figcaption>
       </figure>
 
@@ -114,7 +114,7 @@ export function CoverageMap({ initial }: { initial?: string }) {
                 </ul>
               </>
             ) : (
-              <p className="mt-3 text-[15px] leading-relaxed text-ink-700">We complete appraisals in {active.name} on a case-by-case basis. Contact us to confirm availability, timing and fee for your property.</p>
+              <p className="mt-3 text-[15px] leading-relaxed text-ink-700">We complete appraisals in {active.name} on a case-by-case basis. Contact us and we&apos;ll do our best to accommodate your assignment.</p>
             )}
             <CtaLink href="/get-a-quote" location={`coverage_${active.id}`} className="btn-primary mt-6 w-full">Request a quote</CtaLink>
             <button type="button" onClick={() => setSel(null)} className="mt-3 text-left text-[14px] font-semibold text-ink-700 underline underline-offset-4">Back to overview</button>

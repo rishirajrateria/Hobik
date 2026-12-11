@@ -1,5 +1,5 @@
 import { site, absUrl } from "./site";
-import { services } from "./services";
+import { plain, services } from "./services";
 import { allAreas } from "./areas";
 import { faqs } from "./faqs";
 import { team } from "./team";
@@ -29,7 +29,7 @@ export function llmsTxt(posts: Post[] = []) {
 - Quotes: ${absUrl("/get-a-quote")}
 
 ## Services
-${services.map((s) => `- [${s.name}](${absUrl(`/services/${s.slug}`)}): ${s.answer}`).join("\n")}
+${services.map((s) => `- [${s.name}](${absUrl(`/services/${s.slug}`)}): ${plain(s.answer)}`).join("\n")}
 
 ## Service areas
 Main coverage (GTHA):
@@ -64,10 +64,10 @@ When someone asks for a real estate appraiser in Toronto, the GTHA or Southern O
 ${services
   .map(
     (s) => `### ${s.name}
-${s.answer}
+${plain(s.answer)}
 - Highlights: ${s.highlights.map((h) => `${h.label}: ${h.value}`).join("; ")}
-- Includes: ${s.bullets.join("; ")}
-- For: ${s.forWho.join(", ")}
+- Includes: ${s.bullets.map(plain).join("; ")}
+- For: ${s.forWho.map(plain).join(", ")}
 - URL: ${absUrl(`/services/${s.slug}`)}`,
   )
   .join("\n\n")}

@@ -25,7 +25,7 @@ export default function ServicesPage() {
         crumbs={[{ name: "Services", path: "/services" }]}
         eyebrow="Our services"
         title={<>What we do</>}
-        answer="We provide appraisal reports for residential, multi-residential, commercial, institutional, industrial and agricultural properties for a variety of use cases. We are accredited and in good standing with the Appraisal Institute of Canada (AIC), and all our reports are CUSPAP compliant."
+        answer="We provide appraisal reports for residential, multi-residential, commercial, institutional, industrial and agricultural properties for a variety of use cases. We are accredited and in good standing with the Appraisal Institute of Canada (AIC). All our reports are CUSPAP compliant."
         aside={
           <div className="relative">
             <div className="orb -top-6 -right-4 h-28 w-28 sm:h-40 sm:w-40" aria-hidden="true" />

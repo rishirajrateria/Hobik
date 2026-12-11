@@ -1,6 +1,6 @@
 import { site, absUrl } from "./site";
 import { allAreas } from "./areas";
-import type { Service } from "./services";
+import { plain, type Service } from "./services";
 
 const orgId = absUrl("/#business");
 const websiteId = absUrl("/#website");
@@ -88,7 +88,7 @@ export function serviceSchema(s: Service, areaName?: string) {
     "@type": "Service",
     name: areaName ? `${s.name} in ${areaName}` : s.name,
     serviceType: s.name,
-    description: s.answer,
+    description: plain(s.answer),
     provider: { "@id": orgId },
     areaServed: areaName ? { "@type": "City", name: `${areaName}, Ontario` } : { "@type": "AdministrativeArea", name: "Southern Ontario" },
     url: absUrl(`/services/${s.slug}`),

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { site, telHref } from "@/lib/site";
-import { propertyTypes, services, type Service } from "@/lib/services";
+import { plain, propertyTypes, services, type Service } from "@/lib/services";
 import { areas, type Area } from "@/lib/areas";
 import { getServiceAreaRegion } from "@/lib/serviceAreas";
 import { breadcrumbSchema } from "@/lib/schema";
@@ -228,7 +228,7 @@ export function WhatWeDo({ items, cols = 3 }: { items: Service[]; cols?: 3 | 4 }
           <Link href={`/services/${s.slug}`} className="group flex h-full flex-col border-t-2 border-ink-950 pt-6 transition-colors duration-300 hover:border-accent-500">
             <Vignette name={s.icon} mode="build" delay={(i % cols) * 0.12} className="mb-5 h-[72px] w-[96px] transition-transform duration-500 group-hover:-translate-y-1" />
             <h3 className="text-[24px] leading-snug font-semibold text-ink-950">{s.name}</h3>
-            <p className="mt-3 line-clamp-4 text-[16px] leading-relaxed text-ink-700">{s.answer}</p>
+            <p className="mt-3 line-clamp-4 text-[16px] leading-relaxed text-ink-700">{plain(s.answer)}</p>
             <span className="mt-auto inline-flex items-center gap-2 pt-6 text-[15px] font-semibold text-accent-600">
               Learn more <Icon name="arrow" className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </span>
@@ -387,6 +387,11 @@ export function WhyUs() {
 }
 
 /* ------------------------------------------------------------------ */
+/** Turns **bold** markers in client copy into <strong>. */
+export function Rich({ text }: { text: string }) {
+  return <>{text.split(/(\*\*[^*]+\*\*)/g).map((t, i) => (t.startsWith("**") ? <strong key={i} className="font-semibold text-ink-950">{t.slice(2, -2)}</strong> : t))}</>;
+}
+
 /** Renders an answer: plain lines become paragraphs, "- " lines become a bullet list. */
 export function FaqAnswer({ text }: { text: string }) {
   const blocks: { list: boolean; lines: string[] }[] = [];
@@ -406,7 +411,7 @@ export function FaqAnswer({ text }: { text: string }) {
             ))}
           </ul>
         ) : (
-          <p key={i}>{b.lines[0]}</p>
+          <p key={i}><Rich text={b.lines[0]} /></p>
         ),
       )}
     </div>
@@ -433,7 +438,7 @@ export function FaqList({ items }: { items: { q: string; a: string }[] }) {
 }
 
 /* ------------------------------------------------------------------ */
-export function CtaBand({ title = "Need an appraisal? Request a quote today.", location = "cta_band" }: { title?: string; location?: string }) {
+export function CtaBand({ title = "Need an appraisal? Request a quote today.", location = "cta_band" }: { title?: React.ReactNode; location?: string }) {
   return (
     <section className="py-10 text-ink-950 sm:py-14">
       <div className="container-x">
@@ -497,7 +502,7 @@ export function PageHero({
           <Breadcrumbs items={crumbs} />
           <div className="mt-8 animate-fade-up"><span className="eyebrow">{eyebrow}</span></div>
           <h1 className="mt-5 animate-fade-up text-[40px] leading-[1.06] font-medium text-ink-950 [animation-delay:60ms] sm:text-[54px] lg:text-[62px]">{title}</h1>
-          {answer && <p className="mt-6 max-w-2xl animate-fade-up text-[18px] leading-relaxed text-ink-700 [animation-delay:120ms]">{answer}</p>}
+          {answer && <div className="mt-6 max-w-2xl animate-fade-up space-y-4 text-[18px] leading-relaxed text-ink-700 [animation-delay:120ms]">{typeof answer === "string" ? <p>{answer}</p> : answer}</div>}
           {children && <div className="animate-fade-up [animation-delay:180ms]">{children}</div>}
         </div>
         {aside && <div className="animate-fade-up [animation-delay:160ms] lg:col-span-5">{aside}</div>}

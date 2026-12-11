@@ -23,12 +23,13 @@ const searchLink = `https://www.google.com/search?q=${encodeURIComponent(`${site
  * with reviewer type), then live Google reviews when GOOGLE_PLACES_API_KEY is set.
  * `link` is where "See all reviews on Google" goes.
  */
-async function loadReviews(service?: string) {
+async function loadReviews(service?: string, first?: string) {
   const all = await getTestimonials();
   let link = site.googleReviewsUrl || searchLink;
   if (all.length) {
     const ordered = service ? [...all.filter((t) => t.service === service), ...all.filter((t) => t.service !== service)] : all;
-    const items: ReviewItem[] = ordered.map((t) => ({ id: t.id, name: t.name, role: t.role ?? undefined, text: t.body, rating: t.rating }));
+    const firstFirst = first ? [...ordered].sort((a, b) => Number(b.name === first) - Number(a.name === first)) : ordered;
+    const items: ReviewItem[] = firstFirst.map((t) => ({ id: t.id, name: t.name, role: t.role ?? undefined, text: t.body, rating: t.rating }));
     return { items, link };
   }
   const live = await getGoogleReviews();
@@ -69,8 +70,8 @@ export function GoogleReviewsCard({ className = "" }: { className?: string }) {
  * reviews at a time, with a "See all reviews on Google" button.
  * (`title` and `single` are accepted for older call sites and ignored.)
  */
-export async function Testimonials({ service, dark = false, fallback = false }: { service?: string; dark?: boolean; fallback?: boolean; title?: string; single?: boolean }) {
-  const { items, link } = await loadReviews(service);
+export async function Testimonials({ service, first, dark = false, fallback = false }: { service?: string; first?: string; dark?: boolean; fallback?: boolean; title?: string; single?: boolean }) {
+  const { items, link } = await loadReviews(service, first);
   const g = site.googleRating;
   if (!items.length) {
     // No reviews yet: optionally show the compact "Read our reviews" card instead.

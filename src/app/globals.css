@@ -277,9 +277,9 @@
 .cov-main { fill: #e8a941; }
 .cov-main:hover { fill: #f3c067; }
 .cov-case { fill: #ece9e1; }
-.cov-case:hover { fill: #f6e2b8; }
-.cov-main.is-sel { fill: #d4912a; }
-.cov-case.is-sel { fill: #f2c879; }
+.cov-case:hover { fill: #dfe5e8; }
+/* Selected region: blue, so it is never mistaken for the gold main coverage area. */
+.cov-main.is-sel, .cov-case.is-sel { fill: #5aa6cf; }
 .cov-r.is-sel { stroke: #161616; stroke-width: 1.5; }
 .cov-r:focus-visible { stroke: #161616; stroke-width: 1.6; }
 
