@@ -13,9 +13,11 @@
  "First National Excalibur": "/lenders/firstnational-ca.png",
  "First National LP": "/lenders/firstnational-ca.png",
  "FirstOntario Credit Union": "/lenders/firstontario-com.png",
+ "Ginkgo MIC": "/lenders/ginkgo.png",
  "Glasslake Funding": "/lenders/www-glasslake-ca.png",
  "Haventree Bank": "/lenders/haventreebank-com.png",
  "Highclere": "/lenders/highclerecapital-ca.png",
+ "Hosper Mortgage": "/lenders/hosper.png",
  "Lendfinity": "/lenders/lendfinity-ca.png",
  "MCF Investments": "/lenders/mcfmortgages-com.png",
  "Magnetic Group Inc.": "/lenders/magneticcapital-com.png",
@@ -24,6 +26,7 @@
  "National Bank Optimum": "/lenders/nbc-ca.png",
  "National Bank of Canada (NBC)": "/lenders/nbc-ca.png",
  "Nationwide Appraisal Services (NAS)": "/lenders/nationwideappraisals-com.png",
+ "Neighbourhood Holdings": "/lenders/neighbourhood.png",
  "Nesto Mortgages": "/lenders/nesto-ca.png",
  "Olympia Trust": "/lenders/olympiatrust-com.png",
  "Parama Credit Union": "/lenders/parama-ca.png",
@@ -42,5 +45,6 @@
  "Wealth One": "/lenders/wealthonebankofcanada-com.png",
  "Westboro Mortgage Investment LP": "/lenders/westboromic-com.png",
  "Windsor Family Credit Union": "/lenders/mywfcu-ca.png",
- "Worthit": "/lenders/worthitcanada-ca.png"
+ "Worthit": "/lenders/worthitcanada-ca.png",
+ "iVest Equity MIC": "/lenders/ivest.png"
 }
