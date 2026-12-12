@@ -260,9 +260,8 @@
 .hv-menu { visibility: hidden; opacity: 0; transition: opacity 0.35s ease, visibility 0s linear 0.35s; }
 .hv-menu.is-open { visibility: visible; opacity: 1; transition: opacity 0.35s ease; }
 .hv-menu-bg {
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.9), rgba(250, 246, 238, 0.86));
-  -webkit-backdrop-filter: blur(40px) saturate(180%);
-  backdrop-filter: blur(40px) saturate(180%);
+  /* Fully opaque, so nothing from the page shows through the menu. */
+  background: linear-gradient(160deg, #ffffff, #faf6ee);
   overflow: hidden;
 }
 .hv-menu .hv-menu-item { opacity: 0; transform: translateY(16px); }
