@@ -18,7 +18,6 @@ day: 24
 | | CRA, P.App | AACI, P.App |
 |---|---|---|
 | Scope | Residential (typically 1–4 units) | All property types |
-| Typical clients | Homeowners, lenders, lawyers, executors | Same, plus commercial, industrial, land |
 | Education | Degree plus AIC program | Degree plus broader AIC program |
 | Standards | CUSPAP | CUSPAP |
 
@@ -26,7 +25,7 @@ Both require education, supervised experience, an ethics commitment, continuing 
 
 ## Candidates and AIC members
 
-Appraisers working toward a designation are often **candidate members**. Their reports are usually reviewed and co-signed by a designated member. That's normal — just know who is signing your report.
+Appraisers working toward a designation are called **candidate members**. Their reports are reviewed and co-signed by a designated member.
 
 ## Why it matters
 

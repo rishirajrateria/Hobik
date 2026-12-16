@@ -1,53 +1,31 @@
 ---
-title: "Appraising Multiplexes in Toronto: Duplexes, Triplexes and the New Fourplex Rules"
+title: "Appraising Multiplexes in Toronto: Fourplex and Sixplex Rules"
 slug: toronto-multiplex-fourplex-appraisal
-excerpt: Toronto now allows up to four units as-of-right in many low-rise zones. How appraisers value multiplexes, conversions and income properties under the new rules.
-seoTitle: "Toronto Multiplex & Fourplex Appraisal Guide"
+excerpt: Toronto permits fourplexes city-wide and fiveplexes and sixplexes in nine wards. How appraisers value multiplexes, conversions and income properties.
+seoTitle: "Toronto Fourplex & Sixplex Appraisal Guide"
 seoDescription: How appraisers value duplexes, triplexes and fourplexes in Toronto — income, conversions, as-of-right rules, and what lenders look for.
 tags: Toronto, Investors
 accent: navy
 day: 17
 ---
 
-> **Quick answer:** Multiplexes are valued using **comparable sales** of similar income properties and the **income approach** — how much rent the units produce and how buyers price that income. Toronto's as-of-right permissions for up to four units in many low-rise zones have increased interest in conversions, but value depends on the units that legally exist and their income, not just what zoning allows.
+> **Quick answer:** Toronto permits fourplexes city-wide. Fiveplexes and sixplexes are permitted on eligible lots in nine wards. For an appraisal, what matters is what can realistically be built, what it costs to complete and what buyers are willing to pay.
 
-## What's changed
+## What can you build?
 
-Toronto now permits duplexes, triplexes and fourplexes as-of-right in many residential zones, and existing houses can be converted to up to four units, subject to building code, fire separation and other requirements. Garden or laneway suites may also be possible on qualifying lots.
+- **Up to four units city-wide.** Duplexes, triplexes and fourplexes are permitted as of right in Toronto's R, RD, RS, RT and RM residential zones.
+- **Five or six units in nine wards.** Eligible detached buildings can accommodate five or six units in Toronto and East York wards 4, 9, 10, 11, 12, 13, 14 and 19, plus Ward 23, Scarborough North.
+- **One additional suite may be possible.** A qualifying lot can accommodate one garden or laneway suite, bringing the total to five homes with a fourplex or seven with an eligible sixplex. Building permits and applicable zoning and code requirements still apply.
 
-## Two lenses on value
+**Development charges.** For qualifying projects, Toronto exempts units two through four and reduces charges for units five and six to $0. A garden or laneway suite covered by a City deferral agreement is excluded from the six-unit count. The charge can be collected if a new lot is created within 20 years of the building permit being issued.
 
-### Sales comparison
-How much did similar multiplexes in the area sell for — adjusted for number of units, unit sizes, condition, parking and lot?
+## How we appraise a multiplex
 
-### Income approach
-- **Gross rents** — actual leases and market rents
-- **Vacancy and expenses** — taxes, insurance, utilities, maintenance
-- **Net operating income**
-- **Capitalisation rates** from comparable investment sales
+We compare sales of similar properties and consider the unit count, layout, condition, parking and documented unit status. Where income drives value, we also review leases, market rents, vacancy and expenses. Existing leases and applicable Ontario rent rules help determine what income a buyer can reasonably expect.
 
-Where existing tenancies are below market, appraisers consider current rents and Ontario's rent rules, which affect how quickly rents can change.
-
-## Conversion projects
-
-For a house being converted, appraisers may provide:
-
-- **As-is value** — today, before conversion
-- **As-complete value** — once units are built and legal (with stated assumptions)
-
-Lenders financing conversions often want both.
-
-## What lenders look for
-
-- Legal status of each unit (permits and inspections)
-- Signed leases and rent rolls
-- Separate entrances, utilities and fire separation
-- Realistic expense estimates
+For a conversion or new build, we can estimate the property's as-is value in its current condition, its as-if-complete value based on the proposed work, or both. Plans, permits, construction budgets and rent rolls help us assess the project.
 
 ## Frequently asked questions
-
-### Does as-of-right zoning automatically raise my home's value?
-Not automatically. Buyers pay for proven income and completed legal units. Potential may add some value where the market clearly prices it in.
 
 ### Are multiplex appraisals more expensive?
 Generally, yes — they require income analysis and more documentation.
@@ -57,6 +35,6 @@ Yes. The report typically gives as-is and as-complete values with clear assumpti
 
 ---
 
-*Investing or converting? [Ask about income-property appraisals](/get-a-quote).*
+*Investing or converting? Check out [multi-residential appraisals](/services/multi-residential-appraisal).*
 
 *Zoning and building rules change — confirm current requirements with the City.*

@@ -110,6 +110,11 @@ async function rebrand() {
   if (addedReviews) console.log(`[db] rebrand: added ${addedReviews} Google reviews`);
   // Corrected examples (client feedback): refresh these two articles once, while they still hold the old text.
   const fixes: [string, string][] = [
+    // Dec 2026 article rewrites (each refreshes once, while the old text is still there).
+    ["desktop-drive-by-full-appraisal-difference", "Retrospective appraisals** where"],
+    ["aaci-vs-cra-appraiser-designations", "| Typical clients |"],
+    ["estate-administration-tax-real-estate-ontario", "### Example 1"],
+    ["toronto-multiplex-fourplex-appraisal", "## What's changed"],
     ["pre-purchase-appraisal-bidding-war-toronto", "$80,000 below your price"],
     ["low-home-appraisal-what-to-do", "so the shortfall comes out of your pocket.\n"],
   ];
@@ -117,7 +122,7 @@ async function rebrand() {
     const [row] = await db.select().from(posts).where(eq(posts.slug, slug));
     if (!row || !row.content.includes(marker)) continue;
     const b = parseBlogFile(readFileSync(`content/blog/${slug}.md`, "utf8"), slug);
-    await db.update(posts).set({ content: b.content, excerpt: b.excerpt, seoDescription: b.seoDescription ?? null }).where(eq(posts.id, row.id));
+    await db.update(posts).set({ title: b.title, content: b.content, excerpt: b.excerpt, seoTitle: b.seoTitle ?? null, seoDescription: b.seoDescription ?? null }).where(eq(posts.id, row.id));
     console.log(`[db] rebrand: refreshed article ${slug}`);
   }
 }

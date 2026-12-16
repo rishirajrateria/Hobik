@@ -2,10 +2,11 @@
  * Lender and AMC coverage, exactly as supplied by the client (Value-Trust-Lender-and-AMC-Coverage.pdf).
  * Shown as a scrolling band on the home page and as a searchable directory on /clients.
  */
-export type Lender = { name: string; /** Reached through an AMC (shown as "through AMCs"). */ via?: string; /** Website domain, used to fetch the small logo shown on each tile. */ domain?: string; logo?: string };
+export type Lender = { name: string; /** Reached through an AMC (shown as "through AMCs"). */ via?: string; /** Website domain, used to fetch the small logo shown on each tile. */ domain?: string; logo?: string; /** Link to the lender\u2019s page, when we have one. */ href?: string };
 
 export const amcs: Lender[] = [
   { name: "FCT" },
+  { name: "FNF Canada", href: "https://www.fnf.ca/products/appraisal-plus" },
   { name: "Nationwide Appraisal Services (NAS)" },
   { name: "Real Property Solutions (RPS)" },
   { name: "Solidifi" },

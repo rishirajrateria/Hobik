@@ -19,7 +19,9 @@ export type CoverageRegion = {
   cities: { slug?: string; name: string }[];
 };
 
-export const MAIN_IDS = ["toronto", "peel", "york", "halton", "durham", "hamilton", "niagara", "simcoe"] as const;
+export const MAIN_IDS = ["toronto", "peel", "york", "halton", "durham", "hamilton", "niagara", "simcoe", "ottawa", "lanark", "leeds-grenville", "stormont-dundas-glengarry", "prescott-russell"] as const;
+/** Regions inside the close-up box. */
+export const GTHA_IDS: readonly string[] = ["toronto", "peel", "york", "halton", "durham", "hamilton", "niagara", "simcoe"];
 
 const LABELS: Record<string, string[]> = {
   "stormont-dundas-glengarry": ["Stormont,", "Dundas &", "Glengarry"],
@@ -32,7 +34,7 @@ const LABELS: Record<string, string[]> = {
   essex: ["Windsor-", "Essex"],
 };
 
-const REGION_OF_AREA: Record<string, string> = { Toronto: "toronto", Peel: "peel", York: "york", Halton: "halton", Durham: "durham", Hamilton: "hamilton", Niagara: "niagara", Simcoe: "simcoe" };
+const REGION_OF_AREA: Record<string, string> = { Toronto: "toronto", Peel: "peel", York: "york", Halton: "halton", Durham: "durham", Hamilton: "hamilton", Niagara: "niagara", Simcoe: "simcoe", Ottawa: "ottawa", Lanark: "lanark", "Leeds & Grenville": "leeds-grenville", "Stormont, Dundas & Glengarry": "stormont-dundas-glengarry", "Prescott & Russell": "prescott-russell" };
 
 /** Hand-placed label anchors where the widest point of the shape is not the best spot. */
 const ANCHOR: Record<string, [number, number]> = {

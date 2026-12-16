@@ -17,8 +17,8 @@ export default function AreasPage() {
       <PageHero
         crumbs={[{ name: "Coverage", path: "/areas" }]}
         eyebrow="Coverage area"
-        title={<>GTHA, Niagara &amp; Simcoe</>}
-        answer="We are based in Toronto. Our main coverage area is the Greater Toronto and Hamilton Area, Niagara Region and Simcoe County. We also complete appraisals on a case by case basis throughout the rest of Southern Ontario. If the property is outside our main coverage area, please still contact us. We will always try to work with you!"
+        title={<>GTHA, Niagara, Simcoe &amp; Eastern Ontario</>}
+        answer="We are based in Toronto. Our main coverage area is the Greater Toronto and Hamilton Area, Niagara Region, Simcoe County, Ottawa and Eastern Ontario (Lanark, Leeds & Grenville, Stormont, Dundas & Glengarry, and Prescott & Russell). We also complete appraisals on a case by case basis throughout the rest of Southern Ontario. If the property is outside our main coverage area, please still contact us. We will always try to work with you!"
       >
         <HeroCtas location="areas_hero" />
       </PageHero>
@@ -33,7 +33,6 @@ export default function AreasPage() {
           <div className="mt-12"><ServiceAreaCards /></div>
           <div className="mt-10 text-center" data-reveal>
             <CtaLink href="/get-a-quote" location="areas_template" className="btn-primary">Request a quote for your property</CtaLink>
-            <p className="mx-auto mt-5 max-w-xl text-[15px] text-ink-700">Other Southern Ontario assignments are considered case by case.</p>
           </div>
         </div>
       </section>

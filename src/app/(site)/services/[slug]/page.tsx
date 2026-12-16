@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { pageMeta } from "@/lib/seo";
 import { getService, plain, services, type Service } from "@/lib/services";
 import { serviceOptions } from "@/lib/defaultForms";
-import { faqs as generalFaqs, cleanupFaq, presenceFaq, retrospectiveFaq, turnaroundFaq } from "@/lib/faqs";
+import { faqs as generalFaqs, cleanupFaq, turnaroundFaq } from "@/lib/faqs";
 import { faqSchema, serviceSchema } from "@/lib/schema";
 import { QuoteForm } from "@/components/QuoteForm";
 import { Vignette } from "@/components/Vignettes";
@@ -39,8 +39,7 @@ function formDefaults(s: Service): Record<string, string> {
 /** Extra FAQs by service page (the client chose which pages get which). */
 const EXTRA_FAQS: Record<string, { q: string; a: string }[]> = {
   "mortgage-financing-appraisal": [cleanupFaq],
-  "marital-separation-appraisal": [retrospectiveFaq, cleanupFaq],
-  "estate-appraisal": [retrospectiveFaq],
+  "marital-separation-appraisal": [cleanupFaq],
 };
 
 /** "Need a(n) ___ appraisal? Request a quote." wording per page. */
@@ -68,7 +67,33 @@ const CTA_QUESTION: Record<string, string> = { "assessment-appeal-appraisal": "N
 
 /** Hero text: each paragraph of the client's copy, with **bold** supported. */
 function heroAnswer(s: Service): React.ReactNode {
-  return <>{s.answer.split("\n\n").map((p) => <p key={p}><Rich text={p} /></p>)}</>;
+  const paras = s.answer.split("\n\n").map((p) => <p key={p}><Rich text={p} /></p>);
+  if (!s.assignments) return <>{paras}</>;
+  return (
+    <>
+      <p>{s.answer} {s.assignments.lead}</p>
+      <ul className="!mt-5 space-y-2">
+        {s.assignments.items.map((it) => {
+          const [lead, rest] = it.split("|");
+          return (
+            <li key={it}>
+              <details className="lg group !rounded-[18px] px-4 py-0.5 sm:px-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-3 text-[17px] font-semibold text-ink-950 [&::-webkit-details-marker]:hidden">
+                  {lead}
+                  <span className="relative h-3 w-3 shrink-0" aria-hidden="true">
+                    <span className="absolute top-1/2 left-0 h-px w-3 bg-ink-950" />
+                    <span className="absolute top-0 left-1/2 h-3 w-px bg-ink-950 transition-transform duration-300 group-open:scale-y-0" />
+                  </span>
+                </summary>
+                <p className="pb-4 text-[16px] leading-relaxed text-ink-700">{rest}</p>
+              </details>
+            </li>
+          );
+        })}
+      </ul>
+      <p className="font-medium text-ink-950">{s.assignments.after}</p>
+    </>
+  );
 }
 
 /** Renders "(647) 783-8979" inside client copy as a call link. */
@@ -83,7 +108,7 @@ export default async function ServicePage({ params }: Props) {
   if (!s) notFound();
   // Appraisal vs. home evaluation stays on every page; the "main purposes" FAQ is dropped from service pages.
   const evaluationFaq = s.noEvaluationFaq ? undefined : generalFaqs.find((f) => f.q.startsWith("What is the difference between a home appraisal"));
-  const faq = [...s.faqs, ...(EXTRA_FAQS[s.slug] ?? []), ...(evaluationFaq ? [evaluationFaq] : []), presenceFaq, turnaroundFaq].filter((f, i, all) => all.findIndex((x) => x.q === f.q) === i);
+  const faq = [...s.faqs, ...(EXTRA_FAQS[s.slug] ?? []), ...(evaluationFaq ? [evaluationFaq] : []), turnaroundFaq].filter((f, i, all) => all.findIndex((x) => x.q === f.q) === i);
   const related = services.filter((x) => x.slug !== s.slug && x.group === s.group).slice(0, 4);
 
   return (
@@ -112,29 +137,9 @@ export default async function ServicePage({ params }: Props) {
         </dl>
       </section>
 
-      {s.assignments && (
-        <section className="container-x pb-16">
-          <div className="lg !rounded-[28px] p-6 sm:p-10" data-reveal>
-            <h2 className="max-w-3xl text-[26px] leading-snug font-semibold text-ink-950 sm:text-[30px]">{s.assignments.lead}</h2>
-            <ul className="mt-6 grid gap-x-10 md:grid-cols-2">
-              {s.assignments.items.map((it) => {
-                const [lead, rest] = it.split("|");
-                return (
-                  <li key={it} className="flex gap-4 border-b border-ink-100 py-4 text-[17px] leading-snug text-ink-800">
-                    <span className="mt-[0.6em] h-[5px] w-[5px] shrink-0 bg-accent-500" aria-hidden="true" />
-                    <span><strong className="font-semibold text-ink-950">{lead}</strong> — {rest}</span>
-                  </li>
-                );
-              })}
-            </ul>
-            <p className="mt-6 text-[18px] font-medium text-ink-950">{s.assignments.after}</p>
-          </div>
-        </section>
-      )}
-
       {/* what you get + who it's for */}
       <section className="container-x grid gap-14 pb-20 lg:grid-cols-12">
-        <div className="lg:col-span-7" data-reveal>
+        <div className={s.hideWhoFor ? "lg:col-span-12" : "lg:col-span-7"} data-reveal>
           <h2 className="text-[32px] font-semibold text-ink-950">{s.bulletsHeading ?? "What your report includes"}</h2>
           <ul className="mt-6 lg !rounded-[24px] px-5 sm:px-6">
             {s.bullets.map((b) => (
@@ -150,6 +155,7 @@ export default async function ServicePage({ params }: Props) {
             ))}
           </ul>
         </div>
+        {!s.hideWhoFor && (
         <div className="lg:col-span-5" data-reveal>
           <h2 className="text-[32px] font-semibold text-ink-950">Who it&apos;s for</h2>
           <ul className="mt-6 lg !rounded-[24px] px-5 sm:px-6">
@@ -163,7 +169,16 @@ export default async function ServicePage({ params }: Props) {
             })}
           </ul>
         </div>
+        )}
       </section>
+
+      {s.callout && (
+        <section className="container-x pb-20">
+          <div className="lg !rounded-[28px] p-6 sm:p-9" data-reveal>
+            <p className="text-[20px] leading-relaxed text-ink-950 sm:text-[22px]"><strong className="font-semibold">{s.callout.lead}</strong> <WithPhone text={s.callout.text} location={`service_${s.slug}_callout`} /></p>
+          </div>
+        </section>
+      )}
 
       <Testimonials service={s.name} first={s.firstReviewer} dark single />
 

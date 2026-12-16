@@ -23,8 +23,7 @@ day: 28
 
 ## When less inspection is acceptable
 
-- **Access isn't possible** — a tenant or estranged spouse won't allow entry
-- **Retrospective appraisals** where the interior has since changed
+- **Access isn't possible** — the property has already been sold
 - **Low-risk lending** where the lender's policy allows it
 - **Preliminary planning** before a full appraisal
 
@@ -33,7 +32,6 @@ day: 28
 - Court or family-law matters where the report may be challenged
 - Large tax consequences (estate, change in use)
 - Unique or heavily renovated properties
-- Properties with secondary suites or significant defects
 
 ## How limited inspections are reported
 

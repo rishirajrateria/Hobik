@@ -42,6 +42,18 @@ Both are highly qualified, but the AACI designation covers a broader scope of pr
 If you're unsure whether we cover your area, feel free to reach out. We're just a phone call or email away, and we'd be happy to provide a quote.`,
   },
   {
+    q: "Do I need to be present for the appraisal inspection?",
+    a: "No. You can arrange access through a lockbox or have an authorized person let the appraiser in. Please confirm the access arrangements with us before the appointment and make sure the appraiser can access all areas of the property.",
+  },
+  {
+    q: "What is a retrospective appraisal?",
+    a: "A retrospective appraisal gives a property's market value as of a past date, such as a date of death, a separation date or a tax valuation date. It relies on sales and market conditions from that time.",
+  },
+  {
+    q: "I'm not sure what kind of appraisal or advice I need. Where should I start?",
+    a: "Tell us about the property, the decision you're facing, and who will use the findings. We'll help you determine whether a market value appraisal, a market rent analysis, or a more focused consulting assignment would be useful.",
+  },
+  {
     q: "What payment methods do you take?",
     a: "We accept cash, e-transfer, debit, and all major credit cards for appraisal services. A 2.4% processing fee applies to debit and credit card payments.",
   },
@@ -62,12 +74,6 @@ If you have a tight deadline, include it when you request a quote so we can conf
 /** Client-written FAQs reused on individual service pages. */
 export const cleanupFaq = faqs.find((f) => f.q.startsWith("Do I need to clean up"))!;
 export const purposesFaq = faqs.find((f) => f.q.startsWith("What are the main purposes"))!;
-export const retrospectiveFaq = {
-  q: "What is a retrospective appraisal?",
-  a: "A retrospective appraisal gives a property's market value as of a past date, such as a date of death, a separation date or a tax valuation date. It relies on sales and market conditions from that time.",
-};
+export const retrospectiveFaq = faqs.find((f) => f.q.startsWith("What is a retrospective"))!;
 
-export const presenceFaq = {
-  q: "Do I need to be present for the appraisal inspection?",
-  a: "No. You can arrange access through a lockbox or have an authorized person let the appraiser in. Please confirm the access arrangements with us before the appointment and make sure the appraiser can access all areas of the property.",
-};
+export const presenceFaq = faqs.find((f) => f.q.startsWith("Do I need to be present"))!;

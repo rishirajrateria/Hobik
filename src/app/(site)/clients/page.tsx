@@ -16,8 +16,8 @@ export default function ClientsPage() {
       <PageHero
         crumbs={[{ name: "Clients", path: "/clients" }]}
         eyebrow="Our clients"
-        title={<>Lenders and Appraisal Management Companies (AMCs) we work with</>}
-        answer="Our lender and appraisal management company coverage is listed below. AMC-specific arrangements are identified separately."
+        title={<>Lenders &amp; AMCs we work with</>}
+        answer="Our lender and appraisal management company (AMC) coverage is listed below. AMC-specific arrangements are identified separately."
         aside={
           <div className="relative">
             <div className="orb -top-6 -right-4 h-28 w-28 sm:h-40 sm:w-40" aria-hidden="true" />

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { GTHA_BOX, lakePath, regions, viewBox, MAIN_IDS } from "@/lib/coverage";
+import { GTHA_BOX, lakePath, regions, viewBox, GTHA_IDS } from "@/lib/coverage";
 import { CtaLink } from "./Tracked";
 
 type Box = [number, number, number, number];
@@ -15,7 +15,7 @@ const FULL: Box = [...viewBox];
 export function CoverageMap({ initial }: { initial?: string }) {
   const [sel, setSel] = useState<string | null>(initial ?? null);
   const [zoomed, setZoomed] = useState(false);
-  const [box, setBox] = useState<Box>(initial && (MAIN_IDS as readonly string[]).includes(initial) ? GTHA_BOX : FULL);
+  const [box, setBox] = useState<Box>(initial && GTHA_IDS.includes(initial) ? GTHA_BOX : FULL);
   const raf = useRef<number | null>(null);
   const cur = useRef<Box>(box);
 
@@ -36,7 +36,7 @@ export function CoverageMap({ initial }: { initial?: string }) {
     raf.current = requestAnimationFrame(step);
     return () => { if (raf.current) cancelAnimationFrame(raf.current); };
   }, [zoomed]);
-  useEffect(() => { if (initial && (MAIN_IDS as readonly string[]).includes(initial)) setZoomed(true); }, [initial]);
+  useEffect(() => { if (initial && GTHA_IDS.includes(initial)) setZoomed(true); }, [initial]);
 
   const active = regions.find((r) => r.id === sel) ?? null;
   const main = regions.filter((r) => r.main);
@@ -100,7 +100,7 @@ export function CoverageMap({ initial }: { initial?: string }) {
             <h3 className="mt-4 text-[30px] leading-tight font-semibold text-ink-950">{active.name}</h3>
             {active.main ? (
               <>
-                <p className="mt-3 text-[15px] leading-relaxed text-ink-700">{active.name} is part of our main coverage area: the Greater Toronto and Hamilton Area, Niagara Region and Simcoe County. All property types, for financing and non-financing purposes.</p>
+                <p className="mt-3 text-[15px] leading-relaxed text-ink-700">{active.name} is part of our main coverage area. All property types, for financing and non-financing purposes.</p>
                 <ul className="mt-5 grid max-h-[300px] grid-cols-2 gap-2 overflow-y-auto pr-1">
                   {active.cities.map((c) => (
                     <li key={c.name}>
@@ -122,13 +122,13 @@ export function CoverageMap({ initial }: { initial?: string }) {
         ) : (
           <>
             <span className="inline-flex w-fit rounded-full bg-accent-500 px-3 py-1 text-[12px] font-semibold tracking-[0.14em] text-ink-950 uppercase">Main coverage area</span>
-            <h3 className="mt-4 text-[26px] leading-tight font-semibold text-ink-950">GTHA, Niagara &amp; Simcoe</h3>
-            <p className="mt-2 text-[15px] leading-relaxed text-ink-700">Greater Toronto and Hamilton Area, Niagara Region and Simcoe County.</p>
+            <h3 className="mt-4 text-[26px] leading-tight font-semibold text-ink-950">GTHA, Niagara, Simcoe &amp; Eastern Ontario</h3>
+            <p className="mt-2 text-[15px] leading-relaxed text-ink-700">Greater Toronto and Hamilton Area, Niagara Region, Simcoe County, Ottawa and Eastern Ontario.</p>
             <ul className="mt-4 flex flex-wrap gap-2">
-              {main.map((r) => <li key={r.id}><button type="button" onClick={() => { pick(r.id); setZoomed(true); }} className="rounded-full border border-white/80 bg-white/70 px-3.5 py-2 text-[14px] font-semibold text-ink-950 transition-colors hover:border-accent-500">{r.name}</button></li>)}
+              {main.map((r) => <li key={r.id}><button type="button" onClick={() => { pick(r.id); setZoomed(GTHA_IDS.includes(r.id)); }} className="rounded-full border border-white/80 bg-white/70 px-3.5 py-2 text-[14px] font-semibold text-ink-950 transition-colors hover:border-accent-500">{r.name}</button></li>)}
             </ul>
             <span className="mt-7 inline-flex w-fit rounded-full bg-ink-950/[0.07] px-3 py-1 text-[12px] font-semibold tracking-[0.14em] text-ink-800 uppercase">Case by case</span>
-            <p className="mt-2 text-[15px] leading-relaxed text-ink-700">Everywhere else in Southern Ontario. Property outside the GTHA? Contact us anyway. We will always try to work with you.</p>
+            <p className="mt-2 text-[15px] leading-relaxed text-ink-700">Property outside of main coverage area? Contact us anyway. We will always try to work with you.</p>
             <ul className="mt-4 flex max-h-[168px] flex-wrap gap-1.5 overflow-y-auto pr-1">
               {rest.map((r) => <li key={r.id}><button type="button" onClick={() => pick(r.id)} className="rounded-full border border-ink-950/10 bg-white/55 px-2.5 py-1 text-[13px] text-ink-800 transition-colors hover:border-accent-500">{r.name}</button></li>)}
             </ul>

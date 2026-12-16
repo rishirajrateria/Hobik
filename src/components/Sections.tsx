@@ -396,6 +396,7 @@ export function Rich({ text }: { text: string }) {
 export function FaqAnswer({ text }: { text: string }) {
   const blocks: { list: boolean; lines: string[] }[] = [];
   for (const line of text.split("\n")) {
+    if (!line.trim()) continue;
     const list = line.startsWith("- ");
     const last = blocks[blocks.length - 1];
     if (last && last.list && list) last.lines.push(line.slice(2));
@@ -438,6 +439,12 @@ export function FaqList({ items }: { items: { q: string; a: string }[] }) {
 }
 
 /* ------------------------------------------------------------------ */
+/** "Need an appraisal? Request a quote today." -> two lines, broken after the question. */
+function twoLines(t: string) {
+  const i = t.indexOf("? ");
+  return i < 0 ? t : <>{t.slice(0, i + 1)}<br />{t.slice(i + 2)}</>;
+}
+
 export function CtaBand({ title = "Need an appraisal? Request a quote today.", location = "cta_band" }: { title?: React.ReactNode; location?: string }) {
   return (
     <section className="py-10 text-ink-950 sm:py-14">
@@ -447,10 +454,10 @@ export function CtaBand({ title = "Need an appraisal? Request a quote today.", l
         <div className="pointer-events-none absolute inset-0 rounded-[36px] bg-[linear-gradient(115deg,transparent_35%,rgba(255,255,255,0.22)_48%,transparent_60%)]" aria-hidden="true" />
         <div className="relative lg:col-span-8">
           <p className="mb-4 text-[13px] font-semibold tracking-[0.14em] text-ink-950/70 uppercase">{site.slogan}</p>
-          <h2 className="text-[34px] leading-[1.1] font-medium sm:text-[46px]">{title}</h2>
+          <h2 className="text-[34px] leading-[1.1] font-medium sm:text-[46px]">{typeof title === "string" ? twoLines(title) : title}</h2>
         </div>
         <div className="relative flex flex-col gap-3 sm:flex-row lg:col-span-4 lg:justify-end">
-          <CtaLink href="/get-a-quote" location={location} className="btn-ink">Request a quote</CtaLink>
+          <CtaLink href="/get-a-quote" location={location} className="btn-ink border border-transparent">Request a quote</CtaLink>
           <CallLink href={telHref} location={location} className="btn border border-white/60 bg-white/35 text-ink-950 backdrop-blur-xl hover:bg-white/55" style={{ boxShadow: "inset 0 1px 0 rgba(255,255,255,.8)" }}>{site.phone}</CallLink>
         </div>
       </div>

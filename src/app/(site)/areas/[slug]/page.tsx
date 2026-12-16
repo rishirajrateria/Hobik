@@ -35,8 +35,8 @@ export default async function AreaPage({ params }: Props) {
   if (!a) notFound();
 
   const faq = [
-    { q: `Do you provide appraisals in ${a.name}?`, a: `Yes. ${a.name} is part of our main coverage area (the GTHA, Niagara Region and Simcoe County). We appraise property throughout ${a.name}, including ${a.neighbourhoods.slice(0, 4).join(", ")}. Call ${site.phone} or request a quote online.` },
-    { q: `What types of ${a.name} properties do you appraise?`, a: `Residential, multi-residential, commercial, industrial, agricultural and institutional property, for mortgage financing, non-financing purposes (separation, tax, litigation, estates, power of sale, assessment appeals, expropriation) and advisory work.` },
+    { q: `Do you provide appraisals in ${a.name}?`, a: `Yes. ${a.name} is part of our main coverage area ${a.region === "Ottawa" || ["Lanark","Leeds & Grenville","Stormont, Dundas & Glengarry","Prescott & Russell"].includes(a.region) ? "(including Ottawa and Eastern Ontario)" : "(the GTHA, Niagara Region and Simcoe County)"}. Call ${site.phone} or request a quote online.` },
+    { q: `What types of properties do you appraise in ${a.name}?`, a: `We appraise houses, condominiums, multi-unit residential buildings, and commercial, industrial, agricultural, and institutional properties throughout ${a.name}.\n\nWe prepare appraisals for mortgage financing, estate settlement, separation, tax reporting, litigation, power of sale, property assessment appeals, and expropriation. We also provide advisory services, including pre-purchase and pre-listing valuations and market rent analysis.` },
   ];
 
   return (
@@ -67,14 +67,12 @@ export default async function AreaPage({ params }: Props) {
 
       <section className="container-x grid gap-14 py-20 lg:grid-cols-2 lg:items-start">
         <div className="lg:col-span-2">
-          <SectionHead center={false} eyebrow="Local expertise" title={`Communities we cover in ${a.name}`} />
+          <SectionHead center={false} eyebrow="Local expertise" title={a.label ?? "Communities we serve"} />
           <ul className="mt-8 columns-2 gap-8 lg !rounded-[24px] px-5 sm:px-6">
             {a.neighbourhoods.map((n) => (
               <li key={n} className="break-inside-avoid border-b border-ink-100 py-2.5 text-[16px] text-ink-950">{n}</li>
             ))}
           </ul>
-          <h3 className="mt-10 text-[12px] font-semibold tracking-[0.16em] text-accent-600 uppercase">Property types we see most</h3>
-          <p className="mt-3 font-display text-[22px] leading-snug text-ink-950">{a.homeTypes.join(", ")}</p>
         </div>
       </section>
 

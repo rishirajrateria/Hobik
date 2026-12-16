@@ -16,7 +16,7 @@ export default function ContactPage() {
     <>
       <PageHero
         crumbs={[{ name: "Contact", path: "/contact" }]}
-        eyebrow="Contact"
+        eyebrow="Contact us"
         title={<>How can we help with your appraisal?</>}
         answer="Tell us a little about the property and why you need an appraisal. We'll confirm the fee, expected turnaround, and next steps before you book."
         aside={<QuoteForm location="contact" />}
@@ -26,7 +26,7 @@ export default function ContactPage() {
         <p className="mt-2 max-w-md text-[17px] leading-relaxed text-ink-700">Not sure what type of appraisal you need? Give us a call. We&apos;re happy to help.</p>
         <div className="mt-6 flex flex-wrap gap-3">
           <CallLink href={telHref} location="contact_call" className="btn-outline"><Icon name="phone" className="h-4 w-4" /> Call {site.phone}</CallLink>
-          <a href={`mailto:${site.email}`} className="btn-outline"><Icon name="mail" className="h-4 w-4" /> Email Hobikh</a>
+          <a href={`mailto:${site.email}`} className="btn-outline"><Icon name="mail" className="h-4 w-4" /> Email Us</a>
         </div>
         <p className="mt-6 text-[15px] text-ink-800"><strong className="font-semibold">Business hours</strong> · {site.hoursLabel}</p>
         <p className="mt-2 max-w-md text-[15px] leading-relaxed text-ink-700">Based in Toronto, serving the Greater Toronto and Hamilton Area, Niagara Region and Simcoe County. Other Southern Ontario assignments considered case by case.</p>

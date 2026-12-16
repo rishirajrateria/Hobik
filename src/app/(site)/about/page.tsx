@@ -57,12 +57,12 @@ export default function AboutPage() {
         <div className="grid gap-6 md:grid-cols-3">
           <div className="lg flex flex-col p-7" data-reveal>
             <h2 className="text-[26px] font-semibold text-ink-950">Customer experience</h2>
-            <p className="mt-3 text-[16px] leading-relaxed text-ink-700">We understand that getting an appraisal can be confusing and overwhelming. We take the time to understand your needs, and clear communication with all parties is our top priority.</p>
+            <p className="mt-3 text-[16px] leading-relaxed text-ink-700">Trusted by homeowners, mortgage brokers, lawyers, accountants and lenders for accurate, timely appraisals.</p>
             <GoogleReviewsCard className="mt-6 !shadow-none" />
           </div>
           <div className="lg flex flex-col p-7" data-reveal style={{ "--d": 1 } as React.CSSProperties}>
             <h2 className="text-[26px] font-semibold text-ink-950">Expertise</h2>
-            <p className="mt-3 text-[16px] leading-relaxed text-ink-700">Led by Hobikh Baleswaran, P. App., AACI, with over 10 years of valuation experience across a multitude of property types and intended uses. Our reports conform to CUSPAP, set out by the AIC.</p>
+            <p className="mt-3 text-[16px] leading-relaxed text-ink-700">Led by Hobikh Baleswaran, P. App., AACI, with over 10 years of valuation experience across a multitude of property types and intended uses. We prepare our reports in accordance with the Canadian Uniform Standards of Professional Appraisal Practice (CUSPAP), established by the Appraisal Institute of Canada (AIC).</p>
             <Vignette name="seal" mode="pop" delay={0.2} className="mx-auto mt-auto w-full max-w-[220px] pt-8" />
           </div>
           <div className="lg flex flex-col p-7" data-reveal style={{ "--d": 2 } as React.CSSProperties}>
@@ -76,7 +76,10 @@ export default function AboutPage() {
       {/* TEAM */}
       <section id="team" className="scroll-mt-28 py-16">
         <div className="container-x">
-          <SectionHead eyebrow="Value Trust" title="Our team" />
+          <div className="flex flex-col-reverse items-start justify-between gap-8 lg:flex-row lg:items-end">
+            <SectionHead eyebrow="Value Trust" title="Our team" />
+            <div data-reveal><AicBadge className="w-[260px] sm:w-[340px]" /></div>
+          </div>
           <p className="mt-5 max-w-2xl text-[18px] leading-relaxed text-ink-800" data-reveal>Our appraisers are all good-standing members of the Appraisal Institute of Canada (AIC).</p>
           <ul className="mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
             {team.map((m, i) => (
@@ -93,7 +96,6 @@ export default function AboutPage() {
               </li>
             ))}
           </ul>
-          <div className="mt-12 flex justify-end" data-reveal><AicBadge className="w-[300px] sm:w-[380px]" /></div>
         </div>
       </section>
 

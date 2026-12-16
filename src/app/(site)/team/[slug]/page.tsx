@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { pageMeta } from "@/lib/seo";
 import { getMember, team } from "@/lib/team";
 import { absUrl } from "@/lib/site";
-import { Breadcrumbs, CtaBand, HeroCtas, JsonLd } from "@/components/Sections";
+import { AicBadge, Breadcrumbs, CtaBand, HeroCtas, JsonLd } from "@/components/Sections";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -59,6 +59,7 @@ export default async function MemberPage({ params }: Props) {
                   <dd className="mt-1 font-display text-[22px] text-ink-950">{m.languages.join(" · ")}</dd>
                 </div>
               </dl>
+              {m.slug === "hobikh-baleswaran" && <div className="mt-8"><AicBadge className="w-[280px] sm:w-[340px]" /></div>}
               <HeroCtas location={`team_${m.slug}`} />
             </div>
           </div>

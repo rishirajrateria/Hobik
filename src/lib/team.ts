@@ -44,6 +44,17 @@ export const team: Member[] = [
       "His understanding of real estate markets, combined with an analytical and entrepreneurial mindset, supports a practical, data-driven approach to property valuation. Mahir is passionate about leveraging technology and innovative solutions to enhance the efficiency, accessibility, and reliability of appraisal services.",
     ],
   },
+  {
+    slug: "jonathan-sharp",
+    name: "Jonathan Sharp",
+    title: "RICS Registered Valuer",
+    photo: "/team/jonathan.jpg",
+    languages: ["English"],
+    bio: [
+      "With over 10 years of experience in real estate valuation, appraisal, and property market analysis, Jonathan is a RICS Registered Valuer committed to delivering accurate, market-driven insights. Having relocated to Ottawa from the United Kingdom, he brings international valuation expertise and a strong understanding of diverse real estate markets.",
+      "His experience includes preparing valuation reports for lending, investment, taxation, and financial reporting purposes across residential, commercial, mixed-use, and development properties, supporting informed decision-making for a wide range of clients.",
+    ],
+  },
 ];
 
 export const getMember = (slug: string) => team.find((m) => m.slug === slug);

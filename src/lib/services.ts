@@ -51,6 +51,10 @@ export type Service = {
   noEvaluationFaq?: boolean;
   /** "Assignments such as" list (lead-in, "Bold|rest" items, closing line). */
   assignments?: { lead: string; items: string[]; after: string };
+  /** Leave out the "Who it's for" column. */
+  hideWhoFor?: boolean;
+  /** Highlight box under the bullets: bold lead + text (the phone number becomes a call link). */
+  callout?: { lead: string; text: string };
 };
 
 const STANDARD = { label: "Standard", value: "CUSPAP-compliant" };
@@ -97,10 +101,6 @@ export const services: Service[] = [
 - For construction or renovations: Architectural drawings, the proposed scope of work, and contractor quotations.
 Please share any other documents you think may help us understand the property. Providing what you have upfront gives us time to review it and flag anything else we need, reducing the chance of delays.`,
       },
-      {
-        q: "Do I need to be present for the appraisal inspection?",
-        a: "No. You can arrange access through a lockbox or have an authorized person let the appraiser in. Please confirm the access arrangements with us before the appointment and make sure the appraiser can access all areas of the property.",
-      },
     ],
   },
   {
@@ -113,7 +113,9 @@ Please share any other documents you think may help us understand the property. 
       "A non-financing appraisal is a report prepared for any purpose other than a mortgage. Value Trust provides current and retrospective appraisal reports for marital separation, tax or litigation purposes, estate settlements, power of sale, assessment appeals, expropriation and more.",
     keywords: ["retrospective appraisal Ontario", "appraisal for divorce Toronto", "estate appraisal GTA", "expropriation appraisal"],
     highlights: [{ label: "Value type", value: "Current or retrospective" }, STANDARD, SIGNED],
-    bulletsHeading: "What you get",
+    bulletsHeading: "What's the purpose of your appraisal?",
+    hideWhoFor: true,
+    callout: { lead: "Have something else in mind?", text: "Call us at (647) 783-8979 and tell us what you're working on. We'll talk through how we can help." },
     bullets: [
       "Matrimonial & separation",
       "Tax purposes",
@@ -133,12 +135,7 @@ Please share any other documents you think may help us understand the property. 
       "Expropriation": "expropriation-appraisal",
     },
     forWho: ["Lawyers and paralegals", "Executors and estate trustees", "Accountants", "Owners and spouses"],
-    faqs: [
-      {
-        q: "What is a retrospective appraisal?",
-        a: "A retrospective appraisal gives a property's market value as of a past date, such as a date of death, a separation date or a tax valuation date. It relies on sales and market conditions from that time.",
-      },
-    ],
+    faqs: [],
   },
   {
     slug: "advisory-consulting",
@@ -160,16 +157,12 @@ Please share any other documents you think may help us understand the property. 
     short: "Buying, selling, or curious what a property or portfolio is worth.",
     icon: "briefcase",
     answer:
-      "We provide independent valuations and market analysis for a wide range of residential and commercial real estate decisions. We work with property owners, buyers, sellers, investors, businesses, and employers.",
+      "We provide independent valuations and market analysis for a wide range of residential and commercial real estate decisions.",
     keywords: ["real estate advisory Toronto", "property valuation consulting Ontario", "portfolio valuation"],
     highlights: [{ label: "Value type", value: "Current or retrospective" }, STANDARD, SIGNED],
     bullets: ["An independent opinion of market value as of the agreed valuation date", "A description of the property and the features relevant to its value", "Analysis of comparable sales and other relevant market evidence, with an explanation of how the appraiser reached the value conclusion"],
     forWho: ["Anyone who needs independent real estate advice or a valuation.|We work with homeowners, buyers, sellers, landlords, tenants, investors, businesses, and employers. Whether you're buying a building, negotiating a lease renewal, or helping an employee relocate, we'll help you figure out what kind of appraisal or market analysis would be useful.", "Have something else in mind?|Call us at (647) 783-8979 and tell us what you're working on. We'll talk through how we can help."],
     faqs: [
-      {
-        q: "I'm not sure what kind of appraisal or advice I need. Where should I start?",
-        a: "Tell us about the property, the decision you're facing, and who will use the findings. We'll help you determine whether a market value appraisal, a market rent analysis, or a more focused consulting assignment would be useful.",
-      },
       {
         q: "Can you help me decide what to offer for a commercial building?",
         a: "Yes. We can provide an independent opinion of market value before you make an offer. Depending on the property and the scope of work, we may review comparable sales, lease terms, rental income, and operating expenses to help you assess the asking price.",

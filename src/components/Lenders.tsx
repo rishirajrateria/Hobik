@@ -9,8 +9,10 @@ import { site, telHref } from "@/lib/site";
 /** A lender or AMC as a tile: its small logo (or soft initials), the name, and "through AMCs" where it applies. */
 export function LenderTile({ l, compact = false }: { l: Lender; compact?: boolean }) {
   const logo = logoFor(l.name);
+  const Tag = l.href ? "a" : "div";
+  const tagProps = l.href ? { href: l.href, target: "_blank", rel: "noopener noreferrer" } : {};
   return (
-    <div className={`flex items-center gap-3 ${compact ? "rounded-2xl border border-white/90 bg-white/90 px-3.5 py-3 shadow-[0_10px_24px_-16px_rgba(22,22,22,0.35)]" : "lg px-4 py-3.5"}`}>
+    <Tag {...tagProps} className={`flex items-center gap-3 ${compact ? "rounded-2xl border border-white/90 bg-white/90 px-3.5 py-3 shadow-[0_10px_24px_-16px_rgba(22,22,22,0.35)]" : "lg px-4 py-3.5"}`}>
       <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-ink-950/[0.08] bg-white">
         {logo ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -23,7 +25,7 @@ export function LenderTile({ l, compact = false }: { l: Lender; compact?: boolea
         <span className={`block leading-snug font-semibold text-ink-950 ${compact ? "text-[14px]" : "text-[15px]"}`}>{l.name}</span>
         {l.via && <span className="mt-0.5 block text-[12px] text-accent-600">through {l.via}</span>}
       </span>
-    </div>
+    </Tag>
   );
 }
 

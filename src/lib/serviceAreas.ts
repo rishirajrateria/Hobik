@@ -12,7 +12,7 @@ export const serviceAreaRegions: ServiceAreaRegion[] = [
     id: "toronto",
     name: "City of Toronto",
     places: [
-      { name: "Central Toronto", page: "toronto" },
+      { name: "Toronto", page: "toronto" },
       { name: "East York", page: "east-york" },
       { name: "Etobicoke", page: "etobicoke" },
       { name: "North York", page: "north-york" },
@@ -70,11 +70,16 @@ export const serviceAreaRegions: ServiceAreaRegion[] = [
     name: "Simcoe County",
     places: ["Adjala-Tosorontio", "Barrie", "Bradford West Gwillimbury", "Clearview", "Collingwood", "Essa", "Innisfil", "Midland", "New Tecumseth", "Orillia", "Oro-Medonte", "Penetanguishene", "Ramara", "Severn", "Springwater", "Tay", "Tiny", "Wasaga Beach"].map((name) => ({ name })),
   },
+  { id: "ottawa", name: "Ottawa", places: [{ name: "Ottawa" }] },
+  { id: "lanark", name: "Lanark County", places: ["Perth", "Carleton Place", "Smiths Falls", "Mississippi Mills"].map((name) => ({ name })) },
+  { id: "leeds-grenville", name: "Leeds & Grenville", places: ["Brockville", "Gananoque", "North Grenville", "Prescott"].map((name) => ({ name })) },
+  { id: "stormont-dundas-glengarry", name: "Stormont, Dundas & Glengarry", places: ["Cornwall", "South Dundas", "North Dundas", "North Glengarry"].map((name) => ({ name })) },
+  { id: "prescott-russell", name: "Prescott & Russell", places: ["Hawkesbury", "Clarence-Rockland", "Russell", "Alfred and Plantagenet"].map((name) => ({ name })) },
 ];
 
 /** Every place has its own page. Names that differ from their slug are listed here. */
-const SLUG_OVERRIDES: Record<string, string> = { "Central Toronto": "toronto", York: "york-toronto" };
+const SLUG_OVERRIDES: Record<string, string> = { York: "york-toronto" };
 for (const r of serviceAreaRegions) for (const p of r.places) p.page = SLUG_OVERRIDES[p.name] ?? slugify(p.name);
 
-export const serviceAreaSubtitle = "Greater Toronto and Hamilton Area, Niagara Region, and Simcoe County";
+export const serviceAreaSubtitle = "Greater Toronto and Hamilton Area, Niagara Region, Simcoe County and Eastern Ontario";
 export const getServiceAreaRegion = (id: string) => serviceAreaRegions.find((r) => r.id === id);

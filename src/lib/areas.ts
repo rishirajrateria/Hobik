@@ -1,12 +1,14 @@
 export type Area = {
   slug: string;
   name: string;
-  region: "Toronto" | "Peel" | "York" | "Halton" | "Durham" | "Hamilton" | "Niagara" | "Simcoe";
+  region: "Toronto" | "Peel" | "York" | "Halton" | "Durham" | "Hamilton" | "Niagara" | "Simcoe" | "Ottawa" | "Lanark" | "Leeds & Grenville" | "Stormont, Dundas & Glengarry" | "Prescott & Russell";
   /** Legacy position on the old stylised map (unused by the current coverage map). */
   map?: { x: number; y: number };
   intro: string;
   neighbourhoods: string[];
   homeTypes: string[];
+  /** Heading above the community list. */
+  label?: string;
 };
 
 export const areas: Area[] = [
@@ -224,6 +226,9 @@ const m = (name: string, region: R, intro: string, neighbourhoods: string[], hom
  * The rest of the main coverage area (everything listed on the Coverage page that does not have a
  * dedicated entry above). Each gets its own page. Community names are general; the client to review.
  */
+const east = (name: string, region: R, communities: string[]): Area =>
+  m(name, region, `We provide independent real estate appraisals in ${name}, Ontario, for mortgage financing, estate, separation, tax and other purposes. Every report is prepared in accordance with CUSPAP, using local sales evidence and the details of your property.`, communities, []);
+
 export const moreAreas: Area[] = [
   /* City of Toronto */
   m("York", "Toronto", "The former City of York covers Toronto's west-central neighbourhoods, from Weston and Mount Dennis to Oakwood Village. Older detached and semi-detached homes sit alongside rental apartments and industrial and commercial lands.", ["Weston", "Mount Dennis", "Silverthorn", "Oakwood Village", "Humewood-Cedarvale", "Rockcliffe-Smythe", "Keelesdale"], ["Detached and semi-detached homes", "Bungalows", "Low-rise apartments", "Industrial and commercial property"], "york-toronto"),
@@ -279,8 +284,33 @@ export const moreAreas: Area[] = [
   m("Tay", "Simcoe", "Tay Township on Georgian Bay includes Victoria Harbour, Port McNicoll and Waubaushene, with waterfront and cottage-style homes.", ["Victoria Harbour", "Port McNicoll", "Waubaushene", "Waverley"], ["Waterfront homes", "Cottages", "Detached homes", "Rural residential"]),
   m("Tiny", "Simcoe", "Tiny Township has long Georgian Bay shoreline, with beach communities, cottages and year-round homes.", ["Wyevale", "Perkinsfield", "Lafontaine", "Toanche", "Tiny Beaches"], ["Beach and cottage homes", "Waterfront homes", "Rural residential", "Detached homes"]),
   m("Wasaga Beach", "Simcoe", "Wasaga Beach is a Georgian Bay beach town with a mix of year-round homes, cottages, new subdivisions and seasonal property.", ["Beach Area 1", "Allenwood", "River's Edge", "The waterfront"], ["Beach and cottage homes", "New subdivisions", "Detached homes", "Condominiums"]),
+  /* Eastern Ontario main coverage */
+  east("Ottawa", "Ottawa", ["Downtown Ottawa", "Kanata", "Nepean", "Orleans", "Barrhaven", "Gloucester", "Stittsville", "Rockcliffe Park"]),
+  east("Perth", "Lanark", ["Perth", "Lanark Highlands", "Tay Valley"]),
+  east("Carleton Place", "Lanark", ["Carleton Place", "Beckwith"]),
+  east("Smiths Falls", "Lanark", ["Smiths Falls", "Montague"]),
+  east("Mississippi Mills", "Lanark", ["Almonte", "Pakenham", "Clayton"]),
+  east("Brockville", "Leeds & Grenville", ["Brockville", "Elizabethtown-Kitley", "Leeds and the Thousand Islands"]),
+  east("Gananoque", "Leeds & Grenville", ["Gananoque", "Lansdowne"]),
+  east("North Grenville", "Leeds & Grenville", ["Kemptville", "Oxford Mills"]),
+  east("Prescott", "Leeds & Grenville", ["Prescott", "Augusta", "Edwardsburgh-Cardinal"]),
+  east("Cornwall", "Stormont, Dundas & Glengarry", ["Cornwall", "South Stormont", "Long Sault"]),
+  east("South Dundas", "Stormont, Dundas & Glengarry", ["Morrisburg", "Iroquois"]),
+  east("North Dundas", "Stormont, Dundas & Glengarry", ["Winchester", "Chesterville"]),
+  east("North Glengarry", "Stormont, Dundas & Glengarry", ["Alexandria", "Maxville"]),
+  east("Hawkesbury", "Prescott & Russell", ["Hawkesbury", "Hawkesbury East"]),
+  east("Clarence-Rockland", "Prescott & Russell", ["Rockland", "Clarence Creek", "Bourget"]),
+  east("Russell", "Prescott & Russell", ["Russell", "Embrun", "Marionville"]),
+  east("Alfred and Plantagenet", "Prescott & Russell", ["Alfred", "Plantagenet", "Wendover"]),
 ];
 
 /** Every area with its own page. `areas` (above) is the original GTHA set used in the footer and chips. */
-export const allAreas: Area[] = [...areas, ...moreAreas];
+import { areaCopy } from "./areaCopy";
+
+/** Client-approved write-ups (Dec 2026) override the drafts above. */
+const withCopy = (a: Area): Area => {
+  const c = areaCopy[a.slug];
+  return c ? { ...a, intro: c.i, neighbourhoods: c.c.split(" · ").map((x) => x.trim()).filter(Boolean), label: c.label ?? "Communities we serve" } : a;
+};
+export const allAreas: Area[] = [...areas, ...moreAreas].map(withCopy);
 export const getArea = (slug: string) => allAreas.find((a) => a.slug === slug);

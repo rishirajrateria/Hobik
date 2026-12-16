@@ -28,7 +28,16 @@ function hash(s: string) {
   return h;
 }
 
+/** Articles with their own, topic-specific photo (never shared with another article). */
+const PINNED: Record<string, string> = {
+  "desktop-drive-by-full-appraisal-difference": "inspection",
+  "aaci-vs-cra-appraiser-designations": "osgoode",
+  "estate-administration-tax-real-estate-ontario": "heritagehome",
+  "toronto-multiplex-fourplex-appraisal": "rowhouses",
+};
+
 export function articleImage(slug: string, tags: string[] = []): string {
+  if (PINNED[slug]) return IMG(PINNED[slug]);
   const rule = RULES.find((r) => r.tags.some((t) => tags.includes(t)));
   const list = rule?.images ?? DEFAULT;
   return IMG(list[hash(slug) % list.length]);
