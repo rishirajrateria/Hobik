@@ -40,21 +40,10 @@ Your lawyers will sort out what applies; the appraisal anchors the biggest numbe
 
 Doing step 1 first prevents the most painful surprise: agreeing on a price the bank won't finance.
 
-## Why the lender's appraisal may differ
-
-The lender's appraiser works for the lender and may be conservative. If your independent appraisal is well supported, differences are usually small. If the bank's number comes in low, a broker can sometimes try another lender — but you can't simply hand the bank your own report.
-
-## Common pitfalls
-
-- **Using the purchase price or an online estimate.** Neither reflects today's value.
-- **Renovating before valuing.** Improvements made after separation can complicate who benefits.
-- **Forgetting land transfer tax rules.** Transfers between spouses under a separation agreement are often exempt, but confirm with your lawyer.
-- **Underestimating refinancing limits.** Equity take-out rules and debt-service ratios still apply.
-
 ## Frequently asked questions
 
 ### Do we need two appraisals — one at separation and one now?
-Often yes. The valuation-date value feeds equalization; the current value sets the buy-out. One appraiser can provide both.
+Often yes. The separation date value feeds equalization; the current value sets the buy-out. One appraiser can provide both.
 
 ### Can I keep the house if I can't qualify for the mortgage alone?
 Possibly, with a co-signer, alternative lender or a different settlement structure. Speak with a broker early.

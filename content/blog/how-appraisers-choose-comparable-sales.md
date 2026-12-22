@@ -3,7 +3,7 @@ title: "How Appraisers Choose Comparable Sales (and Adjust Them) — Explained S
 slug: how-appraisers-choose-comparable-sales
 excerpt: The heart of every appraisal is the comparable sales. How appraisers pick them, how adjustments work, and how to tell if a report's comparables make sense.
 seoTitle: "How Appraisers Choose Comparable Sales (Comps) Explained"
-seoDescription: How appraisers select comparable sales and adjust them for differences in size, condition, lot and features — with a simple worked example.
+seoDescription: How appraisers select comparable sales and adjust them for differences in size, condition, lot and features — and how adjustments work.
 tags: Guides
 accent: navy
 day: 7
@@ -30,30 +30,11 @@ Adjustments are made **to the comparable**, to make it look like your home:
 - Comparable is *better* in some way → adjust its price **down**
 - Comparable is *worse* → adjust its price **up**
 
-### Simple example
-
-| | Your home | Comparable A | Adjustment |
-|---|---|---|---|
-| Sale price | — | $1,150,000 | |
-| Bathrooms | 2 | 3 | − $25,000 |
-| Garage | Yes | No | + $40,000 |
-| Condition | Updated | Original | + $60,000 |
-| **Adjusted price** | | | **$1,225,000** |
-
 Adjustment amounts come from market evidence — for example, comparing similar sales with and without a garage.
 
 ## Reconciliation
 
 After adjusting several comparables, the appraiser weighs them. A sale with small total adjustments that's very close by usually gets more weight than one that needed big corrections.
-
-## How to sanity-check a report
-
-- Are the comparables genuinely similar and nearby?
-- Are they recent?
-- Are adjustments explained, and do they seem proportional?
-- Did the appraiser miss a key feature of your home?
-
-If something looks wrong, ask the appraiser — or your lender, if it's a bank report — about a reconsideration with specific evidence.
 
 ## Frequently asked questions
 

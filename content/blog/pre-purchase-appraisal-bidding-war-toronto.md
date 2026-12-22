@@ -24,7 +24,7 @@ Example with 20% down on a $1,000,000 purchase:
 | Max 80% loan | $800,000 | $760,000 |
 | Cash needed | $200,000 | **$240,000** |
 
-In this illustration, a $50,000 gap between the price and the lender's value reduces the loan by $40,000 (80% of $50,000). Your actual shortfall depends on your lender, your down payment and whether the mortgage is insured, so confirm it with your mortgage broker before you bid.
+In this illustration, a $50,000 gap between the price and the lender's value reduces the loan by $40,000 (80% of $50,000).
 
 A pre-purchase appraisal gives you a realistic ceiling before you bid.
 
@@ -42,10 +42,6 @@ A pre-purchase appraisal gives you a realistic ceiling before you bid.
 - The home is a common type with many recent comparable sales
 - You have enough cash to absorb a gap comfortably
 
-## Timing and access
-
-Offer nights move fast. Book as early as possible after deciding to bid. The appraiser will need access through the listing agent, usually alongside a showing. Rush service may be available.
-
 ## How to use the number
 
 | Your appraisal says | What it means for your bid |
@@ -59,10 +55,7 @@ The appraisal doesn't tell you what to bid — it tells you what the evidence su
 ## Frequently asked questions
 
 ### Will my lender accept my pre-purchase appraisal?
-Usually not; lenders order their own. Your report helps you decide, and can support a reconsideration if the lender's value seems low.
-
-### Is a home inspection still needed?
-Yes. An appraisal values the property; an inspection looks for defects. See [appraisal vs. home inspection](/blog/appraisal-vs-home-inspection).
+Usually not; lenders order their own.
 
 ### Can I get an appraisal if the seller won't allow extra access?
 An exterior or desktop valuation may be possible, with assumptions clearly stated.

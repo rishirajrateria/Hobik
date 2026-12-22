@@ -32,7 +32,6 @@ day: 0
 ## What you can provide to help
 
 - Photos from around the effective date (family photos are often useful)
-- Old listing details or MLS printouts
 - Renovation invoices and building permits
 - Insurance records
 - Any inspection reports from the time

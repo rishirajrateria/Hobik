@@ -52,9 +52,6 @@ The appraiser will:
 ### Can I get a same-day appraisal?
 Sometimes, depending on the property and schedule. Ask about rush service when you call.
 
-### Does a condo appraisal take less time?
-Often. Strong in-building sales data can make the research quicker.
-
 ### How long is an appraisal valid?
 An appraisal reflects value on its effective date. Lenders often accept reports for a few months, but in a moving market or for a new purpose you may need an update.
 

@@ -110,13 +110,19 @@ async function rebrand() {
   if (addedReviews) console.log(`[db] rebrand: added ${addedReviews} Google reviews`);
   // Corrected examples (client feedback): refresh these two articles once, while they still hold the old text.
   const fixes: [string, string][] = [
+    ["how-appraisers-choose-comparable-sales", "### Simple example"],
+    ["pre-purchase-appraisal-bidding-war-toronto", "## Timing and access"],
+    ["home-appraisal-cost-toronto", "a few hundred dollars"],
+    ["retrospective-appraisal-explained", "MLS printouts"],
+    ["how-long-does-home-appraisal-take", "Does a condo appraisal take less time?"],
+    ["buying-out-spouse-share-house-ontario", "## Common pitfalls"],
     // Dec 2026 article rewrites (each refreshes once, while the old text is still there).
     ["desktop-drive-by-full-appraisal-difference", "Retrospective appraisals** where"],
     ["aaci-vs-cra-appraiser-designations", "| Typical clients |"],
     ["estate-administration-tax-real-estate-ontario", "### Example 1"],
     ["toronto-multiplex-fourplex-appraisal", "## What's changed"],
     ["pre-purchase-appraisal-bidding-war-toronto", "$80,000 below your price"],
-    ["low-home-appraisal-what-to-do", "so the shortfall comes out of your pocket.\n"],
+    ["low-home-appraisal-what-to-do", "## Seven options"],
   ];
   for (const [slug, marker] of fixes) {
     const [row] = await db.select().from(posts).where(eq(posts.slug, slug));

@@ -9,17 +9,11 @@ accent: gold
 day: 0
 ---
 
-> **Quick answer:** A standard residential appraisal in Toronto usually costs a few hundred dollars plus HST. The fee goes up for large, luxury or unusual homes, multi-unit properties, valuations as of a past date (retrospective), rush delivery and anything that may go to court. A reputable appraiser will confirm the exact fee in writing before the inspection.
+> **Quick answer:** A basic residential appraisal in Toronto usually costs $500 plus HST. The fee goes up for large, luxury or unusual homes, multi-unit properties, valuations as of a past date (retrospective), rush delivery and anything that may go to court. A reputable appraiser will confirm the exact fee in writing before the inspection.
 
 ## What you are actually paying for
 
-An appraisal fee is not a fee for a number. It pays for a qualified, independent professional to:
-
-- Inspect and measure the property (usually 30–60 minutes on site)
-- Research recent comparable sales and current listings in your micro-market
-- Adjust those sales for differences in size, condition, lot, location and features
-- Reconcile the evidence into a supported market value
-- Write and sign a report that follows the Canadian Uniform Standards of Professional Appraisal Practice (CUSPAP)
+An appraisal fee is not a fee for a number. It pays for a qualified, independent professional to inspect the property and provide a signed report that follows the Canadian Uniform Standards of Professional Appraisal Practice (CUSPAP).
 
 Most of the time is spent on research and analysis, not at your house.
 
@@ -68,14 +62,11 @@ Have these ready and you can usually get a firm fee in one call:
 ### Is HST charged on appraisal fees in Ontario?
 Yes. Appraisal services are taxable, so HST is added to the professional fee.
 
-### Is an appraisal cheaper for a condo?
-Often, yes. Condos usually have recent sales in the same building, which makes the comparable research more direct. Large or unusual units can still take longer.
-
 ### Does a retrospective appraisal cost more?
 Usually. Valuing a home as of a past date means researching the market as it was then and confirming what the property was like on that date.
 
 ### Can I use an appraisal my lender ordered for something else?
-Generally no. Reports are prepared for a named client and a specific intended use. An estate, court or CRA matter normally needs its own report.
+Generally no. Reports are prepared for a named client and a specific intended use.
 
 ---
 
