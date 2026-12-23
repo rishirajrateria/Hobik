@@ -48,7 +48,7 @@ export const team: Member[] = [
     slug: "jonathan-sharp",
     name: "Jonathan Sharp",
     title: "RICS Registered Valuer",
-    photo: "/team/jonathan-sharpened.jpg",
+    photo: "/team/jonathan-2026.jpg",
     languages: ["English"],
     bio: [
       "With over 10 years of experience in real estate valuation, appraisal, and property market analysis, Jonathan is a RICS Registered Valuer committed to delivering accurate, market-driven insights. Having relocated to Ottawa from the United Kingdom, he brings international valuation expertise and a strong understanding of diverse real estate markets.",
