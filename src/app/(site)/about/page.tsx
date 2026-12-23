@@ -81,17 +81,17 @@ export default function AboutPage() {
             <div data-reveal><AicBadge className="w-[260px] sm:w-[340px]" /></div>
           </div>
           <p className="mt-5 max-w-2xl text-[18px] leading-relaxed text-ink-800" data-reveal>Our appraisers are all good-standing members of the Appraisal Institute of Canada (AIC).</p>
-          <ul className="mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-12 grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-6 sm:gap-y-14 lg:grid-cols-4">
             {team.map((m, i) => (
               <li key={m.slug} id={m.slug} data-reveal style={{ "--d": i } as React.CSSProperties}>
                 <Link href={`/team/${m.slug}`} className="group block">
-                  <div className="overflow-hidden rounded-[28px] bg-ink-100 shadow-[0_30px_60px_-30px_rgba(22,22,22,0.45)]">
+                  <div className="overflow-hidden rounded-[20px] bg-ink-100 shadow-[0_30px_60px_-30px_rgba(22,22,22,0.45)] sm:rounded-[28px]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={m.photo} alt={m.name} width={640} height={800} loading="lazy" className="aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
                   </div>
-                  <h3 className="mt-5 text-[26px] leading-tight font-semibold text-ink-950">{m.name}{m.credentials && <span className="text-[20px] font-medium text-ink-700">, {m.credentials}</span>}</h3>
-                  <p className="mt-1 text-[15px] text-accent-600">{m.title}</p>
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-[15px] font-semibold text-ink-950 underline decoration-ink-950/25 underline-offset-4 group-hover:decoration-accent-500">View profile →</span>
+                  <h3 className="mt-3 text-[16px] leading-tight font-semibold text-ink-950 sm:mt-5 sm:text-[22px]">{m.name}{m.credentials && <span className="mt-1 block text-[12px] font-medium text-ink-700 sm:text-[15px]">{m.credentials}</span>}</h3>
+                  <p className="mt-1 text-[12px] leading-snug text-accent-600 sm:text-[15px]">{m.title}</p>
+                  <span className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-semibold sm:mt-4 sm:text-[15px] text-ink-950 underline decoration-ink-950/25 underline-offset-4 group-hover:decoration-accent-500">View profile →</span>
                 </Link>
               </li>
             ))}
