@@ -143,10 +143,19 @@ async function seedOwner() {
   const password = process.env.SEED_OWNER_PASSWORD;
   if (!email || !password) return;
   const [{ n }] = await db.select({ n: count() }).from(users);
-  if (n > 0) return;
+  // RESET_OWNER=true: set (or create) this owner login even when accounts already exist. Remove it after signing in.
+  const reset = process.env.RESET_OWNER === "true";
+  if (n > 0 && !reset) return;
   const salt = randomBytes(16);
   const key = (await promisify(scrypt)(password, salt, 64)) as Buffer; // same format as src/lib/auth.ts
-  await db.insert(users).values({ email, name: "Demo Owner", passwordHash: ["scrypt", salt.toString("hex"), key.toString("hex")].join("$"), role: "owner" });
+  const passwordHash = ["scrypt", salt.toString("hex"), key.toString("hex")].join("$");
+  const [existing] = await db.select({ id: users.id }).from(users).where(eq(users.email, email));
+  if (existing) {
+    await db.update(users).set({ passwordHash, role: "owner" }).where(eq(users.id, existing.id));
+    console.log(`[db] reset owner password for ${email}`);
+    return;
+  }
+  await db.insert(users).values({ email, name: "Owner", passwordHash, role: "owner" });
   console.log(`[db] created owner account for ${email}`);
 }
 
