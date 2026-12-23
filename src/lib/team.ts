@@ -47,7 +47,8 @@ export const team: Member[] = [
   {
     slug: "jonathan-sharp",
     name: "Jonathan Sharp",
-    title: "RICS Registered Valuer",
+    credentials: "MRICS",
+    title: "Candidate Member, AIC",
     photo: "/team/jonathan-2026.jpg",
     languages: ["English"],
     bio: [
