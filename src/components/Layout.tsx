@@ -105,7 +105,7 @@ export function Footer() {
               <li key={a.slug}><Link className="hover:text-paper" href={`/areas/${a.slug}`}>{a.name}</Link></li>
             ))}
           </ul>
-          <p className="mt-5 text-white/55">+ Niagara & Simcoe · rest of Southern Ontario case by case</p>
+          <p className="mt-5 text-white/55">+ Niagara, Simcoe, Ottawa & Eastern Ontario · rest of Southern Ontario case by case</p>
         </div>
         <div className="lg:col-span-2">
           <h2 className={col}>Company</h2>

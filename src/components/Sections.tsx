@@ -137,7 +137,7 @@ export function TrustStrip() {
     ["seal", "AACI", "Designated appraiser", "stamp"],
     ["report", "CUSPAP", "Compliant reports", "pop"],
     ["clock", "On time", "Timely reports", "flip"],
-    ["pin", "GTHA+", "Niagara & Simcoe too. Southern Ontario case by case", "drop"],
+    ["pin", "GTHA+", "Niagara, Simcoe, Ottawa & Eastern Ontario too. Southern Ontario case by case", "drop"],
   ];
   return (
     <div className="container-x">
@@ -172,7 +172,7 @@ export function StatsBand({ dark = false }: { dark?: boolean }) {
     [site.yearsExperience, "years in valuation, taxation & assessment"],
     ["6", "property types appraised"],
     ["AACI", "designated appraiser"],
-    ["GTHA", "+ Southern Ontario, case by case"],
+    ["GTHA+", "Niagara, Simcoe, Ottawa & Eastern Ontario; rest of Southern Ontario case by case"],
   ];
   return (
     <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
