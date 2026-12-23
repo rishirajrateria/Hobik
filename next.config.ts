@@ -19,6 +19,9 @@ const nextConfig: NextConfig = {
   async redirects() {
     // URLs from the client's previous Squarespace site, and renamed service pages.
     return [
+      // Easy-to-remember admin address; /dashboard sends signed-out visitors to the sign-in page.
+      { source: "/admin", destination: "/dashboard", permanent: false },
+      { source: "/admin/:path*", destination: "/dashboard/:path*", permanent: false },
       { source: "/faqs-4", destination: "/faq", permanent: true },
       { source: "/coverage-area", destination: "/areas", permanent: true },
       { source: "/appointments", destination: "/get-a-quote", permanent: true },
