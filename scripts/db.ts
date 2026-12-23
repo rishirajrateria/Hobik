@@ -6,7 +6,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { randomBytes, scrypt } from "node:crypto";
 import { promisify } from "node:util";
-import { count, eq, ilike, like, sql } from "drizzle-orm";
+import { count, eq, ilike, like, sql, and, inArray, lt } from "drizzle-orm";
 import { drizzle, type NodePgDatabase } from "drizzle-orm/node-postgres";
 import { migrate } from "drizzle-orm/node-postgres/migrator";
 import { Pool } from "pg";
@@ -20,6 +20,20 @@ import { clientReviews } from "../src/lib/clientReviews";
 // Migrations use a direct (unpooled) connection when the host provides one (Neon does).
 const url = process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL || process.env.POSTGRES_URL || "";
 let db: NodePgDatabase<typeof schema>;
+
+const heldPosts = [
+  "condo-appraisal-toronto",
+  "buying-out-spouse-share-house-ontario",
+  "low-home-appraisal-what-to-do",
+  "mpac-assessment-appeal-guide-ontario",
+  "estate-appraisal-ontario-date-of-death",
+  "capital-gains-inherited-property-canada",
+  "refinance-heloc-appraisal-ontario",
+  "what-do-home-appraisers-look-for",
+  "legal-basement-apartment-appraisal-ontario",
+  "garden-suite-laneway-suite-home-value-toronto",
+  "renovations-that-add-value-toronto",
+];
 
 async function main() {
   if (!/^postgres(ql)?:\/\//.test(url)) {
@@ -123,6 +137,12 @@ async function rebrand() {
     ["toronto-multiplex-fourplex-appraisal", "## What's changed"],
     ["pre-purchase-appraisal-bidding-war-toronto", "$80,000 below your price"],
     ["low-home-appraisal-what-to-do", "## Seven options"],
+    // Client edits, 23 Dec 2026.
+    ["change-in-use-rental-property-appraisal-cra", "## Common scenarios"],
+    ["how-to-prepare-for-home-appraisal", "10-step checklist"],
+    ["fsbo-appraisal-toronto", "## Other things private sellers need"],
+    ["divorce-home-appraisal-ontario", "## Why the home is treated differently"],
+    ["appraisal-vs-mpac-assessment-vs-cma", "A **CMA** is a free"],
   ];
   for (const [slug, marker] of fixes) {
     const [row] = await db.select().from(posts).where(eq(posts.slug, slug));
@@ -131,6 +151,14 @@ async function rebrand() {
     await db.update(posts).set({ title: b.title, content: b.content, excerpt: b.excerpt, seoTitle: b.seoTitle ?? null, seoDescription: b.seoDescription ?? null }).where(eq(posts.id, row.id));
     console.log(`[db] rebrand: refreshed article ${slug}`);
   }
+  // Client request, 23 Dec 2026: hold these as drafts to publish later from Dashboard → Blog. The date check
+  // makes this a one-off, so a post published again from the dashboard stays published.
+  const held = await db
+    .update(posts)
+    .set({ status: "draft", updatedAt: new Date() })
+    .where(and(inArray(posts.slug, heldPosts), eq(posts.status, "published"), lt(posts.updatedAt, new Date("2026-12-23T06:00:00Z"))))
+    .returning({ slug: posts.slug });
+  if (held.length) console.log(`[db] unpublished ${held.length} posts`);
 }
 
 /**
@@ -188,7 +216,7 @@ async function seedBlog() {
       accent: b.accent,
       seoTitle: b.seoTitle ?? null,
       seoDescription: b.seoDescription ?? null,
-      status: "published",
+      status: heldPosts.includes(b.slug) ? "draft" : "published",
       publishedAt: new Date(launch.getTime() + b.day * 86400000),
     });
     added++;

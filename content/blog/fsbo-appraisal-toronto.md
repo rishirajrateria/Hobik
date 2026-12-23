@@ -1,7 +1,7 @@
 ---
 title: "Selling Without an Agent in Toronto? How to Price Your Home Right"
 slug: fsbo-appraisal-toronto
-excerpt: For Sale By Owner sellers don't get a CMA — here's how a pre-listing appraisal gives you a defensible price, stronger negotiations and fewer surprises with the buyer's lender.
+excerpt: For Sale By Owner sellers don't get a Comparative Market Analysis (CMA) — here's how a pre-listing appraisal gives you a defensible price, stronger negotiations and fewer surprises with the buyer's lender.
 seoTitle: "FSBO Toronto: How to Price Your Home Without an Agent"
 seoDescription: Selling privately in Toronto? How a pre-listing appraisal helps FSBO sellers set the right price, negotiate with evidence, and avoid buyer financing problems.
 tags: Selling, Guides
@@ -32,7 +32,7 @@ The appraisal tells you what the evidence supports. Your **list price** is a str
 | List slightly below to attract offers | Hot markets with multiple buyers |
 | List slightly above to leave room to negotiate | Slower markets — but risky if overdone |
 
-## Other things private sellers need
+## Other things private sellers may need
 
 - A real estate lawyer to prepare or review the agreement and handle closing
 - Accurate disclosure of known material defects
@@ -49,7 +49,7 @@ No. A CMA is a marketing estimate from an agent. An appraisal is an independent 
 Many private sellers share it, or summarise its comparable sales, to support their price. It's your choice.
 
 ### Will the buyer's bank use my appraisal?
-Usually not — lenders order their own. But a well-supported price makes a low lender appraisal less likely.
+Usually not — lenders order their own.
 
 ---
 

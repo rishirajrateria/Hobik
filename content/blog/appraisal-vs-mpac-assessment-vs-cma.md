@@ -1,7 +1,7 @@
 ---
 title: "Appraisal vs. MPAC Assessment vs. Realtor CMA: Which Number Is Your Home Really Worth?"
 slug: appraisal-vs-mpac-assessment-vs-cma
-excerpt: Three ways to put a number on an Ontario home — and which one lenders, courts, executors and the CRA actually rely on.
+excerpt: Three ways to put a number on an Ontario home — and which one lenders, courts, executors and the CRA rely on.
 seoTitle: "Appraisal vs MPAC Assessment vs CMA: What's the Difference?"
 seoDescription: Why your MPAC assessment, a realtor's CMA and a certified appraisal give different numbers — and which one banks, courts and the CRA accept.
 tags: Guides, MPAC
@@ -9,7 +9,7 @@ accent: navy
 day: 0
 ---
 
-> **Quick answer:** An **appraisal** is an independent, standards-based opinion of one property's market value on a specific date. An **MPAC assessment** is a mass valuation used to calculate property tax — and for the 2026 tax year it is still based on January 1, 2016 values. A **CMA** is a free pricing estimate from a real estate agent who hopes to list your home. Lenders, courts, executors and the CRA rely on appraisals.
+> **Quick answer:** An **appraisal** is an independent, standards-based opinion of one property's market value on a specific date. An **MPAC assessment** is a mass valuation used to calculate property tax — and for the 2026 tax year it is still based on January 1, 2016 values. A **comparative market analysis** is a free pricing estimate from a real estate agent who hopes to list your home. Lenders, courts, executors and the CRA rely on appraisals.
 
 ## Side-by-side
 
@@ -27,7 +27,7 @@ day: 0
 
 Ontario postponed its province-wide reassessment, so property assessments for 2026 are still what MPAC estimated your home would have sold for on **January 1, 2016**, adjusted only for physical changes since then (like an addition). In most of the GTA, prices have moved a long way since 2016, so the assessed value is usually well below today's market value.
 
-That doesn't mean your taxes are too low — tax rates are set relative to everyone else's assessment. What matters for fairness is whether your 2016 value is accurate compared with similar homes. If it isn't, you can challenge it (see our guide to [appealing your MPAC assessment](/blog/mpac-assessment-appeal-guide-ontario)).
+That doesn't mean your taxes are too low — tax rates are set relative to everyone else's assessment. What matters for fairness is whether your 2016 value is accurate compared with similar homes. If it isn't, you can challenge it.
 
 ## Why a CMA can be optimistic
 
