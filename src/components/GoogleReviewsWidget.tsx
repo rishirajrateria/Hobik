@@ -5,54 +5,46 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 const SCRIPT = "https://cdn.featurable.com/widget/v2/embed.js";
 
 /**
- * Live Google reviews from Featurable (free plan). `children` (the reviews stored on this site)
- * stay on screen until the widget has drawn, and remain if it never loads.
+ * Live Google reviews from Featurable (free plan). The widget's script only starts once per document,
+ * so it runs in its own same-origin frame, which draws afresh after every in-site navigation.
+ * `children` (the reviews stored on this site) stay on screen until it has drawn, or if it never loads.
  */
 export function GoogleReviewsWidget({ widgetId, children }: { widgetId: string; children?: ReactNode }) {
-  const holder = useRef<HTMLDivElement>(null);
-  const [ready, setReady] = useState(false);
+  const frame = useRef<HTMLIFrameElement>(null);
+  const [height, setHeight] = useState(0);
+  const [src, setSrc] = useState<string>();
 
   useEffect(() => {
-    const el = holder.current;
-    if (!el) return;
-    // The embed script owns everything inside `holder`; React never renders into it.
-    const target = document.createElement("div");
-    target.id = `featurable-${widgetId}`;
-    target.setAttribute("data-featurable-async", "");
-    el.appendChild(target);
-
-    // `holder` is clipped to zero height until ready, so watch the widget's own element, not the holder.
-    const check = () => {
-      const node = el.firstElementChild as HTMLElement | null;
-      if (node && node.offsetHeight > 150) setReady(true);
-    };
-    const resize = new ResizeObserver(check);
-    resize.observe(target);
-    const mutation = new MutationObserver(() => {
-      if (el.firstElementChild) resize.observe(el.firstElementChild);
-      check();
-    });
-    mutation.observe(el, { childList: true, subtree: true });
-
-    // A fresh script tag on every mount, so the widget also draws after in-site navigation.
-    const script = document.createElement("script");
-    script.src = SCRIPT;
-    script.defer = true;
-    script.charset = "UTF-8";
-    document.body.appendChild(script);
-
-    return () => {
-      resize.disconnect();
-      mutation.disconnect();
-      script.remove();
-      el.replaceChildren();
-    };
+    // Set after mount so the script is only requested by a live page with this component listening.
+    setSrc(
+      `<!doctype html><html><head><meta charset="utf-8"><base target="_blank"><style>html,body{margin:0;background:transparent}</style></head>` +
+        `<body><div id="featurable-${widgetId}" data-featurable-async></div><script src="${SCRIPT}" defer charset="UTF-8"></script></body></html>`,
+    );
   }, [widgetId]);
+
+  useEffect(() => {
+    if (!src) return;
+    // Polling copes with the frame reloading and the widget resizing ("Read more", screen rotation).
+    const timer = setInterval(() => {
+      const widget = frame.current?.contentDocument?.getElementById(`featurable-${widgetId}`);
+      const h = widget?.offsetHeight ?? 0;
+      if (h > 150) setHeight(h);
+    }, 500);
+    return () => clearInterval(timer);
+  }, [src, widgetId]);
 
   return (
     <>
-      <div ref={holder} className={ready ? "" : "h-0 overflow-hidden"} />
-      {!ready && children}
+      {src && (
+        <iframe
+          ref={frame}
+          srcDoc={src}
+          title="Google reviews"
+          className="block w-full border-0"
+          style={height ? { height } : { height: 600, position: "absolute", visibility: "hidden", left: 0, maxWidth: "72rem" }}
+        />
+      )}
+      {!height && children}
     </>
   );
 }

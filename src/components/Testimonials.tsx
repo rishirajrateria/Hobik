@@ -85,7 +85,7 @@ export async function Testimonials({ service, first, dark = false }: { service?:
           <h2 className={`mt-4 text-[34px] leading-[1.1] font-semibold sm:text-[44px] ${dark ? "text-paper" : "text-ink-950"}`}>What our clients say</h2>
         </div>
 
-        <div className="mt-10">
+        <div className="relative mt-10">
           <GoogleReviewsWidget widgetId={site.featurableWidgetId}>
             {items.length ? <ReviewsCarousel items={items} dark={dark} /> : <GoogleReviewsCard className="max-w-md" />}
           </GoogleReviewsWidget>
