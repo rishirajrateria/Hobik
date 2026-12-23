@@ -16,7 +16,7 @@ export default async function OgImage() {
         <img src={logo} width={442} height={170} alt="" />
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 66, lineHeight: 1.08 }}>Real estate appraisal &amp; advisory</div>
-          <div style={{ fontSize: 66, lineHeight: 1.08, color: "#94661a" }}>GTHA, Niagara, Simcoe &amp; Eastern Ontario</div>
+          <div style={{ fontSize: 66, lineHeight: 1.08, color: "#94661a" }}>GTHA, Niagara, Simcoe, Ottawa &amp; Eastern Ontario</div>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", borderTop: "6px solid #e8a941", paddingTop: 22, fontSize: 25, fontFamily: "sans-serif", color: "#555555" }}>
           <span>Residential · Commercial · Industrial · Agricultural · Institutional</span>

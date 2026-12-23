@@ -7,7 +7,7 @@ import { PageHero } from "@/components/Sections";
 
 export const metadata = pageMeta({
   title: "Contact Value Trust Appraisals Inc.",
-  description: `Call ${site.phone} or email ${site.email} to talk through your appraisal, or request a quote online. Serving the GTHA, Niagara, Simcoe and Eastern Ontario.`,
+  description: `Call ${site.phone} or email ${site.email} to talk through your appraisal, or request a quote online. Serving the GTHA, Niagara, Simcoe, Ottawa and Eastern Ontario.`,
   path: "/contact",
 });
 

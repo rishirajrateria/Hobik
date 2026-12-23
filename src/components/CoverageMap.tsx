@@ -122,7 +122,7 @@ export function CoverageMap({ initial }: { initial?: string }) {
         ) : (
           <>
             <span className="inline-flex w-fit rounded-full bg-accent-500 px-3 py-1 text-[12px] font-semibold tracking-[0.14em] text-ink-950 uppercase">Main coverage area</span>
-            <h3 className="mt-4 text-[26px] leading-tight font-semibold text-ink-950">GTHA, Niagara, Simcoe &amp; Eastern Ontario</h3>
+            <h3 className="mt-4 text-[26px] leading-tight font-semibold text-ink-950">GTHA, Niagara, Simcoe, Ottawa &amp; Eastern Ontario</h3>
             <p className="mt-2 text-[15px] leading-relaxed text-ink-700">Greater Toronto and Hamilton Area, Niagara Region, Simcoe County, Ottawa and Eastern Ontario.</p>
             <ul className="mt-4 flex flex-wrap gap-2">
               {main.map((r) => <li key={r.id}><button type="button" onClick={() => { pick(r.id); setZoomed(GTHA_IDS.includes(r.id)); }} className="rounded-full border border-white/80 bg-white/70 px-3.5 py-2 text-[14px] font-semibold text-ink-950 transition-colors hover:border-accent-500">{r.name}</button></li>)}

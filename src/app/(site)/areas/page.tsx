@@ -17,7 +17,7 @@ export default function AreasPage() {
       <PageHero
         crumbs={[{ name: "Coverage", path: "/areas" }]}
         eyebrow="Coverage area"
-        title={<>GTHA, Niagara, Simcoe &amp; Eastern Ontario</>}
+        title={<>GTHA, Niagara, Simcoe, Ottawa &amp; Eastern Ontario</>}
         answer="We are based in Toronto. Our main coverage area is the Greater Toronto and Hamilton Area, Niagara Region, Simcoe County, Ottawa and Eastern Ontario (Lanark, Leeds & Grenville, Stormont, Dundas & Glengarry, and Prescott & Russell). We also complete appraisals on a case by case basis throughout the rest of Southern Ontario. If the property is outside our main coverage area, please still contact us. We will always try to work with you!"
       >
         <HeroCtas location="areas_hero" />
