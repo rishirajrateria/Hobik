@@ -12,6 +12,26 @@ type Values = Record<string, string | string[]>;
 type Status = "idle" | "sending" | "done" | "error";
 
 /**
+ * Emails a copy of the lead to the firm through FormSubmit (no account or key; the inbox clicks
+ * "Activate" once). Sent from the browser because FormSubmit expects a web page as the sender.
+ * Best effort: the lead is already saved in the dashboard, so a failure here is not shown.
+ */
+function emailLead(form: FormConfig, values: Values) {
+  const answers: Record<string, string> = {};
+  for (const f of form.fields) {
+    const value = [values[f.key] ?? ""].flat().join(", ").trim();
+    // FormSubmit sets Reply-To from a field named "email".
+    if (value) answers[f.type === "email" ? "email" : f.label] = value;
+  }
+  fetch(`https://formsubmit.co/ajax/${site.email}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({ _subject: `New website lead (${form.name})`, _template: "table", _captcha: "false", Page: window.location.href, ...answers }),
+    keepalive: true,
+  }).catch(() => {});
+}
+
+/**
  * Renders any form built in the dashboard. `card` = classic form, `steps` = one
  * question per screen with big tap targets (great on mobile / for paid traffic).
  */
@@ -63,13 +83,15 @@ export function DynamicForm({
     setError("");
     setStatus("sending");
     try {
+      const honeypot = (document.getElementById(`${uid}-hp`) as HTMLInputElement | null)?.value;
       const res = await fetch("/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ form: form.slug, values, attribution: attribution(), ...ids(), page: window.location.pathname, company: (document.getElementById(`${uid}-hp`) as HTMLInputElement | null)?.value }),
+        body: JSON.stringify({ form: form.slug, values, attribution: attribution(), ...ids(), page: window.location.pathname, company: honeypot }),
       });
       const j = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(j.error || "Error");
+      if (!honeypot) emailLead(form, values);
       track("generate_lead", { form_location: location, form: form.slug, service: values.service });
       setStatus("done");
     } catch (e) {
