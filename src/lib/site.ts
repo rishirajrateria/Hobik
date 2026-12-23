@@ -44,6 +44,8 @@ export const site = {
   aicProfileUrl: "https://www.aicanada.ca/appraisers/910280/?pager=1",
   /** Link for the "Review us on Google" button. VERIFY: add the Google Business Profile review link. */
   googleReviewsUrl: "" as string,
+  /** Featurable widget that shows the live Google reviews (manage it at app.featurable.com). */
+  featurableWidgetId: "bd10371b-9396-4864-9a35-4814623630a6",
   priceRange: "$$",
   sameAs: [] as string[], // add the LinkedIn company page and Google Business Profile URLs when supplied
 };

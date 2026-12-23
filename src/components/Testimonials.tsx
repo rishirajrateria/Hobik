@@ -2,6 +2,7 @@ import { getTestimonials } from "@/lib/content";
 import { getGoogleReviews } from "@/lib/google-reviews";
 import { ReviewsCarousel, StarRow, type ReviewItem } from "./ReviewsCarousel";
 import { site } from "@/lib/site";
+import { GoogleReviewsWidget } from "./GoogleReviewsWidget";
 
 /** Google "G" mark. */
 export function GoogleG({ className = "h-6 w-6" }: { className?: string }) {
@@ -66,56 +67,35 @@ export function GoogleReviewsCard({ className = "" }: { className?: string }) {
 }
 
 /**
- * Google reviews section: heading, "5 Star · 50+ Reviews" summary and a carousel showing a few
- * reviews at a time, with a "See all reviews on Google" button.
- * (`title` and `single` are accepted for older call sites and ignored.)
+ * Google reviews section: heading, the live Google reviews widget (rating, count and reviews) and a
+ * "See all reviews on Google" button. Until the widget draws, the stored reviews are shown.
+ * (`dark`, `fallback` and the rest are kept for existing call sites.)
  */
-export async function Testimonials({ service, first, dark = false, fallback = false }: { service?: string; first?: string; dark?: boolean; fallback?: boolean; title?: string; single?: boolean }) {
+export async function Testimonials({ service, first, dark = false }: { service?: string; first?: string; dark?: boolean; fallback?: boolean; title?: string; single?: boolean }) {
   const { items, link } = await loadReviews(service, first);
-  const g = site.googleRating;
-  if (!items.length) {
-    // No reviews yet: optionally show the compact "Read our reviews" card instead.
-    return fallback ? (
-      <section className="py-20 sm:py-24" data-section="testimonials">
-        <div className="container-x grid items-center gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-7" data-reveal>
-            <h2 className="text-[34px] leading-[1.1] font-semibold text-ink-950 sm:text-[44px]">What our clients say</h2>
-            <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-ink-700">Read what clients have shared about their experience with Value Trust on Google.</p>
-          </div>
-          <div className="lg:col-span-5" data-reveal><GoogleReviewsCard /></div>
-        </div>
-      </section>
-    ) : null;
-  }
-  const muted = dark ? "text-white/65" : "text-ink-700";
 
   return (
     <section className={`py-20 sm:py-24 ${dark ? "dark-glow" : ""}`} data-section="testimonials">
       <div className="container-x">
-        <div className="flex flex-wrap items-end justify-between gap-8">
-          <div data-reveal>
-            <span className="flex items-center gap-2.5">
-              <GoogleG />
-              <span className={`text-[13px] font-semibold tracking-[0.16em] uppercase ${dark ? "text-accent-300" : "text-accent-600"}`}>Google reviews</span>
-            </span>
-            <h2 className={`mt-4 text-[34px] leading-[1.1] font-semibold sm:text-[44px] ${dark ? "text-paper" : "text-ink-950"}`}>What our clients say</h2>
-          </div>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-3" data-reveal>
-            <div>
-              <StarRow n={g.stars} className="h-6 w-6" />
-              <p className={`mt-1.5 text-[15px] font-semibold ${dark ? "text-paper" : "text-ink-950"}`}>{g.label} · {g.count} Reviews</p>
-            </div>
-          </div>
+        <div data-reveal>
+          <span className="flex items-center gap-2.5">
+            <GoogleG />
+            <span className={`text-[13px] font-semibold tracking-[0.16em] uppercase ${dark ? "text-accent-300" : "text-accent-600"}`}>Google reviews</span>
+          </span>
+          <h2 className={`mt-4 text-[34px] leading-[1.1] font-semibold sm:text-[44px] ${dark ? "text-paper" : "text-ink-950"}`}>What our clients say</h2>
         </div>
 
-        <div className="mt-10" data-reveal><ReviewsCarousel items={items} dark={dark} /></div>
+        <div className="mt-10">
+          <GoogleReviewsWidget widgetId={site.featurableWidgetId}>
+            {items.length ? <ReviewsCarousel items={items} dark={dark} /> : <GoogleReviewsCard className="max-w-md" />}
+          </GoogleReviewsWidget>
+        </div>
 
-        <div className="mt-8 flex justify-center" data-reveal>
+        <div className="mt-8 flex justify-center">
           <a href={link} target="_blank" rel="noopener noreferrer" className={dark ? "btn-ghost" : "btn-ink"}>
             <GoogleG className="h-4 w-4" /> See all reviews on Google <span aria-hidden="true">→</span>
           </a>
         </div>
-        <p className={`sr-only ${muted}`}>Reviews are from clients of Value Trust Appraisals Inc. on Google.</p>
       </div>
     </section>
   );
