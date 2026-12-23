@@ -21,12 +21,18 @@ export function GoogleReviewsWidget({ widgetId, children }: { widgetId: string; 
     target.setAttribute("data-featurable-async", "");
     el.appendChild(target);
 
+    // `holder` is clipped to zero height until ready, so watch the widget's own element, not the holder.
     const check = () => {
       const node = el.firstElementChild as HTMLElement | null;
       if (node && node.offsetHeight > 150) setReady(true);
     };
-    const observer = new ResizeObserver(check);
-    observer.observe(el);
+    const resize = new ResizeObserver(check);
+    resize.observe(target);
+    const mutation = new MutationObserver(() => {
+      if (el.firstElementChild) resize.observe(el.firstElementChild);
+      check();
+    });
+    mutation.observe(el, { childList: true, subtree: true });
 
     // A fresh script tag on every mount, so the widget also draws after in-site navigation.
     const script = document.createElement("script");
@@ -36,7 +42,8 @@ export function GoogleReviewsWidget({ widgetId, children }: { widgetId: string; 
     document.body.appendChild(script);
 
     return () => {
-      observer.disconnect();
+      resize.disconnect();
+      mutation.disconnect();
       script.remove();
       el.replaceChildren();
     };
