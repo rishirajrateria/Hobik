@@ -83,7 +83,9 @@ export async function POST(req: Request) {
   }
 
   // Notifications (best effort)
-  const { RESEND_API_KEY, LEAD_TO_EMAIL, LEAD_FROM_EMAIL, LEAD_WEBHOOK_URL } = process.env;
+  const { RESEND_API_KEY, LEAD_FROM_EMAIL, LEAD_WEBHOOK_URL } = process.env;
+  // Every form submission is emailed to the firm's address unless LEAD_TO_EMAIL overrides it.
+  const LEAD_TO_EMAIL = process.env.LEAD_TO_EMAIL || site.email;
   const jobs: Promise<unknown>[] = [];
   if (RESEND_API_KEY && LEAD_TO_EMAIL) {
     const rows = answers.map((x) => `<tr><td style="padding:4px 12px 4px 0;color:#64748b">${esc(x.label)}</td><td><b>${esc(x.value)}</b></td></tr>`).join("");
