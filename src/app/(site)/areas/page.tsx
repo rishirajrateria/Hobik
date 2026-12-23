@@ -6,8 +6,8 @@ import { CtaLink } from "@/components/Tracked";
 import { CtaBand, HeroCtas, PageHero } from "@/components/Sections";
 
 export const metadata = pageMeta({
-  title: "Appraisal Service Areas: GTHA, Niagara & Simcoe",
-  description: "Appraisals across the Greater Toronto and Hamilton Area, Niagara Region and Simcoe County, with other Southern Ontario assignments considered case by case.",
+  title: "Appraisal Service Areas: GTHA to Eastern Ontario",
+  description: "Appraisals across the Greater Toronto and Hamilton Area, Niagara Region, Simcoe County and Eastern Ontario, with other Southern Ontario assignments considered case by case.",
   path: "/areas",
 });
 

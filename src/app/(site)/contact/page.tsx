@@ -7,7 +7,7 @@ import { PageHero } from "@/components/Sections";
 
 export const metadata = pageMeta({
   title: "Contact Value Trust Appraisals Inc.",
-  description: `Call ${site.phone} or email ${site.email} to talk through your appraisal, or request a quote online. Serving the GTHA, Niagara and Simcoe.`,
+  description: `Call ${site.phone} or email ${site.email} to talk through your appraisal, or request a quote online. Serving the GTHA, Niagara, Simcoe and Eastern Ontario.`,
   path: "/contact",
 });
 
@@ -29,7 +29,7 @@ export default function ContactPage() {
           <a href={`mailto:${site.email}`} className="btn-outline"><Icon name="mail" className="h-4 w-4" /> Email Us</a>
         </div>
         <p className="mt-6 text-[15px] text-ink-800"><strong className="font-semibold">Business hours</strong> · {site.hoursLabel}</p>
-        <p className="mt-2 max-w-md text-[15px] leading-relaxed text-ink-700">Based in Toronto, serving the Greater Toronto and Hamilton Area, Niagara Region and Simcoe County. Other Southern Ontario assignments considered case by case.</p>
+        <p className="mt-2 max-w-md text-[15px] leading-relaxed text-ink-700">Based in Toronto, serving the Greater Toronto and Hamilton Area, Niagara Region, Simcoe County, Ottawa and Eastern Ontario. Other Southern Ontario assignments considered case by case.</p>
       </PageHero>
     </>
   );

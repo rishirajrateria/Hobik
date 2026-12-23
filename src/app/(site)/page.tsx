@@ -106,7 +106,7 @@ export default function HomePage() {
       {/* COVERAGE */}
       <section className="py-20 sm:py-24">
         <div className="container-x">
-          <SectionHead eyebrow="Coverage" title="GTHA, Niagara & Simcoe" sub={site.coverageNote} />
+          <SectionHead eyebrow="Coverage" title={site.coverage} sub={site.coverageNote} />
           <div className="mt-10" data-reveal><CoverageMap /></div>
         </div>
       </section>

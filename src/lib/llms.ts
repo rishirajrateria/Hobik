@@ -32,7 +32,7 @@ export function llmsTxt(posts: Post[] = []) {
 ${services.map((s) => `- [${s.name}](${absUrl(`/services/${s.slug}`)}): ${plain(s.answer)}`).join("\n")}
 
 ## Service areas
-Main coverage (GTHA):
+Main coverage (GTHA, Niagara, Simcoe and Eastern Ontario):
 ${allAreas.map((a) => `- [${a.name}, ON](${absUrl(`/areas/${a.slug}`)})`).join("\n")}
 Case by case elsewhere in Southern Ontario, including: ${regions.filter((r) => !r.main).map((r) => r.name).join(", ")}.
 
