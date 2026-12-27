@@ -31,8 +31,8 @@ export const site = {
   yearsExperience: "10+",
   credentials: "AACI-designated appraiser, Appraisal Institute of Canada (AIC)",
   /** Where we work: main area plus case-by-case coverage. */
-  coverage: "GTHA, Niagara & Simcoe",
-  coverageNote: "Main coverage is the Greater Toronto and Hamilton Area, Niagara Region and Simcoe County. Elsewhere in Southern Ontario on a case-by-case basis.",
+  coverage: "GTHA, Niagara, Simcoe, Ottawa & Eastern Ontario",
+  coverageNote: "Main coverage is the Greater Toronto and Hamilton Area, Niagara Region, Simcoe County, Ottawa and Eastern Ontario. Elsewhere in Southern Ontario on a case-by-case basis.",
   hours: [{ days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: "08:00", closes: "22:00" }],
   hoursLabel: "Monday to Sunday, 8 a.m.–10 p.m. ET",
   /** Shown on the Google reviews card (client-supplied). */
@@ -44,6 +44,8 @@ export const site = {
   aicProfileUrl: "https://www.aicanada.ca/appraisers/910280/?pager=1",
   /** Link for the "Review us on Google" button. VERIFY: add the Google Business Profile review link. */
   googleReviewsUrl: "" as string,
+  /** Featurable widget that shows the live Google reviews (manage it at app.featurable.com). */
+  featurableWidgetId: "bd10371b-9396-4864-9a35-4814623630a6",
   priceRange: "$$",
   sameAs: [] as string[], // add the LinkedIn company page and Google Business Profile URLs when supplied
 };

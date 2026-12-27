@@ -209,8 +209,8 @@ export default async function ServicePage({ params }: Props) {
 
       <section className="py-20" id="service-areas">
         <div className="container-x">
-          <SectionHead eyebrow="Coverage" title="GTHA, Niagara & Simcoe" />
-          <p className="mt-4 max-w-2xl text-[16px] leading-relaxed text-ink-700">We serve the Greater Toronto and Hamilton Area, Niagara Region, and Simcoe County.</p>
+          <SectionHead eyebrow="Coverage" title={site.coverage} />
+          <p className="mt-4 max-w-2xl text-[16px] leading-relaxed text-ink-700">We serve the Greater Toronto and Hamilton Area, Niagara Region, Simcoe County, Ottawa and Eastern Ontario.</p>
           <p className="mt-3 max-w-2xl text-[16px] leading-relaxed text-ink-700"><strong className="font-semibold text-ink-950">Is your property elsewhere in Southern Ontario?</strong> We&apos;d still love to hear from you. Tell us where the property is and what you need the appraisal for, and we&apos;ll do our best to accommodate your request. <Link href="/areas" className="font-semibold text-ink-950 underline decoration-accent-500 underline-offset-4">See the coverage map</Link>.</p>
           <div className="mt-10"><ServiceAreaCards /></div>
         </div>

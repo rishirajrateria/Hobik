@@ -41,7 +41,7 @@ export default async function AdsLanding({ searchParams }: Props) {
               {service ? service.short : "Independent, reliable appraisal reports for residential, commercial, industrial, agricultural and institutional property."}
             </p>
             <ul className="mt-8 grid max-w-lg lg !rounded-[24px] px-5 sm:px-6 sm:grid-cols-2 sm:gap-x-8">
-              {["No-obligation quote", "Fee confirmed before booking", "CUSPAP-compliant reports", "GTHA + Southern Ontario, case by case"].map((t) => (
+              {["No-obligation quote", "Fee confirmed before booking", "CUSPAP-compliant reports", "GTHA, Ottawa & Eastern Ontario; Southern Ontario case by case"].map((t) => (
                 <li key={t} className="border-b border-ink-100 py-3 text-[15px] text-ink-950">{t}</li>
               ))}
             </ul>
