@@ -137,7 +137,7 @@ export function TrustStrip() {
     ["seal", "AACI", "Designated appraiser", "stamp"],
     ["report", "CUSPAP", "Compliant reports", "pop"],
     ["clock", "On time", "Timely reports", "flip"],
-    ["pin", "GTHA+", "Niagara & Simcoe too. Southern Ontario case by case", "drop"],
+    ["pin", "GTHA & Ottawa", "Niagara & Simcoe too. Southern Ontario case by case", "drop"],
   ];
   return (
     <div className="container-x">
@@ -147,7 +147,7 @@ export function TrustStrip() {
             <Vignette name={icon} mode={mode} delay={0.15 + i * 0.18} className="h-11 w-[58px] shrink-0 sm:h-16 sm:w-[84px]" />
             <div className="flex min-w-0 flex-col-reverse">
               <dt className="text-[12px] leading-snug text-ink-700 sm:text-[13px]">{l}</dt>
-              <dd className="text-[22px] leading-none font-semibold text-ink-950 sm:text-[30px]">{v}</dd>
+              <dd className={`leading-none text-ink-950 ${v.includes("Ottawa") ? "text-[19px] font-bold sm:text-[26px]" : "text-[22px] font-semibold sm:text-[30px]"}`}>{v}</dd>
             </div>
           </div>
         ))}
